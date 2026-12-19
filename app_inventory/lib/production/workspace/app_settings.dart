@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter/material.dart';
 import '../../ui/button_feedback.dart';
 import '../../core/api.dart';
@@ -7,6 +8,7 @@ import '../../ui/shapes.dart';
 import '../../ui/springs.dart';
 import '../../ui/tokens.dart';
 import '../app_update_page.dart';
+import '../onboarding/onboarding_page.dart';
 
 /// A white row with a shaped icon, title, subtitle and a switch; tapping
 /// anywhere on the row toggles it and the row reads as one control. For use
@@ -192,6 +194,18 @@ class AppSettingsPage extends StatelessWidget {
               const SizedBox(height: 24),
               LinkGroup(
                 children: [
+                  if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android)
+                    LinkTile(
+                      icon: Icons.auto_awesome_rounded,
+                      shape: ExpressiveShape.flower8,
+                      title: 'Panduan awal',
+                      subtitle: 'Putar ulang perkenalan aplikasi',
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (routeContext) => OnboardingPage(onFinish: () => Navigator.of(routeContext).pop()),
+                        ),
+                      ),
+                    ),
                   LinkTile(
                     icon: Icons.download_rounded,
                     shape: ExpressiveShape.gem,

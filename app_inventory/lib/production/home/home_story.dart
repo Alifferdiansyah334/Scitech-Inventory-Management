@@ -49,8 +49,9 @@ class _HomeStoryState extends State<_HomeStory> {
       },
     );
 
+    final webWide = kIsWeb && chromeWide(context);
     final card = Padding(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+      padding: webWide ? EdgeInsets.zero : const EdgeInsets.fromLTRB(16, 12, 16, 0),
       child: _page == 0
           ? _CatalogHero(
               categories: widget.categories,
@@ -148,21 +149,33 @@ class _StepDots extends StatelessWidget {
 }
 
 /// Step card title (story_page: 20.5, w800, height 1.13).
-TextStyle? _heroTitle(BuildContext context) => context.text.titleLarge?.copyWith(
-  fontSize: 20.5,
-  height: 1.13,
-  fontWeight: FontWeight.w800,
-  color: context.palette.onHero,
-);
+TextStyle? _heroTitle(BuildContext context) {
+  final webWide = kIsWeb && chromeWide(context);
+  return context.text.titleLarge?.copyWith(
+    fontSize: webWide ? 26 : 20.5,
+    height: 1.13,
+    fontWeight: FontWeight.w800,
+    color: context.palette.onHero,
+  );
+}
 
 /// Cycling question on the shelf card (scan_hero: 21, w800, height 1.12).
-TextStyle? _heroQuestion(BuildContext context) => context.text.headlineSmall?.copyWith(
-  fontSize: 21,
-  height: 1.12,
-  fontWeight: FontWeight.w800,
-  color: context.palette.onHero,
-);
+TextStyle? _heroQuestion(BuildContext context) {
+  final webWide = kIsWeb && chromeWide(context);
+  return context.text.headlineSmall?.copyWith(
+    fontSize: webWide ? 28 : 21,
+    height: 1.12,
+    fontWeight: FontWeight.w800,
+    color: context.palette.onHero,
+  );
+}
 
 /// Hero body copy (12.5, height 1.38).
-TextStyle? _heroBody(BuildContext context) =>
-    context.text.bodySmall?.copyWith(fontSize: 12.5, height: 1.38, color: context.palette.onHero.withValues(alpha: .9));
+TextStyle? _heroBody(BuildContext context) {
+  final webWide = kIsWeb && chromeWide(context);
+  return context.text.bodySmall?.copyWith(
+    fontSize: webWide ? 14 : 12.5,
+    height: webWide ? 1.5 : 1.38,
+    color: context.palette.onHero.withValues(alpha: .9),
+  );
+}

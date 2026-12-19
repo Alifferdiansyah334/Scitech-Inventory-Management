@@ -103,3 +103,108 @@ class _Profile extends StatelessWidget {
     );
   }
 }
+
+/// Where data lives, as an M3E tonal card: the floating SIMS mark on a
+/// cookie badge, a heading, then one connected row per storage place
+/// (server vs. this device) so the split reads at a glance.
+class _StorageNote extends StatelessWidget {
+  const _StorageNote();
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    Widget place(IconData icon, ExpressiveShape shape, String title, String body, {required bool first}) =>
+        MergeSemantics(
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: AppColors.card,
+              borderRadius: BorderRadius.vertical(
+                top: Radius.circular(first ? 20 : 6),
+                bottom: Radius.circular(first ? 6 : 20),
+              ),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(12, 12, 14, 12),
+              child: Row(
+                children: [
+                  ShapeIcon(
+                    icon: icon,
+                    shape: shape,
+                    size: 36,
+                    fill: AppColors.secondary,
+                    foreground: AppColors.onSecondary,
+                    iconScale: .5,
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          title,
+                          style: text.labelLarge?.copyWith(color: AppColors.ink, fontWeight: FontWeight.w700),
+                        ),
+                        Text(body, style: text.bodySmall?.copyWith(color: AppColors.muted)),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+    return Material(
+      color: AppColors.low,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadii.xxl)),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Bob(
+                  distance: 2,
+                  turn: .1,
+                  child: DecoratedBox(
+                    decoration: ShapeDecoration(
+                      color: AppColors.brand,
+                      shape: const ExpressiveShapeBorder(ExpressiveShape.cookie12),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(9),
+                      child: WhiteLogo(size: 26, color: AppColors.onBrand),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Semantics(
+                    header: true,
+                    child: Text('Data & privasi', style: text.titleMedium?.copyWith(color: AppColors.ink)),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            place(
+              Icons.cloud_done_outlined,
+              ExpressiveShape.clover4,
+              'Server Scitech',
+              'Barang, pinjaman, dan akun tersimpan aman di server.',
+              first: true,
+            ),
+            const SizedBox(height: 3),
+            place(
+              Icons.smartphone_rounded,
+              ExpressiveShape.sunny8,
+              'Hanya perangkat ini',
+              'Foto profil dan pilihan tampilan tidak dikirim ke server.',
+              first: false,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

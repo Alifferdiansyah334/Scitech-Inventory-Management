@@ -51,7 +51,7 @@ class ItemRow extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                 child: Text(
-                  shortId(item.id),
+                  item.displayId,
                   style: context.text.labelSmall?.copyWith(
                     fontFamily: AppFonts.mono,
                     color: context.colors.onSurfaceVariant,

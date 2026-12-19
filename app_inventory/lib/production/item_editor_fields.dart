@@ -113,118 +113,175 @@ class _CoverPicker extends StatelessWidget {
   }
 }
 
-/// Category card (radius 26, padding 12): a 38 badge in the category's
-/// shape, the current choice as a pill, the existing categories as chips
-/// and a well for typing a new one.
-class _CategoryCard extends StatelessWidget {
-  const _CategoryCard({
+/// Category as one expressive field whose badge takes the chosen
+/// category's shape and icon, the existing categories as a scrolling row of
+/// filter chips (picking one fills the field), then the icon presets for
+/// the category. [iconKey] is the picked preset, null while the category
+/// still uses its keyword icon.
+class _CategoryField extends StatelessWidget {
+  const _CategoryField({
     required this.controller,
     required this.options,
     required this.enabled,
     required this.validator,
+    required this.iconKey,
+    required this.onIcon,
   });
   final TextEditingController controller;
   final List<String> options;
   final bool enabled;
   final FormFieldValidator<String> validator;
+  final String? iconKey;
+  final ValueChanged<String> onIcon;
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: controller,
+    builder: (context, _) {
+      final current = controller.text.trim();
+      final preset = categoryIconPresets[iconKey];
+      final ({ExpressiveShape shape, IconData icon}) style = preset == null
+          ? (shape: categoryStyle(current).shape, icon: categoryStyle(current).icon)
+          : (shape: preset.shape, icon: preset.icon);
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ExpressiveTextField(
+            controller: controller,
+            label: 'Kategori',
+            icon: style.icon,
+            shape: style.shape,
+            hint: options.isEmpty ? 'Ketik kategori, mis. Kamera' : 'Pilih di bawah atau ketik kategori baru',
+            enabled: enabled,
+            maxLength: 60,
+            capitalization: TextCapitalization.words,
+            textInputAction: TextInputAction.next,
+            validator: validator,
+          ),
+          if (options.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              clipBehavior: Clip.none,
+              child: Row(
+                spacing: 8,
+                children: [
+                  for (final option in options)
+                    ExpressiveFilterChip(
+                      label: option,
+                      shape: categoryStyle(option).shape,
+                      icon: categoryStyle(option).icon,
+                      selected: current == option,
+                      onSelected: () {
+                        if (!enabled) return;
+                        controller.text = option;
+                      },
+                    ),
+                ],
+              ),
+            ),
+          ],
+          const SizedBox(height: 14),
+          Padding(
+            padding: const EdgeInsets.only(left: 4, bottom: 8),
+            child: Text(
+              current.isEmpty ? 'Ikon kategori' : 'Ikon untuk “$current”',
+              style: context.text.labelLarge?.copyWith(color: context.colors.onSurfaceVariant),
+            ),
+          ),
+          SizedBox(
+            height: 84,
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              clipBehavior: Clip.none,
+              children: [
+                for (final MapEntry(key: key, value: p) in categoryIconPresets.entries)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 6),
+                    child: _IconChoice(
+                      icon: p.icon,
+                      shape: p.shape,
+                      label: p.label,
+                      selected: key == iconKey,
+                      onTap: enabled ? () => onIcon(key) : null,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      );
+    },
+  );
+}
+
+/// One icon preset: the shape badge (primary when picked, tonal otherwise)
+/// with its label; squashes while held and announces its state.
+class _IconChoice extends StatelessWidget {
+  const _IconChoice({
+    required this.icon,
+    required this.shape,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+  final IconData icon;
+  final ExpressiveShape shape;
+  final String label;
+  final bool selected;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final scheme = context.colors;
-    return ListenableBuilder(
-      listenable: controller,
-      builder: (context, _) {
-        final current = controller.text.trim();
-        final style = categoryStyle(current);
-        return DecoratedBox(
-          decoration: BoxDecoration(
-            color: scheme.surfaceContainerLow,
-            borderRadius: BorderRadius.circular(26),
-            border: Border.all(color: scheme.outlineVariant.withValues(alpha: .32)),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Row(
-                  children: [
-                    ShapeIcon(
-                      icon: style.icon,
-                      shape: style.shape,
-                      size: 38,
-                      fill: context.palette.hero,
-                      foreground: context.palette.onHero,
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: 'Ikon $label',
+      excludeSemantics: true,
+      child: PressSpring(
+        enabled: onTap != null,
+        scale: .92,
+        child: Material(
+          color: selected ? scheme.secondaryContainer : Colors.transparent,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(selected ? 16 : 20)),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap == null
+                ? null
+                : () {
+                    HapticFeedback.selectionClick();
+                    onTap!();
+                  },
+            child: SizedBox(
+              width: 68,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  ShapeIcon(
+                    icon: icon,
+                    shape: shape,
+                    size: 44,
+                    fill: selected ? scheme.primary : scheme.surfaceContainerHighest,
+                    foreground: selected ? scheme.onPrimary : scheme.onSurfaceVariant,
+                    iconScale: .5,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.text.labelSmall?.copyWith(
+                      color: selected ? scheme.onSecondaryContainer : scheme.onSurfaceVariant,
+                      fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                     ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text('Kategori', style: context.text.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
-                    ),
-                    if (current.isNotEmpty)
-                      Flexible(
-                        child: DecoratedBox(
-                          decoration: ShapeDecoration(color: scheme.secondaryContainer, shape: const StadiumBorder()),
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                            child: Text(
-                              current,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: context.text.labelSmall?.copyWith(
-                                color: scheme.onSecondaryContainer,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-                if (options.isNotEmpty) ...[
-                  const SizedBox(height: 12),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      for (final option in options)
-                        ExpressiveFilterChip(
-                          label: option,
-                          shape: categoryStyle(option).shape,
-                          icon: categoryStyle(option).icon,
-                          selected: current == option,
-                          onSelected: () {
-                            if (!enabled) return;
-                            controller.text = option;
-                          },
-                        ),
-                    ],
                   ),
                 ],
-                const SizedBox(height: 12),
-                DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: scheme.surfaceContainerHigh,
-                    borderRadius: BorderRadius.circular(18),
-                  ),
-                  child: TextFormField(
-                    controller: controller,
-                    enabled: enabled,
-                    maxLength: 160,
-                    textCapitalization: TextCapitalization.words,
-                    textInputAction: TextInputAction.next,
-                    validator: validator,
-                    style: context.text.bodyLarge?.copyWith(height: 1.55),
-                    decoration: _wellDecoration(
-                      context,
-                      options.isEmpty ? 'Ketik kategori, mis. Kamera' : 'Atau ketik kategori baru',
-                    ),
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
-        );
-      },
+        ),
+      ),
     );
   }
 }

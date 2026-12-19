@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">SIMS Concept B — Vault Pod (Apple dark app icon)</title>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#141D33"/>
+      <stop offset="1" stop-color="#080D1A"/>
+    </linearGradient>
+    <linearGradient id="top-lid" x1="128" y1="30" x2="128" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#BAE6FD"/>
+      <stop offset="0.3" stop-color="#60A5FA"/>
+      <stop offset="1" stop-color="#3B82F6"/>
+    </linearGradient>
+    <linearGradient id="front-body" x1="128" y1="98" x2="128" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="eyes" x1="128" y1="134" x2="128" y2="182" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#BAE6FD"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#tile)"/>
+  <g transform="translate(23.04 23.04) scale(0.82)">
+    <path d="M44 86A12 12 0 0 1 32.4 70.9L40.4 46.9A24 24 0 0 1 63.2 30H192.8A24 24 0 0 1 215.6 46.9L223.6 70.9A12 12 0 0 1 212 86ZM96 50A8 8 0 0 0 96 66H160A8 8 0 0 0 160 50Z" fill="url(#top-lid)" fill-rule="evenodd"/>
+    <path d="M68 98H188A36 36 0 0 1 224 134V184A36 36 0 0 1 188 220H68A36 36 0 0 1 32 184V134A36 36 0 0 1 68 98Z" fill="url(#front-body)"/>
+    <path d="M94 134A12 12 0 0 1 106 146V170A12 12 0 0 1 82 170V146A12 12 0 0 1 94 134ZM162 134A12 12 0 0 1 174 146V170A12 12 0 0 1 150 170V146A12 12 0 0 1 162 134Z" fill="url(#eyes)"/>
+  </g>
+</svg>

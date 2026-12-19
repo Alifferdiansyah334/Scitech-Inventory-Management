@@ -1,4 +1,6 @@
+import 'dart:ui' show PointerDeviceKind;
 import 'package:dynamic_color/dynamic_color.dart';
+import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter/material.dart';
 import '../ui/springs.dart';
 import '../ui/android_keyboard_insets.dart';
@@ -10,6 +12,7 @@ import '../ui/physics.dart';
 import '../ui/theme.dart';
 import '../ui/tokens.dart';
 import 'auth_page.dart';
+import 'onboarding/onboarding_page.dart';
 import 'workspace.dart';
 import 'app_update_boundary.dart';
 
@@ -91,6 +94,7 @@ class _ConnectedScitechAppState extends State<ConnectedScitechApp> with WidgetsB
             navigatorKey: navigatorKey,
             title: appName,
             debugShowCheckedModeBanner: false,
+            scrollBehavior: kIsWeb ? const _WebScrollBehavior() : null,
             theme: buildAppTheme(
               palette,
               still: appearance.reduceMotion || (MediaQuery.maybeDisableAnimationsOf(context) ?? false),
@@ -110,12 +114,22 @@ class _ConnectedScitechAppState extends State<ConnectedScitechApp> with WidgetsB
               child: AnimatedBuilder(
                 animation: widget.state,
                 builder: (context, _) {
+                  final showAndroidOnboarding =
+                      !kIsWeb &&
+                      defaultTargetPlatform == TargetPlatform.android &&
+                      !appearance.onboardingSeen &&
+                      widget.state.profile == null;
                   final Widget page;
                   if (splashing || widget.state.restoring) {
                     page = BrandSplash(
                       key: const ValueKey('splash'),
                       busy: !splashing,
                       onDone: () => setState(() => splashing = false),
+                    );
+                  } else if (showAndroidOnboarding) {
+                    page = OnboardingPage(
+                      key: const ValueKey('onboarding'),
+                      onFinish: () => appearance.setOnboardingSeen(true),
                     );
                   } else if (widget.state.profile == null) {
                     page = ConnectedAuthPage(state: widget.state);
@@ -136,4 +150,16 @@ class _ConnectedScitechAppState extends State<ConnectedScitechApp> with WidgetsB
       },
     ),
   );
+}
+
+class _WebScrollBehavior extends MaterialScrollBehavior {
+  const _WebScrollBehavior();
+
+  @override
+  Set<PointerDeviceKind> get dragDevices => {
+    PointerDeviceKind.touch,
+    PointerDeviceKind.mouse,
+    PointerDeviceKind.trackpad,
+    PointerDeviceKind.stylus,
+  };
 }

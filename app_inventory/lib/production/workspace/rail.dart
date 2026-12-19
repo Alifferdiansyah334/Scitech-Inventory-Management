@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import '../../ui/button_feedback.dart';
 import '../../core/appearance.dart';
@@ -11,6 +12,7 @@ import '../../ui/theme.dart';
 import '../../ui/tokens.dart';
 import 'chrome.dart';
 import 'shell.dart';
+import 'sync_pill.dart';
 
 /// Expanded navigation rail on the container background (wide layouts),
 /// built like the AgroLens brand bar and dock: bobbing logo with the name in
@@ -29,21 +31,26 @@ class RailContent extends StatelessWidget {
     required this.userId,
     required this.pending,
     required this.onSignOut,
+    this.updatedAt,
+    this.refreshing = false,
+    this.onRefresh,
     super.key,
   });
   final List<NavDest> destinations;
   final int selected, pending;
   final ValueChanged<int> onSelect;
-  final bool isAdmin;
+  final bool isAdmin, refreshing;
   final String name, email, userId;
   final VoidCallback? onSignOut;
+  final DateTime? updatedAt;
+  final Future<void> Function()? onRefresh;
 
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       Padding(
-        padding: const EdgeInsets.fromLTRB(24, 24, 16, 24),
+        padding: kIsWeb ? const EdgeInsets.fromLTRB(20, 22, 16, 18) : const EdgeInsets.fromLTRB(24, 24, 16, 24),
         child: Row(
           children: [
             Bob(distance: 3, child: WhiteLogo(size: 30, color: context.colors.primary)),
@@ -63,6 +70,10 @@ class RailContent extends StatelessWidget {
           ],
         ),
       ),
+      if (kIsWeb) ...[
+        Divider(height: 1, indent: 16, endIndent: 16, color: AppColors.line.withValues(alpha: .45)),
+        const SizedBox(height: 12),
+      ],
       Expanded(
         child: ListView(
           padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -77,6 +88,11 @@ class RailContent extends StatelessWidget {
           ],
         ),
       ),
+      if (kIsWeb && updatedAt != null && onRefresh != null)
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 8, 12, 2),
+          child: SyncPill(updatedAt: updatedAt!, refreshing: refreshing, onRefresh: onRefresh!, compact: true),
+        ),
       _AccountRow(
         name: name,
         email: email,
@@ -116,7 +132,7 @@ class _RailItem extends StatelessWidget {
             curve: curve,
             builder: (context, s, _) {
               final t = s.clamp(0.0, 1.0);
-              final radius = BorderRadius.circular(AppRadii.lg + 12 * t);
+              final radius = BorderRadius.circular(kIsWeb ? 14 + 4 * t : AppRadii.lg + 12 * t);
               return Material(
                 color: Color.lerp(Colors.transparent, AppColors.secondary, t),
                 shape: RoundedRectangleBorder(borderRadius: radius),
@@ -125,13 +141,13 @@ class _RailItem extends StatelessWidget {
                   customBorder: RoundedRectangleBorder(borderRadius: radius),
                   onTap: tactileTap(onTap),
                   child: ConstrainedBox(
-                    constraints: const BoxConstraints(minHeight: 56),
+                    constraints: BoxConstraints(minHeight: kIsWeb ? 48 : 56),
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                      padding: EdgeInsets.symmetric(horizontal: 10, vertical: kIsWeb ? 6 : 8),
                       child: Row(
                         children: [
                           SizedBox.square(
-                            dimension: 38,
+                            dimension: kIsWeb ? 34 : 38,
                             child: DecoratedBox(
                               decoration: ShapeDecoration(
                                 color: Color.lerp(Colors.transparent, AppColors.brand, t),
@@ -144,7 +160,7 @@ class _RailItem extends StatelessWidget {
                               ),
                               child: Icon(
                                 selected ? dest.selectedIcon : dest.icon,
-                                size: 20,
+                                size: kIsWeb ? 18 : 20,
                                 color: Color.lerp(AppColors.muted, AppColors.onBrand, t),
                               ),
                             ),
@@ -212,10 +228,13 @@ class _AccountRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final avatar = AppearanceScope.of(context).avatarFor(userId);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 8, 12, 16),
+      padding: EdgeInsets.fromLTRB(12, 8, 12, kIsWeb ? 14 : 16),
       child: Material(
         color: AppColors.card,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadii.xl)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(kIsWeb ? 18 : AppRadii.xl),
+          side: kIsWeb ? BorderSide(color: AppColors.line.withValues(alpha: .45)) : BorderSide.none,
+        ),
         clipBehavior: Clip.antiAlias,
         child: Row(
           children: [
@@ -223,16 +242,30 @@ class _AccountRow extends StatelessWidget {
               child: InkWell(
                 onTap: tactileTap(onTap),
                 child: Padding(
-                  padding: const EdgeInsets.all(10),
+                  padding: EdgeInsets.fromLTRB(10, kIsWeb ? 9 : 10, 4, kIsWeb ? 9 : 10),
                   child: Row(
                     children: [
-                      ProfileAvatar(preset: avatar.presetSpec, photo: avatar.photo, frame: avatar.frame, size: 44),
+                      ProfileAvatar(
+                        preset: avatar.presetSpec,
+                        photo: avatar.photo,
+                        frame: avatar.frame,
+                        size: kIsWeb ? 38 : 44,
+                      ),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
                           children: [
-                            Text(name, style: context.text.titleSmall),
+                            Tooltip(
+                              message: name,
+                              child: Text(
+                                name,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: context.text.titleSmall,
+                              ),
+                            ),
                             if (email.isNotEmpty)
                               Text(
                                 email,
@@ -251,8 +284,11 @@ class _AccountRow extends StatelessWidget {
             IconButton(
               tooltip: 'Keluar',
               onPressed: onSignOut,
-              style: IconButton.styleFrom(minimumSize: const Size(48, 48), foregroundColor: AppColors.error),
-              icon: const Icon(Icons.logout_rounded),
+              style: IconButton.styleFrom(
+                minimumSize: kIsWeb ? const Size(40, 40) : const Size(48, 48),
+                foregroundColor: AppColors.error,
+              ),
+              icon: Icon(Icons.logout_rounded, size: kIsWeb ? 20 : 24),
             ),
             const SizedBox(width: 4),
           ],

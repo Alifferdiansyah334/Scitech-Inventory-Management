@@ -1,3 +1,5 @@
+import 'ui/tokens.dart' show shortId;
+
 typedef Json = Map<String, dynamic>;
 
 class AdminContact {
@@ -76,13 +78,24 @@ class InventoryItem {
     this.description = '',
     this.imageUrl = '',
     this.imageId,
+    this.galleryIds = const [],
+    this.code,
   });
   final String id, name, category, description, imageUrl;
   final String? imageId;
+
+  /// Admin-set item code (e.g. KAM-01); null when none was given.
+  final String? code;
+
+  /// Extra description photos (image ids, bucket item-images), in order.
+  final List<String> galleryIds;
   final int total, available;
   final bool enabled;
   bool get canBorrow => enabled && available > 0;
   int get reserved => total - available;
+
+  /// The ID people see: the admin's code, else the short record ID.
+  String get displayId => code ?? shortId(id);
   factory InventoryItem.fromJson(Json j) => InventoryItem(
     id: j['id'] as String,
     name: j['name'] as String,
@@ -93,6 +106,11 @@ class InventoryItem {
     description: j['description'] as String? ?? '',
     imageUrl: j['image_url'] as String? ?? '',
     imageId: j['image_id'] as String?,
+    galleryIds: [...?(j['gallery_image_ids'] as List?)?.whereType<String>()],
+    code: switch (j['code']) {
+      final String value when value.trim().isNotEmpty => value.trim(),
+      _ => null,
+    },
   );
 }
 

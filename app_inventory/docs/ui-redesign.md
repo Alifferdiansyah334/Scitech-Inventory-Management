@@ -1,5 +1,18 @@
 # Catatan UI aplikasi Flutter
 
+## V12 · koreksi M3E, galeri foto deskripsi, logo Rack S (2026-11-15)
+
+Koreksi pengguna dari HP: (1) catatan data di Akun dan teks "Terakhir diperbarui" belum Material 3 Expressive; (2) lembar rincian pinjaman admin kadang tampil kosong di bagian atas; (3) editor barang (kategori, deskripsi, jumlah) belum M3E; (4) deskripsi barang perlu lebih dari satu foto; (5) logo diganti yang modern dan berkilau.
+
+- **Lembar rincian kosong — penyebab:** `Reveal` (`lib/ui/widgets.dart`) hanya memeriksa posisi pada frame pertama dan saat scroll. Bottom sheet mulai di luar layar lalu meluncur tanpa scroll, sehingga kartu vonis tetap opasitas 0. Kini `Reveal` juga mendengarkan animasi `ModalRoute`. Regresi: `test/reveal_test.dart` (sheet tanpa scroll → opasitas 1). Judul ganda "Rincian pinjaman" + "Rincian" dihapus; baris rincian kini grup tersambung (sudut luar 24, dalam 8).
+- **Info pembaruan:** teks catatan kaki diganti `SyncPill` (`workspace/sync_pill.dart`): pil tonal dengan lencana bentuk, jam terakhir, "otomatis tiap 30 detik"; ketuk = perbarui sekarang, lencana berganti indikator loading ekspresif saat memuat.
+- **Akun:** baris logo + teks diganti kartu "Data & privasi" (lencana merek cookie, dua segmen tersambung: Server Scitech vs Hanya perangkat ini).
+- **Editor barang:** kategori kini satu `ExpressiveTextField` yang lencananya mengikuti bentuk/ikon kategori + satu baris chip cepat yang bisa digeser (bukan kartu berisi kotak isian). Jumlah total: angka besar dalam stadion di antara tombol bentuk 56 (minus cookie, plus sunny primary) yang memadat saat ditekan, plus pil +5/+10; label nilai dipersingkat "n dipakai".
+- **Foto deskripsi (maks. 8):** grup "Foto deskripsi" di editor (tile tambah di depan, hapus per foto, tanda "Baru", hitungan n/8; multi-pick galeri). Disimpan sebagai `gallery_image_ids` (urutan dipertahankan; foto baru diunggah satu per satu saat simpan). Detail barang menampilkan carousel M3 (`CarouselView.weighted`, sudut 28) dan penampil layar penuh (geser, pinch-zoom, penghitung). Backend: kolom `items.gallery_image_ids jsonb` + validasi bucket/pemilik; PATCH tanpa field mempertahankan galeri lama. **Wajib menjalankan ulang `supabase/transition_setup.sql`** di Supabase sebelum API baru dipakai.
+- **Logo Rack S:** pengguna menolak Kit Case ("harus modern, ada shining-nya" — referensi ikon BitChord). Tiga konsep v2 (Rack S, Borrowed Arc, Keeper) di `assets/brand/concepts/v2/`; dipilih **A · Rack S**. Kit penuh: master flat/navy/hitam/putih/kecil, lockup horizontal/stacked, `sims-icon-glow.svg`, `sims-symbol-glow.svg`, ikon Android (legacy, adaptive, monochrome, splash 12+), AppIcon iOS, favicon/ikon web/maskable, panduan baru. Splash native, splash Flutter, dan layar muat web kini sama-sama SIMS Night `#0B1220` (tanpa lompatan warna); splash Flutter memakai plat `#141E36` + mark glow 112 px. Kit Case diarsipkan, tidak dihapus.
+- **Logo Squish (2026-11-16):** koreksi pengguna "lebih lucu tapi ga AI slop". Rack S dihaluskan menjadi **Squish**: rak lebih gemuk (44), celah lebih lega (20), ujung kapsul, belokan lebih bulat; potongan kecil ≤24 px tersendiri. Konsep v3 (Squish, Little Legs, Graduated Stack) di `assets/brand/concepts/v3/`; Rack S diarsipkan di `assets/brand/archive/rack-s/`. Semua nama file, ukuran piksel, dan SIMS Night tetap, jadi kode Flutter tidak berubah.
+- **Verifikasi:** `flutter analyze` 0 issue; `flutter test` 44/44 (baru: sheet Reveal, hapus 1 + tambah 2 foto galeri dengan urutan tersimpan). `npm test` 70/70 (5 tes galeri di PGlite), `npm run typecheck`, `npm run lint` bersih. Build web + fixture: carousel dan penampil di detail barang, lembar rincian dibuka berulang (kartu vonis tampil setiap kali), editor, kartu Data & privasi, dan SyncPill diperiksa di Chromium 390×844 mode gelap. Supabase nyata belum dimigrasi; HP fisik terputus dari ADB sebelum APK baru terpasang.
+
 ## Dokumentasi dan screenshot terkini · 2026-11-15
 
 - Overview, tech stack, fitur, arsitektur, dan diagram alur terbaru ada di [README repository](../../README.md); panduan client di [README Flutter](../README.md).
@@ -314,3 +327,8 @@ Debug APK di Redroid Android 8.1, terhubung ke fixture lewat `adb reverse`. Laya
 - Pengujian teks 2× di browser tidak dilakukan karena Flutter web tidak mengikuti ukuran font browser secara langsung; teks 2× diuji di Android dan di test widget.
 - Backend produksi, pengiriman OTP nyata, build rilis bertanda tangan, pembaca layar, dan audit aksesibilitas menyeluruh tidak diverifikasi.
 - Data screenshot adalah data contoh dari fixture lokal, bukan data operasi.
+
+## Login dan pendaftaran desktop web (2026-11-22)
+
+- Browser ≥900 px: brand bar dan dua kolom memakai garis tepi yang sama; hero dan panel form berada dalam satu area gulir dengan jarak atas yang dibatasi. Layout Android dan web sempit tetap memakai cabang lama.
+- Diverifikasi dari build Flutter Web di Chromium: login 1357×940 dan 920×580, serta perpindahan ke formulir pendaftaran pada 1357×940.

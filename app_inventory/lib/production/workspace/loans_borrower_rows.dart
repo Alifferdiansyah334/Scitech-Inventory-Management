@@ -24,8 +24,15 @@ class _RowGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
-      const gap = AppSpace.sm;
-      final width = box.maxWidth >= 720 ? (box.maxWidth - gap) / 2 : box.maxWidth;
+      final gap = kIsWeb ? AppSpace.md : AppSpace.sm;
+      final cols = kIsWeb
+          ? (box.maxWidth >= 980
+                ? 3
+                : box.maxWidth >= 620
+                ? 2
+                : 1)
+          : (box.maxWidth >= 720 ? 2 : 1);
+      final width = (box.maxWidth - gap * (cols - 1)) / cols;
       return Wrap(
         spacing: gap,
         runSpacing: gap,

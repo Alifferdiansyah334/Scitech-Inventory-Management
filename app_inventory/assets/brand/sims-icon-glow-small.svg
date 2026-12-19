@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">SIMS app icon, glow, small size</title>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#131C31"/>
+      <stop offset="1" stop-color="#070B14"/>
+    </linearGradient>
+    <linearGradient id="b1" x1="44" y1="88" x2="212" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#E0F2FE"/>
+    </linearGradient>
+    <linearGradient id="b2" x1="44" y1="98" x2="212" y2="158" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="b3" x1="44" y1="228" x2="212" y2="168" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1E3A8A"/>
+      <stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <rect id="tile" width="256" height="256" rx="56" fill="url(#tile)"/>
+  <g transform="translate(23.04 23.04) scale(0.82)">
+    <path d="M95.9 32.1A14.0 14.0 0 0 1 105.8 28.0L187.9 28.0A10.0 10.0 0 0 1 194.9 45.1L160.1 79.9A14.0 14.0 0 0 1 150.2 84.0L68.1 84.0A10.0 10.0 0 0 1 61.1 66.9Z" fill="url(#b1)"/>
+    <path d="M61.1 117.1A10.0 10.0 0 0 1 68.1 100.0L150.2 100.0A14.0 14.0 0 0 1 160.1 104.1L194.9 138.9A10.0 10.0 0 0 1 187.9 156.0L105.8 156.0A14.0 14.0 0 0 1 95.9 151.9Z" fill="url(#b2)"/>
+    <path d="M95.9 176.1A14.0 14.0 0 0 1 105.8 172.0L187.9 172.0A10.0 10.0 0 0 1 194.9 189.1L160.1 223.9A14.0 14.0 0 0 1 150.2 228.0L68.1 228.0A10.0 10.0 0 0 1 61.1 210.9Z" fill="url(#b3)"/>
+  </g>
+</svg>

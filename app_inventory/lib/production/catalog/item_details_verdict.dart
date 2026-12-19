@@ -37,7 +37,7 @@ class _Verdict extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 child: Text(
-                  'ID ${shortId(item.id)}',
+                  'ID ${item.displayId}',
                   style: context.text.labelMedium?.copyWith(
                     fontFamily: AppFonts.mono,
                     color: context.colors.onSurfaceVariant,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import '../../ui/springs.dart';
@@ -233,6 +234,128 @@ class _AuthFrameState extends State<AuthFrame> {
     ),
   );
 
+  Widget _desktopWeb() {
+    final colors = context.colors;
+    final step = widget.step;
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final cardColor = dark ? colors.surfaceContainerLow : colors.surfaceContainerLowest;
+    final fieldScheme = colors.copyWith(
+      surfaceContainerLow: dark ? colors.surfaceContainerHigh : colors.surfaceContainerLow,
+    );
+    final helper = switch (step.id) {
+      'entry' => 'Gunakan email dan kata sandi akun Scitech Anda.',
+      'register' => 'Buat akun baru untuk mengakses inventaris Scitech.',
+      'forgot' => 'Masukkan email terdaftar untuk menerima kode pemulihan.',
+      'code' => 'Masukkan kode verifikasi 6 digit yang dikirim ke email Anda.',
+      _ => 'Buat kata sandi baru yang kuat untuk akun Anda.',
+    };
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(
+          flex: 5,
+          child: AuthHero(step: step, direction: _dir, large: true, webPanel: true),
+        ),
+        Expanded(
+          flex: 6,
+          child: ColoredBox(
+            color: colors.surface,
+            child: LayoutBuilder(
+              builder: (context, viewport) => SingleChildScrollView(
+                keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: viewport.maxHeight),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 24),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        SizedBox(
+                          height: 48,
+                          child: Row(
+                            children: [
+                              if (step.onBack != null)
+                                TextButton.icon(
+                                  onPressed: step.onBack,
+                                  icon: const Icon(Icons.arrow_back_rounded, size: 18),
+                                  label: const Text('Kembali'),
+                                ),
+                              const Spacer(),
+                              if (step.top case final Widget top) top,
+                            ],
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 24),
+                          child: Center(
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 440),
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(
+                                  color: cardColor,
+                                  borderRadius: BorderRadius.circular(28),
+                                  border: Border.all(
+                                    color: colors.outlineVariant.withValues(alpha: dark ? .5 : .7),
+                                  ),
+                                  boxShadow: dark
+                                      ? null
+                                      : [
+                                          BoxShadow(
+                                            color: Colors.black.withValues(alpha: .04),
+                                            blurRadius: 28,
+                                            offset: const Offset(0, 12),
+                                          ),
+                                        ],
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(32),
+                                  child: Theme(
+                                    data: Theme.of(context).copyWith(colorScheme: fieldScheme),
+                                    child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                                      children: [
+                                        Semantics(
+                                          header: true,
+                                          child: Text(
+                                            step.chip,
+                                            style: context.text.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
+                                          ),
+                                        ),
+                                        const SizedBox(height: 4),
+                                        Text(
+                                          helper,
+                                          style: context.text.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+                                        ),
+                                        const SizedBox(height: 22),
+                                        _form(),
+                                        const SizedBox(height: 14),
+                                        step.action,
+                                        if (step.footer case final Widget footer) ...[
+                                          const SizedBox(height: 10),
+                                          Center(child: footer),
+                                        ],
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 48),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final wide = MediaQuery.sizeOf(context).width >= 900;
@@ -241,7 +364,10 @@ class _AuthFrameState extends State<AuthFrame> {
         : SystemUiOverlayStyle.dark;
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: overlay,
-      child: Scaffold(backgroundColor: context.colors.surface, body: wide ? _wide() : _phone()),
+      child: Scaffold(
+        backgroundColor: context.colors.surface,
+        body: wide ? (kIsWeb ? _desktopWeb() : _wide()) : _phone(),
+      ),
     );
   }
 }

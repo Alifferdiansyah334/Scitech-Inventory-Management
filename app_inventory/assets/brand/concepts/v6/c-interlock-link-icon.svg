@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">SIMS Concept C — Interlock Link (Apple dark app icon)</title>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#131C31"/>
+      <stop offset="1" stop-color="#070B14"/>
+    </linearGradient>
+    <linearGradient id="h1" x1="20" y1="128" x2="160" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#E0F2FE"/>
+    </linearGradient>
+    <linearGradient id="h2" x1="96" y1="236" x2="236" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1D4ED8"/>
+      <stop offset="1" stop-color="#3B82F6"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#tile)"/>
+  <g transform="translate(23.04 23.04) scale(0.82)">
+    <path d="M32.7 139.3A16.0 16.0 0 0 1 32.7 116.7L88.0 61.4A16.0 16.0 0 0 1 110.6 61.4L171.5 122.3A8.0 8.0 0 0 1 171.5 133.7L162.4 142.8A8.0 8.0 0 0 1 151.0 142.8L103.5 95.3A6.0 6.0 0 0 0 95.1 95.3L66.6 123.8A6.0 6.0 0 0 0 66.6 132.2L114.1 179.7A8.0 8.0 0 0 1 114.1 191.1L105.0 200.2A8.0 8.0 0 0 1 93.6 200.2Z" fill="url(#h1)"/>
+    <path d="M223.3 116.7A16.0 16.0 0 0 1 223.3 139.3L168.0 194.6A16.0 16.0 0 0 1 145.4 194.6L84.5 133.7A8.0 8.0 0 0 1 84.5 122.3L93.6 113.2A8.0 8.0 0 0 1 105.0 113.2L152.5 160.7A6.0 6.0 0 0 0 160.9 160.7L189.4 132.2A6.0 6.0 0 0 0 189.4 123.8L141.9 76.3A8.0 8.0 0 0 1 141.9 64.9L151.0 55.8A8.0 8.0 0 0 1 162.4 55.8Z" fill="url(#h2)"/>
+  </g>
+</svg>

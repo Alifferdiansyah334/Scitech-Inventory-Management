@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
 import '../models.dart';
 import 'image_compressor.dart';
+import 'vault.dart';
 
 class ApiException implements Exception {
   const ApiException(this.message, [this.status = 0]);
@@ -19,6 +20,27 @@ class ApiClient {
   final String baseUrl;
   final http.Client _client;
   String? token;
+
+  bool get hasCredentials => token != null;
+
+  Future<bool> restoreCredentials(TokenVault vault) async {
+    token = await vault.read();
+    return hasCredentials;
+  }
+
+  Future<void> acceptCredentials(String value, bool remember, TokenVault vault) async {
+    if (remember) {
+      await vault.write(value);
+    } else {
+      await vault.clear();
+    }
+    token = value;
+  }
+
+  Future<void> clearCredentials(TokenVault vault) async {
+    token = null;
+    await vault.clear();
+  }
   bool get configured {
     final uri = Uri.tryParse(baseUrl);
     if (kReleaseMode && uri != null && uri.scheme != 'https' && !const ['localhost', '127.0.0.1'].contains(uri.host)) {

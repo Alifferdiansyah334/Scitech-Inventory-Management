@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">SIMS Concept A — Flight Latch (Apple dark app icon)</title>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#141D33"/>
+      <stop offset="1" stop-color="#080D1A"/>
+    </linearGradient>
+    <linearGradient id="lid" x1="128" y1="32" x2="128" y2="132" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#93C5FD"/>
+      <stop offset="0.25" stop-color="#60A5FA"/>
+      <stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="base" x1="128" y1="132" x2="128" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#1E3A8A"/>
+    </linearGradient>
+    <linearGradient id="latch" x1="128" y1="108" x2="128" y2="156" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#BAE6FD"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#tile)"/>
+  <g transform="translate(23.04 23.04) scale(0.82)">
+    <path d="M40 132H216L228 140V180A40 40 0 0 1 188 220H68A40 40 0 0 1 28 180V140Z" fill="url(#base)"/>
+    <path d="M68 68H82V52A20 20 0 0 1 102 32H154A20 20 0 0 1 174 52V68H188A40 40 0 0 1 228 108V124L216 132H40L28 124V108A40 40 0 0 1 68 68ZM108 50A8 8 0 0 0 100 58V68H156V58A8 8 0 0 0 148 50Z" fill="url(#lid)" fill-rule="evenodd"/>
+    <path d="M94 108A12 12 0 0 1 106 120V144A12 12 0 0 1 82 144V120A12 12 0 0 1 94 108ZM162 108A12 12 0 0 1 174 120V144A12 12 0 0 1 150 144V120A12 12 0 0 1 162 108Z" fill="url(#latch)"/>
+  </g>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">SIMS Concept C — Direct Prompt Case (Apple dark app icon)</title>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#141D33"/>
+      <stop offset="1" stop-color="#080D1A"/>
+    </linearGradient>
+    <linearGradient id="body" x1="128" y1="32" x2="128" y2="224" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#93C5FD"/>
+      <stop offset="0.18" stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="prompt" x1="128" y1="102" x2="128" y2="182" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#BAE6FD"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#tile)"/>
+  <g transform="translate(23.04 23.04) scale(0.82)">
+    <path d="M68 72H80V52A20 20 0 0 1 100 32H156A20 20 0 0 1 176 52V72H188A40 40 0 0 1 228 112V176A36 36 0 0 1 196 211.8V216A8 8 0 0 1 188 224H164A8 8 0 0 1 156 216V212H100V216A8 8 0 0 1 92 224H68A8 8 0 0 1 60 216V211.8A36 36 0 0 1 28 176V112A40 40 0 0 1 68 72ZM108 50A8 8 0 0 0 100 58V72H156V58A8 8 0 0 0 148 50Z" fill="url(#body)" fill-rule="evenodd"/>
+    <path d="M83.51 118.49A12 12 0 0 1 100.49 101.51L132.49 133.51A12 12 0 0 1 132.49 150.49L100.49 182.49A12 12 0 0 1 83.51 165.51L107.03 142ZM162 108A12 12 0 0 1 174 120V164A12 12 0 0 1 150 164V120A12 12 0 0 1 162 108Z" fill="url(#prompt)"/>
+  </g>
+</svg>

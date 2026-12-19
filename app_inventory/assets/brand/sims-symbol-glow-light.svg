@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">SIMS symbol, glow (light plate)</title>
+  <defs>
+    <linearGradient id="b1" x1="44" y1="88" x2="212" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0B93D6"/>
+      <stop offset="1" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="b2" x1="44" y1="98" x2="212" y2="158" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#3B82F6"/>
+    </linearGradient>
+    <linearGradient id="b3" x1="44" y1="228" x2="212" y2="168" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0F2C59"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+  </defs>
+  <g id="symbol">
+    <path d="M99.9 32.1A14.0 14.0 0 0 1 109.8 28.0L187.9 28.0A10.0 10.0 0 0 1 194.9 45.1L156.1 83.9A14.0 14.0 0 0 1 146.2 88.0L68.1 88.0A10.0 10.0 0 0 1 61.1 70.9Z" fill="url(#b1)"/>
+    <path d="M61.1 115.1A10.0 10.0 0 0 1 68.1 98.0L146.2 98.0A14.0 14.0 0 0 1 156.1 102.1L194.9 140.9A10.0 10.0 0 0 1 187.9 158.0L109.8 158.0A14.0 14.0 0 0 1 99.9 153.9Z" fill="url(#b2)"/>
+    <path d="M99.9 172.1A14.0 14.0 0 0 1 109.8 168.0L187.9 168.0A10.0 10.0 0 0 1 194.9 185.1L156.1 223.9A14.0 14.0 0 0 1 146.2 228.0L68.1 228.0A10.0 10.0 0 0 1 61.1 210.9Z" fill="url(#b3)"/>
+  </g>
+</svg>

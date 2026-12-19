@@ -1,12 +1,14 @@
 part of 'auth_entry.dart';
 
 extension _AuthFrameBrand on _AuthFrameState {
-  Widget _brandBar() {
+  Widget _brandBar({bool inset = true}) {
     final fg = context.colors.primary;
     final top = widget.step.top;
     final onBack = widget.step.onBack;
     return Padding(
-      padding: EdgeInsets.fromLTRB(onBack != null ? 8 : 20, 8, 14, 8),
+      padding: inset
+          ? EdgeInsets.fromLTRB(onBack != null ? 8 : 20, 8, 14, 8)
+          : const EdgeInsets.symmetric(vertical: 12),
       child: Row(
         children: [
           if (onBack != null) ...[

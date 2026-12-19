@@ -28,18 +28,22 @@ class _CatalogHero extends StatelessWidget {
       ),
     );
 
+    final webWide = kIsWeb && chromeWide(context);
+    final radius = BorderRadius.circular(webWide ? 24 : 34);
     return TiltOnTouch(
       maxAngle: .03,
       child: DecoratedBox(
-        decoration: BoxDecoration(color: pal.hero, borderRadius: BorderRadius.circular(34)),
+        decoration: BoxDecoration(color: pal.hero, borderRadius: radius),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(34),
+          borderRadius: radius,
           child: Stack(
             children: [
               Positioned(right: -105, top: -115, child: blob(270, ExpressiveShape.softBurst, 1, .004)),
               Positioned(left: -75, bottom: 20, child: blob(170, ExpressiveShape.cookie9, -1.4, -.006)),
               Padding(
-                padding: const EdgeInsets.fromLTRB(18, 16, 16, 16),
+                padding: webWide
+                    ? const EdgeInsets.fromLTRB(28, 26, 26, 24)
+                    : const EdgeInsets.fromLTRB(18, 16, 16, 16),
                 child: LayoutBuilder(
                   builder: (context, box) {
                     // scan_hero: copy beside the 142 crate and the controls
@@ -50,14 +54,21 @@ class _CatalogHero extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         _HeroChip(icon: Icons.inventory_2_outlined, label: '$ready unit siap'),
-                        const SizedBox(height: 10),
+                        SizedBox(height: webWide ? 14 : 10),
                         _CyclingQuestion(categories),
-                        const SizedBox(height: 6),
-                        Text(
-                          categories.isEmpty
-                              ? 'Rak masih kosong. Tarik ke bawah untuk memuat ulang.'
-                              : 'Ketuk kategori di rak untuk membuka katalog, atau tekan tombol di bawah.',
-                          style: _heroBody(context),
+                        SizedBox(height: webWide ? 8 : 6),
+                        ConstrainedBox(
+                          constraints: BoxConstraints(maxWidth: webWide ? 520 : double.infinity),
+                          child: Text(
+                            categories.isEmpty
+                                ? (kIsWeb
+                                      ? 'Rak masih kosong. Klik tombol muat ulang untuk memeriksa pembaruan.'
+                                      : 'Rak masih kosong. Tarik ke bawah untuk memuat ulang.')
+                                : (kIsWeb
+                                      ? 'Klik kategori di rak untuk membuka katalog, atau pilih tombol di bawah.'
+                                      : 'Ketuk kategori di rak untuk membuka katalog, atau tekan tombol di bawah.'),
+                            style: _heroBody(context),
+                          ),
                         ),
                       ],
                     );

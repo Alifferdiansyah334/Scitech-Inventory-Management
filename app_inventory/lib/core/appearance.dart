@@ -42,7 +42,7 @@ class AppearanceController extends ChangeNotifier {
   final SharedPreferences? _prefs;
 
   /// In-memory controller for tests and previews.
-  AppearanceController.memory() : _prefs = null;
+  AppearanceController.memory({this.onboardingSeen = true}) : _prefs = null;
 
   static Future<AppearanceController> load() async {
     final prefs = await SharedPreferences.getInstance();
@@ -62,6 +62,9 @@ class AppearanceController extends ChangeNotifier {
 
   /// Default for "Kirim notifikasi WhatsApp ke admin" in the request form.
   bool whatsappByDefault = true;
+
+  /// Whether the first-launch Android onboarding tour has been completed.
+  bool onboardingSeen = false;
 
   final Map<String, AvatarChoice> _avatars = {};
 
@@ -83,6 +86,7 @@ class AppearanceController extends ChangeNotifier {
       textScale = (j['textScale'] as num?)?.toDouble() ?? 1;
       reduceMotion = j['reduceMotion'] as bool? ?? false;
       whatsappByDefault = j['whatsapp'] as bool? ?? true;
+      onboardingSeen = j['onboardingSeen'] as bool? ?? false;
       final avatars = j['avatars'] as Map<String, dynamic>? ?? {};
       for (final e in avatars.entries) {
         _avatars[e.key] = AvatarChoice.fromJson(e.value as Map<String, dynamic>);
@@ -104,6 +108,7 @@ class AppearanceController extends ChangeNotifier {
         'textScale': textScale,
         'reduceMotion': reduceMotion,
         'whatsapp': whatsappByDefault,
+        'onboardingSeen': onboardingSeen,
         'avatars': {for (final e in _avatars.entries) e.key: e.value.toJson()},
       }),
     );
@@ -142,6 +147,12 @@ class AppearanceController extends ChangeNotifier {
 
   void setWhatsappByDefault(bool value) {
     whatsappByDefault = value;
+    _save();
+  }
+
+  void setOnboardingSeen(bool value) {
+    if (onboardingSeen == value) return;
+    onboardingSeen = value;
     _save();
   }
 

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import '../../ui/components.dart';
 import '../../ui/motion.dart';
@@ -31,9 +32,9 @@ class WorkspaceChrome extends InheritedWidget {
       wide != old.wide || actions != old.actions || notice != old.notice || label != old.label;
 }
 
-/// SIMS mark (Kit Case) tinted with one colour; defaults to the hero's
-/// foreground. The white master keeps the prompt face as a cut-out, so any
-/// tint reads like the one-colour logo.
+/// SIMS Folded Prism mark tinted with one colour; defaults to the hero's
+/// foreground. The white master is pure white plus alpha, so any tint reads
+/// like the one-colour logo.
 class WhiteLogo extends StatelessWidget {
   const WhiteLogo({this.size = 28, this.color, super.key});
   final double size;
@@ -46,6 +47,19 @@ class WhiteLogo extends StatelessWidget {
       child: Image.asset('assets/brand/sims-symbol-white.png', width: size, height: size),
     ),
   );
+}
+
+/// Desktop web viewport metrics supplied by [WorkspaceShell] so [WorkspacePane]
+/// fills the browser viewport height cleanly without probing intrinsic sizes.
+class WebPaneMetrics extends InheritedWidget {
+  const WebPaneMetrics({required this.minHeight, required super.child, super.key});
+  final double minHeight;
+
+  static double minHeightOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<WebPaneMetrics>()?.minHeight ?? 0;
+
+  @override
+  bool updateShouldNotify(WebPaneMetrics old) => (minHeight - old.minHeight).abs() > .5;
 }
 
 /// True when the workspace shows the wide (rail) layout.
@@ -195,11 +209,11 @@ class SectionLayout extends StatelessWidget {
       ],
     );
     final list = WorkspacePane(
-      padding: const EdgeInsets.fromLTRB(16, 24, 16, 24),
+      padding: kIsWeb ? const EdgeInsets.fromLTRB(28, 28, 28, 32) : const EdgeInsets.fromLTRB(16, 24, 16, 24),
       child: Align(
-        alignment: AlignmentDirectional.topStart,
+        alignment: kIsWeb && aside == null ? Alignment.topCenter : AlignmentDirectional.topStart,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: maxContentWidth),
+          constraints: BoxConstraints(maxWidth: kIsWeb ? 1200.0 : maxContentWidth),
           child: main,
         ),
       ),
@@ -210,9 +224,9 @@ class SectionLayout extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(child: list),
-          const SizedBox(width: AppSpace.xl),
+          SizedBox(width: kIsWeb ? AppSpace.lg : AppSpace.xl),
           SizedBox(
-            width: box.maxWidth >= 1200 ? 460 : 400,
+            width: box.maxWidth >= 1200 ? (kIsWeb ? 440 : 460) : (kIsWeb ? 380 : 400),
             child: WorkspacePane(padding: EdgeInsets.zero, child: aside!),
           ),
         ],
@@ -228,12 +242,19 @@ class WorkspacePane extends StatelessWidget {
   final EdgeInsetsGeometry padding;
 
   @override
-  Widget build(BuildContext context) => Material(
-    color: AppColors.page,
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadii.xxl)),
-    clipBehavior: Clip.antiAlias,
-    child: Padding(padding: padding, child: child),
-  );
+  Widget build(BuildContext context) {
+    final minHeight = kIsWeb ? WebPaneMetrics.minHeightOf(context) : 0.0;
+    final inner = Padding(padding: padding, child: child);
+    return Material(
+      color: AppColors.page,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(kIsWeb ? AppRadii.xl : AppRadii.xxl),
+        side: kIsWeb ? BorderSide(color: AppColors.line.withValues(alpha: .55)) : BorderSide.none,
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: minHeight > 0 ? ConstrainedBox(constraints: BoxConstraints(minHeight: minHeight), child: inner) : inner,
+    );
+  }
 }
 
 /// Refresh failure: says what happened, keeps showing the last data.

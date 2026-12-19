@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../core/app_state.dart';
 import '../core/brand.dart';
 import '../models.dart';
@@ -34,6 +35,14 @@ class ConnectedWorkspace extends StatefulWidget {
 class _ConnectedWorkspaceState extends State<ConnectedWorkspace> with WidgetsBindingObserver, WorkspaceActions {
   int index = 0;
   String loanView = 'Pinjaman saya', loanFilter = 'Semua';
+
+  /// Earlier screens, newest last, so system Back steps back through the
+  /// tabs (and their filters) the user visited instead of leaving the app.
+  final _history = <({int index, String loanView, String loanFilter, String? catalogCategory})>[];
+
+  /// Back on the first screen with nothing to go back to arms an exit for
+  /// two seconds; a second Back within that window leaves the app.
+  DateTime? _exitArmedAt;
 
   /// Category the borrower picked on Beranda; Katalog opens filtered to it.
   String? catalogCategory;
@@ -86,19 +95,63 @@ class _ConnectedWorkspaceState extends State<ConnectedWorkspace> with WidgetsBin
 
   int _indexOf(String label) => destinations.indexWhere((d) => d.label == label);
 
-  void go(int value) => setState(() {
+  /// Applies [change] to the tab state, remembering the current screen first
+  /// when the change moves somewhere else.
+  void _navigate(VoidCallback change) {
+    final before = (index: index, loanView: loanView, loanFilter: loanFilter, catalogCategory: catalogCategory);
+    setState(change);
+    final after = (index: index, loanView: loanView, loanFilter: loanFilter, catalogCategory: catalogCategory);
+    if (after == before) return;
+    _history
+      ..remove(after)
+      ..add(before);
+    if (_history.length > 20) _history.removeAt(0);
+    _exitArmedAt = null;
+  }
+
+  /// System Back inside the workspace: the previous screen, then the first
+  /// tab, then (twice within two seconds) out of the app.
+  void _back() {
+    if (_history.isNotEmpty) {
+      final last = _history.removeLast();
+      setState(() {
+        index = last.index;
+        loanView = last.loanView;
+        loanFilter = last.loanFilter;
+        catalogCategory = last.catalogCategory;
+      });
+      return;
+    }
+    if (index != 0) {
+      setState(() {
+        index = 0;
+        loanFilter = 'Semua';
+        catalogCategory = null;
+      });
+      return;
+    }
+    final now = DateTime.now();
+    if (_exitArmedAt != null && now.difference(_exitArmedAt!) < const Duration(seconds: 2)) {
+      SystemNavigator.pop();
+      return;
+    }
+    _exitArmedAt = now;
+    message('Tekan kembali sekali lagi untuk keluar.');
+  }
+
+  void go(int value) => _navigate(() {
     index = value;
     loanFilter = 'Semua';
     catalogCategory = null;
   });
 
   /// Borrower 'Katalog', optionally filtered to one [category].
-  void openCatalog([String? category]) => setState(() {
+  void openCatalog([String? category]) => _navigate(() {
     index = _indexOf('Katalog');
     catalogCategory = category;
   });
 
-  void openOwnLoans() => setState(() {
+  void openOwnLoans() => _navigate(() {
     index = _indexOf('Pinjaman');
     loanView = 'Pinjaman saya';
     loanFilter = 'Semua';
@@ -108,7 +161,7 @@ class _ConnectedWorkspaceState extends State<ConnectedWorkspace> with WidgetsBin
   void openAdminLoans(String filter) {
     final target = _indexOf('Pinjaman');
     if (target < 0) return;
-    setState(() {
+    _navigate(() {
       index = target;
       loanFilter = filter;
     });
@@ -174,7 +227,7 @@ class _ConnectedWorkspaceState extends State<ConnectedWorkspace> with WidgetsBin
       actions: this,
       view: loanView,
       filter: loanFilter,
-      onView: (value) => setState(() {
+      onView: (value) => _navigate(() {
         loanView = value;
         loanFilter = 'Semua';
       }),
@@ -193,32 +246,40 @@ class _ConnectedWorkspaceState extends State<ConnectedWorkspace> with WidgetsBin
     final wide = MediaQuery.sizeOf(context).width >= 900;
     final updated = app.updatedAt;
     final profile = app.profile!;
-    return WorkspaceShell(
-      wide: wide,
-      destinations: entries,
-      selected: selected,
-      onSelect: go,
-      isAdmin: app.isAdmin,
-      name: profile.name,
-      email: profile.email,
-      userId: profile.id,
-      pending: app.loans.where((l) => l.status == 'pending').length,
-      progress: app.loading || working,
-      onRefresh: app.refresh,
-      onSignOut: locked ? null : signOut,
-      footnote: updated == null ? null : 'Terakhir diperbarui ${stamp(updated)} · pembaruan otomatis setiap 30 detik',
-      child: WorkspaceChrome(
+    // Back steps through earlier screens; the route itself never pops, so
+    // Back on the home screen cannot close the app by accident.
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _back();
+      },
+      child: WorkspaceShell(
         wide: wide,
-        actions: headerActions,
-        label: app.isAdmin ? 'Admin · $appName' : null,
-        notice: app.error == null
-            ? null
-            : RefreshErrorCard(
-                message: app.error!,
-                updatedAt: updated == null ? null : clockTime(updated),
-                onRetry: app.loading ? null : app.refresh,
-              ),
-        child: KeyedSubtree(key: ValueKey('${app.isAdmin}-$selected'), child: section(entries[selected].label)),
+        destinations: entries,
+        selected: selected,
+        onSelect: go,
+        isAdmin: app.isAdmin,
+        name: profile.name,
+        email: profile.email,
+        userId: profile.id,
+        pending: app.loans.where((l) => l.status == 'pending').length,
+        progress: app.loading || working,
+        onRefresh: app.refresh,
+        onSignOut: locked ? null : signOut,
+        updatedAt: updated,
+        child: WorkspaceChrome(
+          wide: wide,
+          actions: headerActions,
+          label: app.isAdmin ? 'Admin · $appName' : null,
+          notice: app.error == null
+              ? null
+              : RefreshErrorCard(
+                  message: app.error!,
+                  updatedAt: updated == null ? null : clockTime(updated),
+                  onRetry: app.loading ? null : app.refresh,
+                ),
+          child: KeyedSubtree(key: ValueKey('${app.isAdmin}-$selected'), child: section(entries[selected].label)),
+        ),
       ),
     );
   }

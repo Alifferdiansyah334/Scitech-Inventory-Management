@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' hide appBuildNumber;
 import 'api.dart';
 import 'release_info.dart';
+import 'supabase_api.dart';
 import 'update_reload_stub.dart' if (dart.library.js_interop) 'update_reload_web.dart' as web_update;
 
 class AppRelease {
@@ -18,7 +19,7 @@ class AppRelease {
   final Uri? url;
   final String? sha256;
   final int? sizeBytes;
-  static AppRelease? parse(Map<String, dynamic> data, Uri origin, bool web) {
+  static AppRelease? parse(Map<String, dynamic> data, Uri origin, bool web, {bool supabase = false}) {
     if (data['available'] != true) return null;
     final number = data['build_number'];
     final version = data['version'];
@@ -45,7 +46,7 @@ class AppRelease {
         size > 150 * 1024 * 1024) {
       throw const FormatException('Paket pembaruan tidak dapat diverifikasi.');
     }
-    final url = origin.resolve(file);
+    final url = origin.resolve(supabase ? '$supabaseReleasePath${file.substring('/releases/'.length)}' : file);
     if (url.origin != origin.origin) {
       throw const FormatException('Sumber pembaruan tidak diizinkan.');
     }
@@ -94,7 +95,7 @@ class AppUpdates extends ChangeNotifier {
       final response =
           await api.request('api/mobile/releases?platform=${isWeb ? 'web' : 'android'}', authenticated: false)
               as Map<String, dynamic>;
-      final latest = AppRelease.parse(response, Uri.parse(api.baseUrl), isWeb);
+      final latest = AppRelease.parse(response, Uri.parse(api.baseUrl), isWeb, supabase: api is SupabaseApiClient);
       if (release?.buildNumber != latest?.buildNumber) downloaded = false;
       release = latest;
     } catch (e) {

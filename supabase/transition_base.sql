@@ -2,6 +2,16 @@
 -- No data is copied from Neon, seeded, deleted, or reassigned.
 ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS phone text NOT NULL DEFAULT '';
 ALTER TABLE public.items ADD COLUMN IF NOT EXISTS admin_id uuid REFERENCES public.profiles(user_id);
+-- Ordered extra item photos (images.id values in bucket item-images).
+ALTER TABLE public.items ADD COLUMN IF NOT EXISTS gallery_image_ids jsonb NOT NULL DEFAULT '[]'::jsonb;
+ALTER TABLE public.items DROP CONSTRAINT IF EXISTS items_gallery_image_ids_check;
+ALTER TABLE public.items ADD CONSTRAINT items_gallery_image_ids_check
+  CHECK (CASE WHEN jsonb_typeof(gallery_image_ids)='array' THEN jsonb_array_length(gallery_image_ids)<=8 ELSE false END);
+-- Optional admin-typed item code: uppercase, unique case-insensitively.
+ALTER TABLE public.items ADD COLUMN IF NOT EXISTS code text;
+ALTER TABLE public.items DROP CONSTRAINT IF EXISTS items_code_check;
+ALTER TABLE public.items ADD CONSTRAINT items_code_check CHECK (code ~ '^[A-Z0-9][A-Z0-9-]{0,15}$');
+CREATE UNIQUE INDEX IF NOT EXISTS items_code_upper_key ON public.items (upper(code)) WHERE code IS NOT NULL;
 ALTER TABLE public.loans ADD COLUMN IF NOT EXISTS admin_image_id text;
 ALTER TABLE public.loans ADD COLUMN IF NOT EXISTS approved_at timestamptz;
 ALTER TABLE public.loans ADD COLUMN IF NOT EXISTS handed_over_at timestamptz;
@@ -46,6 +56,15 @@ CREATE TABLE IF NOT EXISTS public.procurements (
   created_by uuid NOT NULL REFERENCES public.profiles(user_id),
   created_at timestamptz NOT NULL DEFAULT now()
 );
+-- Admin-defined item categories; icon is a key from the clients' fixed preset.
+CREATE TABLE IF NOT EXISTS public.item_categories (
+  name text PRIMARY KEY CHECK (char_length(name) BETWEEN 1 AND 60 AND name = btrim(name)),
+  icon text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+ALTER TABLE public.item_categories DROP CONSTRAINT IF EXISTS item_categories_icon_check;
+ALTER TABLE public.item_categories ADD CONSTRAINT item_categories_icon_check CHECK (icon IN
+  ('camera','drone','audio','projector','tools','tripod','laptop','robot','cable','lighting','phone','game','book','science','sport','box'));
 CREATE INDEX IF NOT EXISTS mobile_sessions_user_idx ON public.mobile_sessions(user_id);
 CREATE INDEX IF NOT EXISTS procurements_item_idx ON public.procurements(item_id);
 CREATE INDEX IF NOT EXISTS images_owner_idx ON public.images(owner_id);
@@ -63,10 +82,11 @@ ALTER TABLE public.loans ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.images ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.mobile_sessions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.procurements ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.item_categories ENABLE ROW LEVEL SECURITY;
 -- Server routes enforce ownership and roles. Direct browser writes could
 -- otherwise bypass business transitions or change one's own role.
-REVOKE ALL ON public.profiles, public.items, public.loans, public.images, public.mobile_sessions, public.procurements FROM anon, authenticated, PUBLIC;
-GRANT SELECT, INSERT, UPDATE, DELETE ON public.profiles, public.items, public.loans, public.images, public.mobile_sessions, public.procurements TO service_role;
+REVOKE ALL ON public.profiles, public.items, public.loans, public.images, public.mobile_sessions, public.procurements, public.item_categories FROM anon, authenticated, PUBLIC;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.profiles, public.items, public.loans, public.images, public.mobile_sessions, public.procurements, public.item_categories TO service_role;
 
 CREATE SCHEMA IF NOT EXISTS sims_private;
 REVOKE ALL ON SCHEMA sims_private FROM PUBLIC, anon, authenticated;

@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../models.dart';
@@ -9,6 +10,7 @@ import '../../ui/shapes.dart';
 import '../../ui/tokens.dart';
 import '../home/inventory_jar.dart';
 import 'actions.dart';
+import 'chrome.dart';
 
 part 'queue_box.dart';
 
@@ -53,18 +55,20 @@ class QueueHero extends StatelessWidget {
         ),
       ),
     );
+    final webWide = kIsWeb && chromeWide(context);
+    final radius = BorderRadius.circular(webWide ? 24 : 34);
     final count = pending.length;
     final line = loading
         ? 'Memuat permintaan dari server.'
         : count == 0
         ? 'Tidak ada yang menunggu. Semua permintaan sudah ditangani.'
-        : 'permintaan menunggu keputusan Anda. Ketuk bola untuk meninjau.';
+        : 'permintaan menunggu keputusan Anda. ${kIsWeb ? 'Klik' : 'Ketuk'} bola untuk meninjau.';
     return TiltOnTouch(
       maxAngle: .03,
       child: DecoratedBox(
-        decoration: BoxDecoration(color: AppColors.hero, borderRadius: BorderRadius.circular(34)),
+        decoration: BoxDecoration(color: AppColors.hero, borderRadius: radius),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(34),
+          borderRadius: radius,
           child: Stack(
             children: [
               Positioned(
@@ -78,7 +82,9 @@ class QueueHero extends StatelessWidget {
                 child: ExcludeSemantics(child: blob(170, ExpressiveShape.cookie9, -1.4, -.006)),
               ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(18, 16, 16, 16),
+                padding: webWide
+                    ? const EdgeInsets.fromLTRB(28, 24, 24, 22)
+                    : const EdgeInsets.fromLTRB(18, 16, 16, 16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -99,7 +105,7 @@ class QueueHero extends StatelessWidget {
                               count == 0 ? 'Semua beres!' : 'Siap ditinjau',
                               key: ValueKey(count == 0),
                               style: text.headlineSmall!.copyWith(
-                                fontSize: 21,
+                                fontSize: webWide ? 26 : 21,
                                 fontWeight: FontWeight.w800,
                                 color: on,
                                 height: 1.12,
@@ -120,8 +126,8 @@ class QueueHero extends StatelessWidget {
                             Text(
                               line,
                               style: text.bodySmall?.copyWith(
-                                fontSize: 12.5,
-                                height: 1.38,
+                                fontSize: webWide ? 14 : 12.5,
+                                height: webWide ? 1.48 : 1.38,
                                 color: on.withValues(alpha: .9),
                               ),
                             ),

@@ -3,7 +3,7 @@
     "short_name": "SIMS",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0F2C59",
+    "background_color": "#0B1220",
     "theme_color": "#0F2C59",
     "description": "SIMS (Sistem Inventory Management Scitech): inventaris dan peminjaman barang internal Scitech.",
     "orientation": "portrait-primary",

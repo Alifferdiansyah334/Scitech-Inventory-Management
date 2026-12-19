@@ -7,9 +7,9 @@ abstract interface class TokenVault {
 }
 
 class SecureTokenVault implements TokenVault {
-  const SecureTokenVault();
+  const SecureTokenVault({String key = 'sims_mobile_session_v1'}) : _key = key;
   static const _storage = FlutterSecureStorage();
-  static const _key = 'sims_mobile_session_v1';
+  final String _key;
   @override
   Future<String?> read() => _storage.read(key: _key);
   @override

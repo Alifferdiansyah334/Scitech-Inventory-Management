@@ -1,0 +1,40 @@
+{
+  "brand": "SIMS",
+  "tagline": "Sistem Inventory Management Scitech",
+  "brief": "An internal mobile and web app where Scitech staff borrow and return equipment (cameras, drones, audio, projectors, tools) and admins manage stock, approvals and procurement. The mark must feel modern, luminous, precise, trustworthy and friendly, keep the Scitech navy heritage, shine as an app icon on a dark tile, and still work flat from a 16 px favicon to print.",
+  "adjectives": ["modern", "luminous", "precise", "trustworthy", "friendly"],
+  "criteria": "Success: a mark that shines as the app icon, reads as SIMS at 16 px with the small cut, has flat one-colour, reversed (thinned) and full-colour versions, keeps navy #0F2C59, and avoids the inventory cliches (box, cube, barcode, checkmark, literal shelves, stock-font S).",
+  "mockups": ["app-icon", "favicon-tab", "sticker", "badge", "box", "signage"],
+  "nav": ["Beranda", "Inventaris", "Peminjaman"],
+  "brand_color": "#0F2C59",
+  "tile_color": "#0B1220",
+  "greyscale": false,
+  "final": true,
+  "deck_title": "final identity",
+  "designer": "Scitech",
+  "concepts": [
+    {
+      "name": "Rack S",
+      "symbol": "../sims-symbol.svg",
+      "lockup": "../sims-horizontal.svg",
+      "stacked": "../sims-stacked.svg",
+      "symbol_on_tile": "../sims-symbol-glow.svg",
+      "stacked_on_tile": "../sims-stacked-white.svg",
+      "symbol_on_dark": "../sims-symbol-white.svg",
+      "lockup_on_dark": "../sims-horizontal-white.svg",
+      "stacked_on_dark": "../sims-stacked-white.svg",
+      "idea": "An S built from three shelves: the equipment rack and the name in one bold mark, lit from the top.",
+      "rationale": [
+        "Three 38-unit shelves joined by alternating turns read as both the letter S and a rack that holds the kit, with no box, barcode or checkmark",
+        "Flush-cut ends make one compact, near-square silhouette with two slots; the slots stay open down to 16 px with the small cut",
+        "Full colour steps from Scitech navy #0F2C59 at the bottom to bright blue #2E7CF6 at the top; on the dark Night tile the same three bands glow blue to cyan with a specular highlight"
+      ]
+    }
+  ],
+  "recommendation": "Use the glow app icon (dark Night tile) for launcher, splash and web icons; the full-colour or navy flat mark on light surfaces; the white thinned mark on navy or dark; and the small cut for 24 px and below. Keep the wordmark as outlined artwork; never retype it.",
+  "next_steps": [
+    "Match the Flutter splash and web loading screen backgrounds to SIMS Night #0B1220 if the launch handover should stay seamless",
+    "Trademark search before external use",
+    "Print proof of navy and the two blues (CMYK values are conversions, not proofed)"
+  ]
+}

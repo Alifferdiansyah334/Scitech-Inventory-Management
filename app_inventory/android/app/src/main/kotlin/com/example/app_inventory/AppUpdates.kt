@@ -77,7 +77,8 @@ class AppUpdates(private val activity: MainActivity, private val channel: Method
             require(source != null && origin != null && hash != null && Regex("^[a-f0-9]{64}$").matches(hash))
             val url = URL(source); val base = URL(origin)
             require(sameOrigin(url, base) && base.path in listOf("", "/") && base.query == null && base.ref == null)
-            require(url.query == null && url.ref == null && Regex("^/releases/[A-Za-z0-9][A-Za-z0-9._+\\-]*\\.apk$").matches(url.path))
+            require(url.query == null && url.ref == null &&
+                Regex("^/(?:releases|storage/v1/object/public/sims-releases)/[A-Za-z0-9][A-Za-z0-9._+\\-]*\\.apk$").matches(url.path))
             require(expectedVersion != null && expectedVersion > version(installed()))
             require(expectedBytes != null && expectedBytes in 1..maxBytes)
             verified = null; downloading = true

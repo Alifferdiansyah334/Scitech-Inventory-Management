@@ -1,3 +1,5 @@
+import type { CATEGORY_ICONS } from "@/lib/validators/categories";
+
 export type UserRole = "admin" | "client";
 export type LoanStatus = "pending" | "approved" | "rejected" | "returned" | "overdue" | "returning" | "borrowed" | "cancelled" | "needs_review";
 
@@ -31,16 +33,21 @@ export type Profile = {
 
 export type Item = {
   id: string;
+  code?: string | null;
   name: string;
   description?: string;
   category: string;
   quantity_total: number;
   quantity_available: number;
   image_id?: string;
+  gallery_image_ids: string[];
   image_url?: string;
   is_available: boolean;
   created_at: string;
 };
+
+export type CategoryIcon = (typeof CATEGORY_ICONS)[number];
+export type ItemCategory = { name: string; icon: CategoryIcon };
 
 export type Loan = {
   id: string;

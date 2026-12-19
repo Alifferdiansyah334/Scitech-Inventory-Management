@@ -1,0 +1,720 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="984" viewBox="0 0 1600 984"><rect width="1600" height="984" fill="#f7f7f4"/><text x="60" y="78" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="40" font-weight="700" fill="#161616">SIMS: Mascot &amp; Apple Dark-Shine Concepts</text><text x="60" y="116" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#6b6b6b">Luminous Apple-style dark app icons on top, flat navy horizontal lockups &amp; 64/32/16px scale tests below</text><rect x="60" y="150" width="474.667" height="774" rx="18" fill="#fff" stroke="#161616" stroke-width="2"/><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="90" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c0-title">SIMS Concept A — Kit Case Bot (Apple dark shine app icon)</title>
+  <defs>
+    <linearGradient id="c0-tile" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#15203B"/>
+      <stop offset="0.55" stop-color="#0B1220"/>
+      <stop offset="1" stop-color="#050811"/>
+    </linearGradient>
+    <linearGradient id="c0-rim" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="0.4" stop-color="#38BDF8" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    </linearGradient>
+    <radialGradient id="c0-ambient" cx="128" cy="132" r="124" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3B82F6" stop-opacity="0.40"/>
+      <stop offset="0.55" stop-color="#2563EB" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#1D4ED8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="c0-case-grad" x1="64" y1="224" x2="180" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1D4ED8"/>
+      <stop offset="0.42" stop-color="#2563EB"/>
+      <stop offset="0.78" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#BAE6FD"/>
+    </linearGradient>
+    <linearGradient id="c0-case-spec" x1="128" y1="32" x2="128" y2="224" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.62"/>
+      <stop offset="0.28" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="0.48" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="c0-visor-well" x1="128" y1="108" x2="128" y2="192" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#060B16"/>
+      <stop offset="1" stop-color="#0F1C36"/>
+    </linearGradient>
+    <linearGradient id="c0-eyes-cyan" x1="128" y1="180" x2="128" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="0.6" stop-color="#67E8F9"/>
+      <stop offset="1" stop-color="#ECFEFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#c0-tile)"/>
+  <rect x="1" y="1" width="254" height="254" rx="55" fill="none" stroke="url(#c0-rim)" stroke-width="2"/>
+  <g transform="translate(23.04 21.8) scale(0.82)">
+    <circle cx="128" cy="132" r="124" fill="url(#c0-ambient)"/>
+    <path d="M68 76H84V54A22 22 0 0 1 106 32H150A22 22 0 0 1 172 54V76H188A44 44 0 0 1 232 120V180A44 44 0 0 1 188 224H68A44 44 0 0 1 24 180V120A44 44 0 0 1 68 76ZM116 52A10 10 0 0 0 106 62V76H150V62A10 10 0 0 0 140 52Z" fill="none" stroke="#3B82F6" stroke-opacity="0.04" stroke-width="32" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M68 76H84V54A22 22 0 0 1 106 32H150A22 22 0 0 1 172 54V76H188A44 44 0 0 1 232 120V180A44 44 0 0 1 188 224H68A44 44 0 0 1 24 180V120A44 44 0 0 1 68 76ZM116 52A10 10 0 0 0 106 62V76H150V62A10 10 0 0 0 140 52Z" fill="none" stroke="#3B82F6" stroke-opacity="0.07" stroke-width="18" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M68 76H84V54A22 22 0 0 1 106 32H150A22 22 0 0 1 172 54V76H188A44 44 0 0 1 232 120V180A44 44 0 0 1 188 224H68A44 44 0 0 1 24 180V120A44 44 0 0 1 68 76ZM116 52A10 10 0 0 0 106 62V76H150V62A10 10 0 0 0 140 52Z" fill="none" stroke="#38BDF8" stroke-opacity="0.14" stroke-width="6" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M68 76H84V54A22 22 0 0 1 106 32H150A22 22 0 0 1 172 54V76H188A44 44 0 0 1 232 120V180A44 44 0 0 1 188 224H68A44 44 0 0 1 24 180V120A44 44 0 0 1 68 76ZM116 52A10 10 0 0 0 106 62V76H150V62A10 10 0 0 0 140 52ZM96 108H160A42 42 0 0 1 160 192H96A42 42 0 0 1 96 108Z" fill="url(#c0-case-grad)" fill-rule="evenodd"/>
+    <path d="M68 76H84V54A22 22 0 0 1 106 32H150A22 22 0 0 1 172 54V76H188A44 44 0 0 1 232 120V180A44 44 0 0 1 188 224H68A44 44 0 0 1 24 180V120A44 44 0 0 1 68 76ZM116 52A10 10 0 0 0 106 62V76H150V62A10 10 0 0 0 140 52ZM96 108H160A42 42 0 0 1 160 192H96A42 42 0 0 1 96 108Z" fill="url(#c0-case-spec)" fill-rule="evenodd"/>
+    <path d="M96 108H160A42 42 0 0 1 160 192H96A42 42 0 0 1 96 108Z" fill="url(#c0-visor-well)"/>
+    <path d="M92.34 131.66A8 8 0 0 1 103.66 120.34L127.66 144.34A8 8 0 0 1 127.66 155.66L103.66 179.66A8 8 0 0 1 92.34 168.34L110.69 150ZM156 126A10 10 0 0 1 166 136V164A10 10 0 0 1 146 164V136A10 10 0 0 1 156 126Z" fill="none" stroke="#22D3EE" stroke-opacity="0.22" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M92.34 131.66A8 8 0 0 1 103.66 120.34L127.66 144.34A8 8 0 0 1 127.66 155.66L103.66 179.66A8 8 0 0 1 92.34 168.34L110.69 150ZM156 126A10 10 0 0 1 166 136V164A10 10 0 0 1 146 164V136A10 10 0 0 1 156 126Z" fill="url(#c0-eyes-cyan)"/>
+  </g>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 600 256" x="90" y="514" width="414.667" height="120" preserveAspectRatio="xMidYMid meet">
+  <title id="l0-title">SIMS Concept A — Kit Case Bot (horizontal lockup)</title>
+  <g id="l0-symbol" transform="translate(-8 14) scale(0.88)">
+    <path fill="#0F2C59" fill-rule="evenodd" d="M68 76H84V54A22 22 0 0 1 106 32H150A22 22 0 0 1 172 54V76H188A44 44 0 0 1 232 120V180A44 44 0 0 1 188 224H68A44 44 0 0 1 24 180V120A44 44 0 0 1 68 76ZM116 52A10 10 0 0 0 106 62V76H150V62A10 10 0 0 0 140 52ZM96 108H160A42 42 0 0 1 160 192H96A42 42 0 0 1 96 108ZM92.34 131.66A8 8 0 0 1 103.66 120.34L127.66 144.34A8 8 0 0 1 127.66 155.66L103.66 179.66A8 8 0 0 1 92.34 168.34L110.69 150ZM156 126A10 10 0 0 1 166 136V164A10 10 0 0 1 146 164V136A10 10 0 0 1 156 126Z"/>
+  </g>
+  <g id="l0-wordmark" transform="translate(-44 -4)">
+    <path fill="#0F2C59" d="M280 151.11H309.48Q309.9 156.33 312.58 158.73Q315.26 161.13 319.49 161.13Q323.3 161.13 325.77 159.22Q328.24 157.32 328.24 153.93Q328.24 149.56 324.15 147.16Q320.06 144.76 310.89 141.8Q301.16 138.56 295.16 135.53Q289.17 132.49 284.72 126.64Q280.28 120.79 280.28 111.34Q280.28 101.75 285.08 94.91Q289.87 88.06 298.34 84.54Q306.8 81.01 317.52 81.01Q334.87 81.01 345.23 89.12Q355.6 97.23 356.3 111.9H326.26Q326.12 107.39 323.51 105.13Q320.9 102.87 316.81 102.87Q313.71 102.87 311.73 104.71Q309.76 106.54 309.76 109.93Q309.76 112.75 311.95 114.79Q314.13 116.84 317.38 118.32Q320.62 119.8 326.97 122.06Q336.42 125.3 342.55 128.47Q348.69 131.65 353.13 137.36Q357.57 143.07 357.57 151.82Q357.57 160.7 353.13 167.75Q348.69 174.81 340.3 178.9Q331.9 182.99 320.48 182.99Q303.13 182.99 291.99 174.74Q280.85 166.49 280 151.11ZM400.87 82.56V182H373.23V82.56ZM535.57 82.56V182H507.93V127.13L489.17 182H466.04L447.14 126.71V182H419.49V82.56H452.92L477.88 147.16L502.28 82.56ZM551.23 151.11H580.71Q581.13 156.33 583.81 158.73Q586.49 161.13 590.72 161.13Q594.53 161.13 597 159.22Q599.46 157.32 599.46 153.93Q599.46 149.56 595.37 147.16Q591.28 144.76 582.12 141.8Q572.38 138.56 566.39 135.53Q560.39 132.49 555.95 126.64Q551.51 120.79 551.51 111.34Q551.51 101.75 556.3 94.91Q561.1 88.06 569.56 84.54Q578.03 81.01 588.74 81.01Q606.09 81.01 616.46 89.12Q626.83 97.23 627.53 111.9H597.49Q597.35 107.39 594.74 105.13Q592.13 102.87 588.04 102.87Q584.94 102.87 582.96 104.71Q580.99 106.54 580.99 109.93Q580.99 112.75 583.17 114.79Q585.36 116.84 588.6 118.32Q591.85 119.8 598.19 122.06Q607.64 125.3 613.78 128.47Q619.92 131.65 624.36 137.36Q628.8 143.07 628.8 151.82Q628.8 160.7 624.36 167.75Q619.92 174.81 611.52 178.9Q603.13 182.99 591.71 182.99Q574.36 182.99 563.22 174.74Q552.07 166.49 551.23 151.11Z"/>
+  </g>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="90" y="660" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s064-title">SIMS Concept A — Kit Case Bot (Apple dark shine app icon)</title>
+  <defs>
+    <linearGradient id="s064-tile" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#15203B"/>
+      <stop offset="0.55" stop-color="#0B1220"/>
+      <stop offset="1" stop-color="#050811"/>
+    </linearGradient>
+    <linearGradient id="s064-rim" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="0.4" stop-color="#38BDF8" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    </linearGradient>
+    <radialGradient id="s064-ambient" cx="128" cy="132" r="124" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3B82F6" stop-opacity="0.40"/>
+      <stop offset="0.55" stop-color="#2563EB" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#1D4ED8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="s064-case-grad" x1="64" y1="224" x2="180" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1D4ED8"/>
+      <stop offset="0.42" stop-color="#2563EB"/>
+      <stop offset="0.78" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#BAE6FD"/>
+    </linearGradient>
+    <linearGradient id="s064-case-spec" x1="128" y1="32" x2="128" y2="224" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.62"/>
+      <stop offset="0.28" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="0.48" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="s064-visor-well" x1="128" y1="108" x2="128" y2="192" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#060B16"/>
+      <stop offset="1" stop-color="#0F1C36"/>
+    </linearGradient>
+    <linearGradient id="s064-eyes-cyan" x1="128" y1="180" x2="128" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="0.6" stop-color="#67E8F9"/>
+      <stop offset="1" stop-color="#ECFEFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#s064-tile)"/>
+  <rect x="1" y="1" width="254" height="254" rx="55" fill="none" stroke="url(#s064-rim)" stroke-width="2"/>
+  <g transform="translate(23.04 21.8) scale(0.82)">
+    <circle cx="128" cy="132" r="124" fill="url(#s064-ambient)"/>
+    <path d="M68 76H84V54A22 22 0 0 1 106 32H150A22 22 0 0 1 172 54V76H188A44 44 0 0 1 232 120V180A44 44 0 0 1 188 224H68A44 44 0 0 1 24 180V120A44 44 0 0 1 68 76ZM116 52A10 10 0 0 0 106 62V76H150V62A10 10 0 0 0 140 52Z" fill="none" stroke="#3B82F6" stroke-opacity="0.04" stroke-width="32" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M68 76H84V54A22 22 0 0 1 106 32H150A22 22 0 0 1 172 54V76H188A44 44 0 0 1 232 120V180A44 44 0 0 1 188 224H68A44 44 0 0 1 24 180V120A44 44 0 0 1 68 76ZM116 52A10 10 0 0 0 106 62V76H150V62A10 10 0 0 0 140 52Z" fill="none" stroke="#3B82F6" stroke-opacity="0.07" stroke-width="18" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M68 76H84V54A22 22 0 0 1 106 32H150A22 22 0 0 1 172 54V76H188A44 44 0 0 1 232 120V180A44 44 0 0 1 188 224H68A44 44 0 0 1 24 180V120A44 44 0 0 1 68 76ZM116 52A10 10 0 0 0 106 62V76H150V62A10 10 0 0 0 140 52Z" fill="none" stroke="#38BDF8" stroke-opacity="0.14" stroke-width="6" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M68 76H84V54A22 22 0 0 1 106 32H150A22 22 0 0 1 172 54V76H188A44 44 0 0 1 232 120V180A44 44 0 0 1 188 224H68A44 44 0 0 1 24 180V120A44 44 0 0 1 68 76ZM116 52A10 10 0 0 0 106 62V76H150V62A10 10 0 0 0 140 52ZM96 108H160A42 42 0 0 1 160 192H96A42 42 0 0 1 96 108Z" fill="url(#s064-case-grad)" fill-rule="evenodd"/>
+    <path d="M68 76H84V54A22 22 0 0 1 106 32H150A22 22 0 0 1 172 54V76H188A44 44 0 0 1 232 120V180A44 44 0 0 1 188 224H68A44 44 0 0 1 24 180V120A44 44 0 0 1 68 76ZM116 52A10 10 0 0 0 106 62V76H150V62A10 10 0 0 0 140 52ZM96 108H160A42 42 0 0 1 160 192H96A42 42 0 0 1 96 108Z" fill="url(#s064-case-spec)" fill-rule="evenodd"/>
+    <path d="M96 108H160A42 42 0 0 1 160 192H96A42 42 0 0 1 96 108Z" fill="url(#s064-visor-well)"/>
+    <path d="M92.34 131.66A8 8 0 0 1 103.66 120.34L127.66 144.34A8 8 0 0 1 127.66 155.66L103.66 179.66A8 8 0 0 1 92.34 168.34L110.69 150ZM156 126A10 10 0 0 1 166 136V164A10 10 0 0 1 146 164V136A10 10 0 0 1 156 126Z" fill="none" stroke="#22D3EE" stroke-opacity="0.22" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M92.34 131.66A8 8 0 0 1 103.66 120.34L127.66 144.34A8 8 0 0 1 127.66 155.66L103.66 179.66A8 8 0 0 1 92.34 168.34L110.69 150ZM156 126A10 10 0 0 1 166 136V164A10 10 0 0 1 146 164V136A10 10 0 0 1 156 126Z" fill="url(#s064-eyes-cyan)"/>
+  </g>
+</svg>
+</g><text x="122" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="180" y="692" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s032-title">SIMS Concept A — Kit Case Bot (Apple dark shine app icon)</title>
+  <defs>
+    <linearGradient id="s032-tile" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#15203B"/>
+      <stop offset="0.55" stop-color="#0B1220"/>
+      <stop offset="1" stop-color="#050811"/>
+    </linearGradient>
+    <linearGradient id="s032-rim" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="0.4" stop-color="#38BDF8" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    </linearGradient>
+    <radialGradient id="s032-ambient" cx="128" cy="132" r="124" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3B82F6" stop-opacity="0.40"/>
+      <stop offset="0.55" stop-color="#2563EB" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#1D4ED8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="s032-case-grad" x1="64" y1="224" x2="180" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1D4ED8"/>
+      <stop offset="0.42" stop-color="#2563EB"/>
+      <stop offset="0.78" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#BAE6FD"/>
+    </linearGradient>
+    <linearGradient id="s032-case-spec" x1="128" y1="32" x2="128" y2="224" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.62"/>
+      <stop offset="0.28" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="0.48" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="s032-visor-well" x1="128" y1="108" x2="128" y2="192" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#060B16"/>
+      <stop offset="1" stop-color="#0F1C36"/>
+    </linearGradient>
+    <linearGradient id="s032-eyes-cyan" x1="128" y1="180" x2="128" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="0.6" stop-color="#67E8F9"/>
+      <stop offset="1" stop-color="#ECFEFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#s032-tile)"/>
+  <rect x="1" y="1" width="254" height="254" rx="55" fill="none" stroke="url(#s032-rim)" stroke-width="2"/>
+  <g transform="translate(23.04 21.8) scale(0.82)">
+    <circle cx="128" cy="132" r="124" fill="url(#s032-ambient)"/>
+    <path d="M68 76H84V54A22 22 0 0 1 106 32H150A22 22 0 0 1 172 54V76H188A44 44 0 0 1 232 120V180A44 44 0 0 1 188 224H68A44 44 0 0 1 24 180V120A44 44 0 0 1 68 76ZM116 52A10 10 0 0 0 106 62V76H150V62A10 10 0 0 0 140 52Z" fill="none" stroke="#3B82F6" stroke-opacity="0.04" stroke-width="32" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M68 76H84V54A22 22 0 0 1 106 32H150A22 22 0 0 1 172 54V76H188A44 44 0 0 1 232 120V180A44 44 0 0 1 188 224H68A44 44 0 0 1 24 180V120A44 44 0 0 1 68 76ZM116 52A10 10 0 0 0 106 62V76H150V62A10 10 0 0 0 140 52Z" fill="none" stroke="#3B82F6" stroke-opacity="0.07" stroke-width="18" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M68 76H84V54A22 22 0 0 1 106 32H150A22 22 0 0 1 172 54V76H188A44 44 0 0 1 232 120V180A44 44 0 0 1 188 224H68A44 44 0 0 1 24 180V120A44 44 0 0 1 68 76ZM116 52A10 10 0 0 0 106 62V76H150V62A10 10 0 0 0 140 52Z" fill="none" stroke="#38BDF8" stroke-opacity="0.14" stroke-width="6" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M68 76H84V54A22 22 0 0 1 106 32H150A22 22 0 0 1 172 54V76H188A44 44 0 0 1 232 120V180A44 44 0 0 1 188 224H68A44 44 0 0 1 24 180V120A44 44 0 0 1 68 76ZM116 52A10 10 0 0 0 106 62V76H150V62A10 10 0 0 0 140 52ZM96 108H160A42 42 0 0 1 160 192H96A42 42 0 0 1 96 108Z" fill="url(#s032-case-grad)" fill-rule="evenodd"/>
+    <path d="M68 76H84V54A22 22 0 0 1 106 32H150A22 22 0 0 1 172 54V76H188A44 44 0 0 1 232 120V180A44 44 0 0 1 188 224H68A44 44 0 0 1 24 180V120A44 44 0 0 1 68 76ZM116 52A10 10 0 0 0 106 62V76H150V62A10 10 0 0 0 140 52ZM96 108H160A42 42 0 0 1 160 192H96A42 42 0 0 1 96 108Z" fill="url(#s032-case-spec)" fill-rule="evenodd"/>
+    <path d="M96 108H160A42 42 0 0 1 160 192H96A42 42 0 0 1 96 108Z" fill="url(#s032-visor-well)"/>
+    <path d="M92.34 131.66A8 8 0 0 1 103.66 120.34L127.66 144.34A8 8 0 0 1 127.66 155.66L103.66 179.66A8 8 0 0 1 92.34 168.34L110.69 150ZM156 126A10 10 0 0 1 166 136V164A10 10 0 0 1 146 164V136A10 10 0 0 1 156 126Z" fill="none" stroke="#22D3EE" stroke-opacity="0.22" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M92.34 131.66A8 8 0 0 1 103.66 120.34L127.66 144.34A8 8 0 0 1 127.66 155.66L103.66 179.66A8 8 0 0 1 92.34 168.34L110.69 150ZM156 126A10 10 0 0 1 166 136V164A10 10 0 0 1 146 164V136A10 10 0 0 1 156 126Z" fill="url(#s032-eyes-cyan)"/>
+  </g>
+</svg>
+</g><text x="196" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="238" y="708" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s016-title">SIMS Concept A — Kit Case Bot (Apple dark shine app icon)</title>
+  <defs>
+    <linearGradient id="s016-tile" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#15203B"/>
+      <stop offset="0.55" stop-color="#0B1220"/>
+      <stop offset="1" stop-color="#050811"/>
+    </linearGradient>
+    <linearGradient id="s016-rim" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="0.4" stop-color="#38BDF8" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    </linearGradient>
+    <radialGradient id="s016-ambient" cx="128" cy="132" r="124" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3B82F6" stop-opacity="0.40"/>
+      <stop offset="0.55" stop-color="#2563EB" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#1D4ED8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="s016-case-grad" x1="64" y1="224" x2="180" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1D4ED8"/>
+      <stop offset="0.42" stop-color="#2563EB"/>
+      <stop offset="0.78" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#BAE6FD"/>
+    </linearGradient>
+    <linearGradient id="s016-case-spec" x1="128" y1="32" x2="128" y2="224" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.62"/>
+      <stop offset="0.28" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="0.48" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="s016-visor-well" x1="128" y1="108" x2="128" y2="192" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#060B16"/>
+      <stop offset="1" stop-color="#0F1C36"/>
+    </linearGradient>
+    <linearGradient id="s016-eyes-cyan" x1="128" y1="180" x2="128" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="0.6" stop-color="#67E8F9"/>
+      <stop offset="1" stop-color="#ECFEFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#s016-tile)"/>
+  <rect x="1" y="1" width="254" height="254" rx="55" fill="none" stroke="url(#s016-rim)" stroke-width="2"/>
+  <g transform="translate(23.04 21.8) scale(0.82)">
+    <circle cx="128" cy="132" r="124" fill="url(#s016-ambient)"/>
+    <path d="M68 76H84V54A22 22 0 0 1 106 32H150A22 22 0 0 1 172 54V76H188A44 44 0 0 1 232 120V180A44 44 0 0 1 188 224H68A44 44 0 0 1 24 180V120A44 44 0 0 1 68 76ZM116 52A10 10 0 0 0 106 62V76H150V62A10 10 0 0 0 140 52Z" fill="none" stroke="#3B82F6" stroke-opacity="0.04" stroke-width="32" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M68 76H84V54A22 22 0 0 1 106 32H150A22 22 0 0 1 172 54V76H188A44 44 0 0 1 232 120V180A44 44 0 0 1 188 224H68A44 44 0 0 1 24 180V120A44 44 0 0 1 68 76ZM116 52A10 10 0 0 0 106 62V76H150V62A10 10 0 0 0 140 52Z" fill="none" stroke="#3B82F6" stroke-opacity="0.07" stroke-width="18" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M68 76H84V54A22 22 0 0 1 106 32H150A22 22 0 0 1 172 54V76H188A44 44 0 0 1 232 120V180A44 44 0 0 1 188 224H68A44 44 0 0 1 24 180V120A44 44 0 0 1 68 76ZM116 52A10 10 0 0 0 106 62V76H150V62A10 10 0 0 0 140 52Z" fill="none" stroke="#38BDF8" stroke-opacity="0.14" stroke-width="6" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M68 76H84V54A22 22 0 0 1 106 32H150A22 22 0 0 1 172 54V76H188A44 44 0 0 1 232 120V180A44 44 0 0 1 188 224H68A44 44 0 0 1 24 180V120A44 44 0 0 1 68 76ZM116 52A10 10 0 0 0 106 62V76H150V62A10 10 0 0 0 140 52ZM96 108H160A42 42 0 0 1 160 192H96A42 42 0 0 1 96 108Z" fill="url(#s016-case-grad)" fill-rule="evenodd"/>
+    <path d="M68 76H84V54A22 22 0 0 1 106 32H150A22 22 0 0 1 172 54V76H188A44 44 0 0 1 232 120V180A44 44 0 0 1 188 224H68A44 44 0 0 1 24 180V120A44 44 0 0 1 68 76ZM116 52A10 10 0 0 0 106 62V76H150V62A10 10 0 0 0 140 52ZM96 108H160A42 42 0 0 1 160 192H96A42 42 0 0 1 96 108Z" fill="url(#s016-case-spec)" fill-rule="evenodd"/>
+    <path d="M96 108H160A42 42 0 0 1 160 192H96A42 42 0 0 1 96 108Z" fill="url(#s016-visor-well)"/>
+    <path d="M92.34 131.66A8 8 0 0 1 103.66 120.34L127.66 144.34A8 8 0 0 1 127.66 155.66L103.66 179.66A8 8 0 0 1 92.34 168.34L110.69 150ZM156 126A10 10 0 0 1 166 136V164A10 10 0 0 1 146 164V136A10 10 0 0 1 156 126Z" fill="none" stroke="#22D3EE" stroke-opacity="0.22" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M92.34 131.66A8 8 0 0 1 103.66 120.34L127.66 144.34A8 8 0 0 1 127.66 155.66L103.66 179.66A8 8 0 0 1 92.34 168.34L110.69 150ZM156 126A10 10 0 0 1 166 136V164A10 10 0 0 1 146 164V136A10 10 0 0 1 156 126Z" fill="url(#s016-eyes-cyan)"/>
+  </g>
+</svg>
+</g><text x="246" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="90.0" y="780" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">A · Kit Case Bot</text><text x="90.0" y="808" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#161616" letter-spacing="1.5">RECOMMENDED</text><text x="90.0" y="842" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">Koper alat squircle dengan handle atas &amp;</text><text x="90.0" y="868" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">wajah visor prompt (&gt; |) bercahaya cyan.</text><rect x="562.667" y="150" width="474.667" height="774" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="592.667" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c1-title">SIMS Concept B — Keeper Beacon (Apple dark shine app icon)</title>
+  <defs>
+    <linearGradient id="c1-tile" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#15203B"/>
+      <stop offset="0.55" stop-color="#0B1220"/>
+      <stop offset="1" stop-color="#050811"/>
+    </linearGradient>
+    <linearGradient id="c1-rim" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="0.4" stop-color="#38BDF8" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    </linearGradient>
+    <radialGradient id="c1-ambient" cx="128" cy="136" r="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3B82F6" stop-opacity="0.38"/>
+      <stop offset="0.55" stop-color="#2563EB" stop-opacity="0.11"/>
+      <stop offset="1" stop-color="#1D4ED8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="c1-beacon-halo" cx="128" cy="40" r="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F59E0B" stop-opacity="0.48"/>
+      <stop offset="0.5" stop-color="#F59E0B" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="c1-body-grad" x1="72" y1="220" x2="184" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1D4ED8"/>
+      <stop offset="0.45" stop-color="#3B82F6"/>
+      <stop offset="0.82" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#BAE6FD"/>
+    </linearGradient>
+    <linearGradient id="c1-beacon-grad" x1="128" y1="56" x2="128" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F59E0B"/>
+      <stop offset="0.6" stop-color="#FBBF24"/>
+      <stop offset="1" stop-color="#FEF3C7"/>
+    </linearGradient>
+    <linearGradient id="c1-spec" x1="128" y1="24" x2="128" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.60"/>
+      <stop offset="0.34" stop-color="#FFFFFF" stop-opacity="0.15"/>
+      <stop offset="0.48" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="c1-visor-well" x1="128" y1="112" x2="128" y2="184" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#060B16"/>
+      <stop offset="1" stop-color="#0F1C36"/>
+    </linearGradient>
+    <linearGradient id="c1-eyes-grad" x1="128" y1="164" x2="128" y2="132" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#38BDF8"/>
+      <stop offset="0.65" stop-color="#7DD3FC"/>
+      <stop offset="1" stop-color="#F0F9FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#c1-tile)"/>
+  <rect x="1" y="1" width="254" height="254" rx="55" fill="none" stroke="url(#c1-rim)" stroke-width="2"/>
+  <g transform="translate(23.04 23.04) scale(0.82)">
+    <circle cx="128" cy="136" r="128" fill="url(#c1-ambient)"/>
+    <circle cx="128" cy="40" r="52" fill="url(#c1-beacon-halo)"/>
+    <path d="M78 76H118V61.7A22 22 0 0 0 138 61.7V76H178A46 46 0 0 1 224 122V174A46 46 0 0 1 178 220H78A46 46 0 0 1 32 174V122A46 46 0 0 1 78 76Z" fill="none" stroke="#3B82F6" stroke-opacity="0.04" stroke-width="32" stroke-linejoin="round"/>
+    <path d="M78 76H118V61.7A22 22 0 0 0 138 61.7V76H178A46 46 0 0 1 224 122V174A46 46 0 0 1 178 220H78A46 46 0 0 1 32 174V122A46 46 0 0 1 78 76Z" fill="none" stroke="#3B82F6" stroke-opacity="0.07" stroke-width="18" stroke-linejoin="round"/>
+    <path d="M78 76H118V61.7A22 22 0 0 0 138 61.7V76H178A46 46 0 0 1 224 122V174A46 46 0 0 1 178 220H78A46 46 0 0 1 32 174V122A46 46 0 0 1 78 76Z" fill="none" stroke="#38BDF8" stroke-opacity="0.14" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M112 40A16 16 0 1 1 144 40A16 16 0 1 1 112 40Z" fill="none" stroke="#F59E0B" stroke-opacity="0.16" stroke-width="10"/>
+    <path d="M78 76H118V61.7A22 22 0 0 0 138 61.7V76H178A46 46 0 0 1 224 122V174A46 46 0 0 1 178 220H78A46 46 0 0 1 32 174V122A46 46 0 0 1 78 76ZM98 112H158A36 36 0 0 1 158 184H98A36 36 0 0 1 98 112Z" fill="url(#c1-body-grad)" fill-rule="evenodd"/>
+    <path d="M78 76H118V61.7A22 22 0 0 0 138 61.7V76H178A46 46 0 0 1 224 122V174A46 46 0 0 1 178 220H78A46 46 0 0 1 32 174V122A46 46 0 0 1 78 76ZM98 112H158A36 36 0 0 1 158 184H98A36 36 0 0 1 98 112Z" fill="url(#c1-spec)" fill-rule="evenodd"/>
+    <path d="M98 112H158A36 36 0 0 1 158 184H98A36 36 0 0 1 98 112Z" fill="url(#c1-visor-well)"/>
+    <path d="M98 132A10 10 0 0 1 108 142V154A10 10 0 0 1 88 154V142A10 10 0 0 1 98 132ZM158 132A10 10 0 0 1 168 142V154A10 10 0 0 1 148 154V142A10 10 0 0 1 158 132Z" fill="none" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="8"/>
+    <path d="M98 132A10 10 0 0 1 108 142V154A10 10 0 0 1 88 154V142A10 10 0 0 1 98 132ZM158 132A10 10 0 0 1 168 142V154A10 10 0 0 1 148 154V142A10 10 0 0 1 158 132Z" fill="url(#c1-eyes-grad)"/>
+    <path d="M112 40A16 16 0 1 1 144 40A16 16 0 1 1 112 40Z" fill="url(#c1-beacon-grad)"/>
+    <path d="M112 40A16 16 0 1 1 144 40A16 16 0 1 1 112 40Z" fill="url(#c1-spec)"/>
+  </g>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 600 256" x="592.667" y="514" width="414.667" height="120" preserveAspectRatio="xMidYMid meet">
+  <title id="l1-title">SIMS Concept B — Keeper Beacon (horizontal lockup)</title>
+  <g id="l1-symbol" transform="translate(-8 15) scale(0.88)">
+    <path fill="#0F2C59" fill-rule="evenodd" d="M78 76H118V61.7A22 22 0 0 0 138 61.7V76H178A46 46 0 0 1 224 122V174A46 46 0 0 1 178 220H78A46 46 0 0 1 32 174V122A46 46 0 0 1 78 76ZM98 112H158A36 36 0 0 1 158 184H98A36 36 0 0 1 98 112ZM98 132A10 10 0 0 1 108 142V154A10 10 0 0 1 88 154V142A10 10 0 0 1 98 132ZM158 132A10 10 0 0 1 168 142V154A10 10 0 0 1 148 154V142A10 10 0 0 1 158 132ZM112 40A16 16 0 1 1 144 40A16 16 0 1 1 112 40Z"/>
+  </g>
+  <g id="l1-wordmark" transform="translate(-44 -4)">
+    <path fill="#0F2C59" d="M280 151.11H309.48Q309.9 156.33 312.58 158.73Q315.26 161.13 319.49 161.13Q323.3 161.13 325.77 159.22Q328.24 157.32 328.24 153.93Q328.24 149.56 324.15 147.16Q320.06 144.76 310.89 141.8Q301.16 138.56 295.16 135.53Q289.17 132.49 284.72 126.64Q280.28 120.79 280.28 111.34Q280.28 101.75 285.08 94.91Q289.87 88.06 298.34 84.54Q306.8 81.01 317.52 81.01Q334.87 81.01 345.23 89.12Q355.6 97.23 356.3 111.9H326.26Q326.12 107.39 323.51 105.13Q320.9 102.87 316.81 102.87Q313.71 102.87 311.73 104.71Q309.76 106.54 309.76 109.93Q309.76 112.75 311.95 114.79Q314.13 116.84 317.38 118.32Q320.62 119.8 326.97 122.06Q336.42 125.3 342.55 128.47Q348.69 131.65 353.13 137.36Q357.57 143.07 357.57 151.82Q357.57 160.7 353.13 167.75Q348.69 174.81 340.3 178.9Q331.9 182.99 320.48 182.99Q303.13 182.99 291.99 174.74Q280.85 166.49 280 151.11ZM400.87 82.56V182H373.23V82.56ZM535.57 82.56V182H507.93V127.13L489.17 182H466.04L447.14 126.71V182H419.49V82.56H452.92L477.88 147.16L502.28 82.56ZM551.23 151.11H580.71Q581.13 156.33 583.81 158.73Q586.49 161.13 590.72 161.13Q594.53 161.13 597 159.22Q599.46 157.32 599.46 153.93Q599.46 149.56 595.37 147.16Q591.28 144.76 582.12 141.8Q572.38 138.56 566.39 135.53Q560.39 132.49 555.95 126.64Q551.51 120.79 551.51 111.34Q551.51 101.75 556.3 94.91Q561.1 88.06 569.56 84.54Q578.03 81.01 588.74 81.01Q606.09 81.01 616.46 89.12Q626.83 97.23 627.53 111.9H597.49Q597.35 107.39 594.74 105.13Q592.13 102.87 588.04 102.87Q584.94 102.87 582.96 104.71Q580.99 106.54 580.99 109.93Q580.99 112.75 583.17 114.79Q585.36 116.84 588.6 118.32Q591.85 119.8 598.19 122.06Q607.64 125.3 613.78 128.47Q619.92 131.65 624.36 137.36Q628.8 143.07 628.8 151.82Q628.8 160.7 624.36 167.75Q619.92 174.81 611.52 178.9Q603.13 182.99 591.71 182.99Q574.36 182.99 563.22 174.74Q552.07 166.49 551.23 151.11Z"/>
+  </g>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="592.667" y="660" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s164-title">SIMS Concept B — Keeper Beacon (Apple dark shine app icon)</title>
+  <defs>
+    <linearGradient id="s164-tile" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#15203B"/>
+      <stop offset="0.55" stop-color="#0B1220"/>
+      <stop offset="1" stop-color="#050811"/>
+    </linearGradient>
+    <linearGradient id="s164-rim" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="0.4" stop-color="#38BDF8" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    </linearGradient>
+    <radialGradient id="s164-ambient" cx="128" cy="136" r="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3B82F6" stop-opacity="0.38"/>
+      <stop offset="0.55" stop-color="#2563EB" stop-opacity="0.11"/>
+      <stop offset="1" stop-color="#1D4ED8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="s164-beacon-halo" cx="128" cy="40" r="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F59E0B" stop-opacity="0.48"/>
+      <stop offset="0.5" stop-color="#F59E0B" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="s164-body-grad" x1="72" y1="220" x2="184" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1D4ED8"/>
+      <stop offset="0.45" stop-color="#3B82F6"/>
+      <stop offset="0.82" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#BAE6FD"/>
+    </linearGradient>
+    <linearGradient id="s164-beacon-grad" x1="128" y1="56" x2="128" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F59E0B"/>
+      <stop offset="0.6" stop-color="#FBBF24"/>
+      <stop offset="1" stop-color="#FEF3C7"/>
+    </linearGradient>
+    <linearGradient id="s164-spec" x1="128" y1="24" x2="128" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.60"/>
+      <stop offset="0.34" stop-color="#FFFFFF" stop-opacity="0.15"/>
+      <stop offset="0.48" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="s164-visor-well" x1="128" y1="112" x2="128" y2="184" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#060B16"/>
+      <stop offset="1" stop-color="#0F1C36"/>
+    </linearGradient>
+    <linearGradient id="s164-eyes-grad" x1="128" y1="164" x2="128" y2="132" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#38BDF8"/>
+      <stop offset="0.65" stop-color="#7DD3FC"/>
+      <stop offset="1" stop-color="#F0F9FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#s164-tile)"/>
+  <rect x="1" y="1" width="254" height="254" rx="55" fill="none" stroke="url(#s164-rim)" stroke-width="2"/>
+  <g transform="translate(23.04 23.04) scale(0.82)">
+    <circle cx="128" cy="136" r="128" fill="url(#s164-ambient)"/>
+    <circle cx="128" cy="40" r="52" fill="url(#s164-beacon-halo)"/>
+    <path d="M78 76H118V61.7A22 22 0 0 0 138 61.7V76H178A46 46 0 0 1 224 122V174A46 46 0 0 1 178 220H78A46 46 0 0 1 32 174V122A46 46 0 0 1 78 76Z" fill="none" stroke="#3B82F6" stroke-opacity="0.04" stroke-width="32" stroke-linejoin="round"/>
+    <path d="M78 76H118V61.7A22 22 0 0 0 138 61.7V76H178A46 46 0 0 1 224 122V174A46 46 0 0 1 178 220H78A46 46 0 0 1 32 174V122A46 46 0 0 1 78 76Z" fill="none" stroke="#3B82F6" stroke-opacity="0.07" stroke-width="18" stroke-linejoin="round"/>
+    <path d="M78 76H118V61.7A22 22 0 0 0 138 61.7V76H178A46 46 0 0 1 224 122V174A46 46 0 0 1 178 220H78A46 46 0 0 1 32 174V122A46 46 0 0 1 78 76Z" fill="none" stroke="#38BDF8" stroke-opacity="0.14" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M112 40A16 16 0 1 1 144 40A16 16 0 1 1 112 40Z" fill="none" stroke="#F59E0B" stroke-opacity="0.16" stroke-width="10"/>
+    <path d="M78 76H118V61.7A22 22 0 0 0 138 61.7V76H178A46 46 0 0 1 224 122V174A46 46 0 0 1 178 220H78A46 46 0 0 1 32 174V122A46 46 0 0 1 78 76ZM98 112H158A36 36 0 0 1 158 184H98A36 36 0 0 1 98 112Z" fill="url(#s164-body-grad)" fill-rule="evenodd"/>
+    <path d="M78 76H118V61.7A22 22 0 0 0 138 61.7V76H178A46 46 0 0 1 224 122V174A46 46 0 0 1 178 220H78A46 46 0 0 1 32 174V122A46 46 0 0 1 78 76ZM98 112H158A36 36 0 0 1 158 184H98A36 36 0 0 1 98 112Z" fill="url(#s164-spec)" fill-rule="evenodd"/>
+    <path d="M98 112H158A36 36 0 0 1 158 184H98A36 36 0 0 1 98 112Z" fill="url(#s164-visor-well)"/>
+    <path d="M98 132A10 10 0 0 1 108 142V154A10 10 0 0 1 88 154V142A10 10 0 0 1 98 132ZM158 132A10 10 0 0 1 168 142V154A10 10 0 0 1 148 154V142A10 10 0 0 1 158 132Z" fill="none" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="8"/>
+    <path d="M98 132A10 10 0 0 1 108 142V154A10 10 0 0 1 88 154V142A10 10 0 0 1 98 132ZM158 132A10 10 0 0 1 168 142V154A10 10 0 0 1 148 154V142A10 10 0 0 1 158 132Z" fill="url(#s164-eyes-grad)"/>
+    <path d="M112 40A16 16 0 1 1 144 40A16 16 0 1 1 112 40Z" fill="url(#s164-beacon-grad)"/>
+    <path d="M112 40A16 16 0 1 1 144 40A16 16 0 1 1 112 40Z" fill="url(#s164-spec)"/>
+  </g>
+</svg>
+</g><text x="624.667" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="682.667" y="692" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s132-title">SIMS Concept B — Keeper Beacon (Apple dark shine app icon)</title>
+  <defs>
+    <linearGradient id="s132-tile" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#15203B"/>
+      <stop offset="0.55" stop-color="#0B1220"/>
+      <stop offset="1" stop-color="#050811"/>
+    </linearGradient>
+    <linearGradient id="s132-rim" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="0.4" stop-color="#38BDF8" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    </linearGradient>
+    <radialGradient id="s132-ambient" cx="128" cy="136" r="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3B82F6" stop-opacity="0.38"/>
+      <stop offset="0.55" stop-color="#2563EB" stop-opacity="0.11"/>
+      <stop offset="1" stop-color="#1D4ED8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="s132-beacon-halo" cx="128" cy="40" r="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F59E0B" stop-opacity="0.48"/>
+      <stop offset="0.5" stop-color="#F59E0B" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="s132-body-grad" x1="72" y1="220" x2="184" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1D4ED8"/>
+      <stop offset="0.45" stop-color="#3B82F6"/>
+      <stop offset="0.82" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#BAE6FD"/>
+    </linearGradient>
+    <linearGradient id="s132-beacon-grad" x1="128" y1="56" x2="128" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F59E0B"/>
+      <stop offset="0.6" stop-color="#FBBF24"/>
+      <stop offset="1" stop-color="#FEF3C7"/>
+    </linearGradient>
+    <linearGradient id="s132-spec" x1="128" y1="24" x2="128" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.60"/>
+      <stop offset="0.34" stop-color="#FFFFFF" stop-opacity="0.15"/>
+      <stop offset="0.48" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="s132-visor-well" x1="128" y1="112" x2="128" y2="184" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#060B16"/>
+      <stop offset="1" stop-color="#0F1C36"/>
+    </linearGradient>
+    <linearGradient id="s132-eyes-grad" x1="128" y1="164" x2="128" y2="132" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#38BDF8"/>
+      <stop offset="0.65" stop-color="#7DD3FC"/>
+      <stop offset="1" stop-color="#F0F9FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#s132-tile)"/>
+  <rect x="1" y="1" width="254" height="254" rx="55" fill="none" stroke="url(#s132-rim)" stroke-width="2"/>
+  <g transform="translate(23.04 23.04) scale(0.82)">
+    <circle cx="128" cy="136" r="128" fill="url(#s132-ambient)"/>
+    <circle cx="128" cy="40" r="52" fill="url(#s132-beacon-halo)"/>
+    <path d="M78 76H118V61.7A22 22 0 0 0 138 61.7V76H178A46 46 0 0 1 224 122V174A46 46 0 0 1 178 220H78A46 46 0 0 1 32 174V122A46 46 0 0 1 78 76Z" fill="none" stroke="#3B82F6" stroke-opacity="0.04" stroke-width="32" stroke-linejoin="round"/>
+    <path d="M78 76H118V61.7A22 22 0 0 0 138 61.7V76H178A46 46 0 0 1 224 122V174A46 46 0 0 1 178 220H78A46 46 0 0 1 32 174V122A46 46 0 0 1 78 76Z" fill="none" stroke="#3B82F6" stroke-opacity="0.07" stroke-width="18" stroke-linejoin="round"/>
+    <path d="M78 76H118V61.7A22 22 0 0 0 138 61.7V76H178A46 46 0 0 1 224 122V174A46 46 0 0 1 178 220H78A46 46 0 0 1 32 174V122A46 46 0 0 1 78 76Z" fill="none" stroke="#38BDF8" stroke-opacity="0.14" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M112 40A16 16 0 1 1 144 40A16 16 0 1 1 112 40Z" fill="none" stroke="#F59E0B" stroke-opacity="0.16" stroke-width="10"/>
+    <path d="M78 76H118V61.7A22 22 0 0 0 138 61.7V76H178A46 46 0 0 1 224 122V174A46 46 0 0 1 178 220H78A46 46 0 0 1 32 174V122A46 46 0 0 1 78 76ZM98 112H158A36 36 0 0 1 158 184H98A36 36 0 0 1 98 112Z" fill="url(#s132-body-grad)" fill-rule="evenodd"/>
+    <path d="M78 76H118V61.7A22 22 0 0 0 138 61.7V76H178A46 46 0 0 1 224 122V174A46 46 0 0 1 178 220H78A46 46 0 0 1 32 174V122A46 46 0 0 1 78 76ZM98 112H158A36 36 0 0 1 158 184H98A36 36 0 0 1 98 112Z" fill="url(#s132-spec)" fill-rule="evenodd"/>
+    <path d="M98 112H158A36 36 0 0 1 158 184H98A36 36 0 0 1 98 112Z" fill="url(#s132-visor-well)"/>
+    <path d="M98 132A10 10 0 0 1 108 142V154A10 10 0 0 1 88 154V142A10 10 0 0 1 98 132ZM158 132A10 10 0 0 1 168 142V154A10 10 0 0 1 148 154V142A10 10 0 0 1 158 132Z" fill="none" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="8"/>
+    <path d="M98 132A10 10 0 0 1 108 142V154A10 10 0 0 1 88 154V142A10 10 0 0 1 98 132ZM158 132A10 10 0 0 1 168 142V154A10 10 0 0 1 148 154V142A10 10 0 0 1 158 132Z" fill="url(#s132-eyes-grad)"/>
+    <path d="M112 40A16 16 0 1 1 144 40A16 16 0 1 1 112 40Z" fill="url(#s132-beacon-grad)"/>
+    <path d="M112 40A16 16 0 1 1 144 40A16 16 0 1 1 112 40Z" fill="url(#s132-spec)"/>
+  </g>
+</svg>
+</g><text x="698.667" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="740.667" y="708" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s116-title">SIMS Concept B — Keeper Beacon (Apple dark shine app icon)</title>
+  <defs>
+    <linearGradient id="s116-tile" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#15203B"/>
+      <stop offset="0.55" stop-color="#0B1220"/>
+      <stop offset="1" stop-color="#050811"/>
+    </linearGradient>
+    <linearGradient id="s116-rim" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="0.4" stop-color="#38BDF8" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    </linearGradient>
+    <radialGradient id="s116-ambient" cx="128" cy="136" r="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3B82F6" stop-opacity="0.38"/>
+      <stop offset="0.55" stop-color="#2563EB" stop-opacity="0.11"/>
+      <stop offset="1" stop-color="#1D4ED8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="s116-beacon-halo" cx="128" cy="40" r="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F59E0B" stop-opacity="0.48"/>
+      <stop offset="0.5" stop-color="#F59E0B" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="s116-body-grad" x1="72" y1="220" x2="184" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1D4ED8"/>
+      <stop offset="0.45" stop-color="#3B82F6"/>
+      <stop offset="0.82" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#BAE6FD"/>
+    </linearGradient>
+    <linearGradient id="s116-beacon-grad" x1="128" y1="56" x2="128" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F59E0B"/>
+      <stop offset="0.6" stop-color="#FBBF24"/>
+      <stop offset="1" stop-color="#FEF3C7"/>
+    </linearGradient>
+    <linearGradient id="s116-spec" x1="128" y1="24" x2="128" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.60"/>
+      <stop offset="0.34" stop-color="#FFFFFF" stop-opacity="0.15"/>
+      <stop offset="0.48" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="s116-visor-well" x1="128" y1="112" x2="128" y2="184" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#060B16"/>
+      <stop offset="1" stop-color="#0F1C36"/>
+    </linearGradient>
+    <linearGradient id="s116-eyes-grad" x1="128" y1="164" x2="128" y2="132" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#38BDF8"/>
+      <stop offset="0.65" stop-color="#7DD3FC"/>
+      <stop offset="1" stop-color="#F0F9FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#s116-tile)"/>
+  <rect x="1" y="1" width="254" height="254" rx="55" fill="none" stroke="url(#s116-rim)" stroke-width="2"/>
+  <g transform="translate(23.04 23.04) scale(0.82)">
+    <circle cx="128" cy="136" r="128" fill="url(#s116-ambient)"/>
+    <circle cx="128" cy="40" r="52" fill="url(#s116-beacon-halo)"/>
+    <path d="M78 76H118V61.7A22 22 0 0 0 138 61.7V76H178A46 46 0 0 1 224 122V174A46 46 0 0 1 178 220H78A46 46 0 0 1 32 174V122A46 46 0 0 1 78 76Z" fill="none" stroke="#3B82F6" stroke-opacity="0.04" stroke-width="32" stroke-linejoin="round"/>
+    <path d="M78 76H118V61.7A22 22 0 0 0 138 61.7V76H178A46 46 0 0 1 224 122V174A46 46 0 0 1 178 220H78A46 46 0 0 1 32 174V122A46 46 0 0 1 78 76Z" fill="none" stroke="#3B82F6" stroke-opacity="0.07" stroke-width="18" stroke-linejoin="round"/>
+    <path d="M78 76H118V61.7A22 22 0 0 0 138 61.7V76H178A46 46 0 0 1 224 122V174A46 46 0 0 1 178 220H78A46 46 0 0 1 32 174V122A46 46 0 0 1 78 76Z" fill="none" stroke="#38BDF8" stroke-opacity="0.14" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M112 40A16 16 0 1 1 144 40A16 16 0 1 1 112 40Z" fill="none" stroke="#F59E0B" stroke-opacity="0.16" stroke-width="10"/>
+    <path d="M78 76H118V61.7A22 22 0 0 0 138 61.7V76H178A46 46 0 0 1 224 122V174A46 46 0 0 1 178 220H78A46 46 0 0 1 32 174V122A46 46 0 0 1 78 76ZM98 112H158A36 36 0 0 1 158 184H98A36 36 0 0 1 98 112Z" fill="url(#s116-body-grad)" fill-rule="evenodd"/>
+    <path d="M78 76H118V61.7A22 22 0 0 0 138 61.7V76H178A46 46 0 0 1 224 122V174A46 46 0 0 1 178 220H78A46 46 0 0 1 32 174V122A46 46 0 0 1 78 76ZM98 112H158A36 36 0 0 1 158 184H98A36 36 0 0 1 98 112Z" fill="url(#s116-spec)" fill-rule="evenodd"/>
+    <path d="M98 112H158A36 36 0 0 1 158 184H98A36 36 0 0 1 98 112Z" fill="url(#s116-visor-well)"/>
+    <path d="M98 132A10 10 0 0 1 108 142V154A10 10 0 0 1 88 154V142A10 10 0 0 1 98 132ZM158 132A10 10 0 0 1 168 142V154A10 10 0 0 1 148 154V142A10 10 0 0 1 158 132Z" fill="none" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="8"/>
+    <path d="M98 132A10 10 0 0 1 108 142V154A10 10 0 0 1 88 154V142A10 10 0 0 1 98 132ZM158 132A10 10 0 0 1 168 142V154A10 10 0 0 1 148 154V142A10 10 0 0 1 158 132Z" fill="url(#s116-eyes-grad)"/>
+    <path d="M112 40A16 16 0 1 1 144 40A16 16 0 1 1 112 40Z" fill="url(#s116-beacon-grad)"/>
+    <path d="M112 40A16 16 0 1 1 144 40A16 16 0 1 1 112 40Z" fill="url(#s116-spec)"/>
+  </g>
+</svg>
+</g><text x="748.667" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="592.6666666666667" y="780" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">B · Keeper Beacon</text><text x="592.6666666666667" y="814" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">Robot penjaga inventaris dengan lampu</text><text x="592.6666666666667" y="840" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">status amber di atas kepala &amp; visor kapsul</text><text x="592.6666666666667" y="866" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">ramah.</text><rect x="1065.33" y="150" width="474.667" height="774" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1095.33" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c2-title">SIMS Concept C — Crate Companion (Apple dark shine app icon)</title>
+  <defs>
+    <linearGradient id="c2-tile" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#15203B"/>
+      <stop offset="0.55" stop-color="#0B1220"/>
+      <stop offset="1" stop-color="#050811"/>
+    </linearGradient>
+    <linearGradient id="c2-rim" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="0.4" stop-color="#38BDF8" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    </linearGradient>
+    <radialGradient id="c2-ambient" cx="128" cy="132" r="126" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3B82F6" stop-opacity="0.40"/>
+      <stop offset="0.55" stop-color="#2563EB" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#1D4ED8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="c2-crate-grad" x1="64" y1="220" x2="184" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1D4ED8"/>
+      <stop offset="0.45" stop-color="#2563EB"/>
+      <stop offset="0.8" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#BAE6FD"/>
+    </linearGradient>
+    <linearGradient id="c2-spec" x1="128" y1="28" x2="128" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.62"/>
+      <stop offset="0.3" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="0.48" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="c2-visor-well" x1="128" y1="106" x2="128" y2="182" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#060B16"/>
+      <stop offset="1" stop-color="#0F1C36"/>
+    </linearGradient>
+    <linearGradient id="c2-eyes-emerald" x1="128" y1="158" x2="128" y2="126" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#34D399"/>
+      <stop offset="0.55" stop-color="#67E8F9"/>
+      <stop offset="1" stop-color="#ECFEFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#c2-tile)"/>
+  <rect x="1" y="1" width="254" height="254" rx="55" fill="none" stroke="url(#c2-rim)" stroke-width="2"/>
+  <g transform="translate(23.04 21.8) scale(0.82)">
+    <circle cx="128" cy="132" r="126" fill="url(#c2-ambient)"/>
+    <path d="M80 68H88V48A20 20 0 0 1 108 28H148A20 20 0 0 1 168 48V68H176A40 40 0 0 1 216 108V114H222A14 14 0 0 1 236 128V160A14 14 0 0 1 222 174H216V180A40 40 0 0 1 176 220H80A40 40 0 0 1 40 180V174H34A14 14 0 0 1 20 160V128A14 14 0 0 1 34 114H40V108A40 40 0 0 1 80 68ZM112 46A8 8 0 0 0 104 54V68H152V54A8 8 0 0 0 144 46Z" fill="none" stroke="#3B82F6" stroke-opacity="0.04" stroke-width="32" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M80 68H88V48A20 20 0 0 1 108 28H148A20 20 0 0 1 168 48V68H176A40 40 0 0 1 216 108V114H222A14 14 0 0 1 236 128V160A14 14 0 0 1 222 174H216V180A40 40 0 0 1 176 220H80A40 40 0 0 1 40 180V174H34A14 14 0 0 1 20 160V128A14 14 0 0 1 34 114H40V108A40 40 0 0 1 80 68ZM112 46A8 8 0 0 0 104 54V68H152V54A8 8 0 0 0 144 46Z" fill="none" stroke="#3B82F6" stroke-opacity="0.07" stroke-width="18" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M80 68H88V48A20 20 0 0 1 108 28H148A20 20 0 0 1 168 48V68H176A40 40 0 0 1 216 108V114H222A14 14 0 0 1 236 128V160A14 14 0 0 1 222 174H216V180A40 40 0 0 1 176 220H80A40 40 0 0 1 40 180V174H34A14 14 0 0 1 20 160V128A14 14 0 0 1 34 114H40V108A40 40 0 0 1 80 68ZM112 46A8 8 0 0 0 104 54V68H152V54A8 8 0 0 0 144 46Z" fill="none" stroke="#38BDF8" stroke-opacity="0.14" stroke-width="6" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M80 68H88V48A20 20 0 0 1 108 28H148A20 20 0 0 1 168 48V68H176A40 40 0 0 1 216 108V114H222A14 14 0 0 1 236 128V160A14 14 0 0 1 222 174H216V180A40 40 0 0 1 176 220H80A40 40 0 0 1 40 180V174H34A14 14 0 0 1 20 160V128A14 14 0 0 1 34 114H40V108A40 40 0 0 1 80 68ZM112 46A8 8 0 0 0 104 54V68H152V54A8 8 0 0 0 144 46ZM100 106H156A38 38 0 0 1 156 182H100A38 38 0 0 1 100 106Z" fill="url(#c2-crate-grad)" fill-rule="evenodd"/>
+    <path d="M80 68H88V48A20 20 0 0 1 108 28H148A20 20 0 0 1 168 48V68H176A40 40 0 0 1 216 108V114H222A14 14 0 0 1 236 128V160A14 14 0 0 1 222 174H216V180A40 40 0 0 1 176 220H80A40 40 0 0 1 40 180V174H34A14 14 0 0 1 20 160V128A14 14 0 0 1 34 114H40V108A40 40 0 0 1 80 68ZM112 46A8 8 0 0 0 104 54V68H152V54A8 8 0 0 0 144 46ZM100 106H156A38 38 0 0 1 156 182H100A38 38 0 0 1 100 106Z" fill="url(#c2-spec)" fill-rule="evenodd"/>
+    <path d="M100 106H156A38 38 0 0 1 156 182H100A38 38 0 0 1 100 106Z" fill="url(#c2-visor-well)"/>
+    <path d="M84 148A18 18 0 0 1 120 148A7 7 0 0 1 106 148A4 4 0 0 0 98 148A7 7 0 0 1 84 148ZM136 148A18 18 0 0 1 172 148A7 7 0 0 1 158 148A4 4 0 0 0 150 148A7 7 0 0 1 136 148Z" fill="none" stroke="#38BDF8" stroke-opacity="0.24" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M84 148A18 18 0 0 1 120 148A7 7 0 0 1 106 148A4 4 0 0 0 98 148A7 7 0 0 1 84 148ZM136 148A18 18 0 0 1 172 148A7 7 0 0 1 158 148A4 4 0 0 0 150 148A7 7 0 0 1 136 148Z" fill="url(#c2-eyes-emerald)"/>
+  </g>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 600 256" x="1095.33" y="514" width="414.667" height="120" preserveAspectRatio="xMidYMid meet">
+  <title id="l2-title">SIMS Concept C — Crate Companion (horizontal lockup)</title>
+  <g id="l2-symbol" transform="translate(-8 14) scale(0.88)">
+    <path fill="#0F2C59" fill-rule="evenodd" d="M80 68H88V48A20 20 0 0 1 108 28H148A20 20 0 0 1 168 48V68H176A40 40 0 0 1 216 108V114H222A14 14 0 0 1 236 128V160A14 14 0 0 1 222 174H216V180A40 40 0 0 1 176 220H80A40 40 0 0 1 40 180V174H34A14 14 0 0 1 20 160V128A14 14 0 0 1 34 114H40V108A40 40 0 0 1 80 68ZM112 46A8 8 0 0 0 104 54V68H152V54A8 8 0 0 0 144 46ZM100 106H156A38 38 0 0 1 156 182H100A38 38 0 0 1 100 106ZM84 148A18 18 0 0 1 120 148A7 7 0 0 1 106 148A4 4 0 0 0 98 148A7 7 0 0 1 84 148ZM136 148A18 18 0 0 1 172 148A7 7 0 0 1 158 148A4 4 0 0 0 150 148A7 7 0 0 1 136 148Z"/>
+  </g>
+  <g id="l2-wordmark" transform="translate(-44 -4)">
+    <path fill="#0F2C59" d="M280 151.11H309.48Q309.9 156.33 312.58 158.73Q315.26 161.13 319.49 161.13Q323.3 161.13 325.77 159.22Q328.24 157.32 328.24 153.93Q328.24 149.56 324.15 147.16Q320.06 144.76 310.89 141.8Q301.16 138.56 295.16 135.53Q289.17 132.49 284.72 126.64Q280.28 120.79 280.28 111.34Q280.28 101.75 285.08 94.91Q289.87 88.06 298.34 84.54Q306.8 81.01 317.52 81.01Q334.87 81.01 345.23 89.12Q355.6 97.23 356.3 111.9H326.26Q326.12 107.39 323.51 105.13Q320.9 102.87 316.81 102.87Q313.71 102.87 311.73 104.71Q309.76 106.54 309.76 109.93Q309.76 112.75 311.95 114.79Q314.13 116.84 317.38 118.32Q320.62 119.8 326.97 122.06Q336.42 125.3 342.55 128.47Q348.69 131.65 353.13 137.36Q357.57 143.07 357.57 151.82Q357.57 160.7 353.13 167.75Q348.69 174.81 340.3 178.9Q331.9 182.99 320.48 182.99Q303.13 182.99 291.99 174.74Q280.85 166.49 280 151.11ZM400.87 82.56V182H373.23V82.56ZM535.57 82.56V182H507.93V127.13L489.17 182H466.04L447.14 126.71V182H419.49V82.56H452.92L477.88 147.16L502.28 82.56ZM551.23 151.11H580.71Q581.13 156.33 583.81 158.73Q586.49 161.13 590.72 161.13Q594.53 161.13 597 159.22Q599.46 157.32 599.46 153.93Q599.46 149.56 595.37 147.16Q591.28 144.76 582.12 141.8Q572.38 138.56 566.39 135.53Q560.39 132.49 555.95 126.64Q551.51 120.79 551.51 111.34Q551.51 101.75 556.3 94.91Q561.1 88.06 569.56 84.54Q578.03 81.01 588.74 81.01Q606.09 81.01 616.46 89.12Q626.83 97.23 627.53 111.9H597.49Q597.35 107.39 594.74 105.13Q592.13 102.87 588.04 102.87Q584.94 102.87 582.96 104.71Q580.99 106.54 580.99 109.93Q580.99 112.75 583.17 114.79Q585.36 116.84 588.6 118.32Q591.85 119.8 598.19 122.06Q607.64 125.3 613.78 128.47Q619.92 131.65 624.36 137.36Q628.8 143.07 628.8 151.82Q628.8 160.7 624.36 167.75Q619.92 174.81 611.52 178.9Q603.13 182.99 591.71 182.99Q574.36 182.99 563.22 174.74Q552.07 166.49 551.23 151.11Z"/>
+  </g>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1095.33" y="660" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s264-title">SIMS Concept C — Crate Companion (Apple dark shine app icon)</title>
+  <defs>
+    <linearGradient id="s264-tile" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#15203B"/>
+      <stop offset="0.55" stop-color="#0B1220"/>
+      <stop offset="1" stop-color="#050811"/>
+    </linearGradient>
+    <linearGradient id="s264-rim" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="0.4" stop-color="#38BDF8" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    </linearGradient>
+    <radialGradient id="s264-ambient" cx="128" cy="132" r="126" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3B82F6" stop-opacity="0.40"/>
+      <stop offset="0.55" stop-color="#2563EB" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#1D4ED8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="s264-crate-grad" x1="64" y1="220" x2="184" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1D4ED8"/>
+      <stop offset="0.45" stop-color="#2563EB"/>
+      <stop offset="0.8" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#BAE6FD"/>
+    </linearGradient>
+    <linearGradient id="s264-spec" x1="128" y1="28" x2="128" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.62"/>
+      <stop offset="0.3" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="0.48" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="s264-visor-well" x1="128" y1="106" x2="128" y2="182" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#060B16"/>
+      <stop offset="1" stop-color="#0F1C36"/>
+    </linearGradient>
+    <linearGradient id="s264-eyes-emerald" x1="128" y1="158" x2="128" y2="126" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#34D399"/>
+      <stop offset="0.55" stop-color="#67E8F9"/>
+      <stop offset="1" stop-color="#ECFEFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#s264-tile)"/>
+  <rect x="1" y="1" width="254" height="254" rx="55" fill="none" stroke="url(#s264-rim)" stroke-width="2"/>
+  <g transform="translate(23.04 21.8) scale(0.82)">
+    <circle cx="128" cy="132" r="126" fill="url(#s264-ambient)"/>
+    <path d="M80 68H88V48A20 20 0 0 1 108 28H148A20 20 0 0 1 168 48V68H176A40 40 0 0 1 216 108V114H222A14 14 0 0 1 236 128V160A14 14 0 0 1 222 174H216V180A40 40 0 0 1 176 220H80A40 40 0 0 1 40 180V174H34A14 14 0 0 1 20 160V128A14 14 0 0 1 34 114H40V108A40 40 0 0 1 80 68ZM112 46A8 8 0 0 0 104 54V68H152V54A8 8 0 0 0 144 46Z" fill="none" stroke="#3B82F6" stroke-opacity="0.04" stroke-width="32" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M80 68H88V48A20 20 0 0 1 108 28H148A20 20 0 0 1 168 48V68H176A40 40 0 0 1 216 108V114H222A14 14 0 0 1 236 128V160A14 14 0 0 1 222 174H216V180A40 40 0 0 1 176 220H80A40 40 0 0 1 40 180V174H34A14 14 0 0 1 20 160V128A14 14 0 0 1 34 114H40V108A40 40 0 0 1 80 68ZM112 46A8 8 0 0 0 104 54V68H152V54A8 8 0 0 0 144 46Z" fill="none" stroke="#3B82F6" stroke-opacity="0.07" stroke-width="18" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M80 68H88V48A20 20 0 0 1 108 28H148A20 20 0 0 1 168 48V68H176A40 40 0 0 1 216 108V114H222A14 14 0 0 1 236 128V160A14 14 0 0 1 222 174H216V180A40 40 0 0 1 176 220H80A40 40 0 0 1 40 180V174H34A14 14 0 0 1 20 160V128A14 14 0 0 1 34 114H40V108A40 40 0 0 1 80 68ZM112 46A8 8 0 0 0 104 54V68H152V54A8 8 0 0 0 144 46Z" fill="none" stroke="#38BDF8" stroke-opacity="0.14" stroke-width="6" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M80 68H88V48A20 20 0 0 1 108 28H148A20 20 0 0 1 168 48V68H176A40 40 0 0 1 216 108V114H222A14 14 0 0 1 236 128V160A14 14 0 0 1 222 174H216V180A40 40 0 0 1 176 220H80A40 40 0 0 1 40 180V174H34A14 14 0 0 1 20 160V128A14 14 0 0 1 34 114H40V108A40 40 0 0 1 80 68ZM112 46A8 8 0 0 0 104 54V68H152V54A8 8 0 0 0 144 46ZM100 106H156A38 38 0 0 1 156 182H100A38 38 0 0 1 100 106Z" fill="url(#s264-crate-grad)" fill-rule="evenodd"/>
+    <path d="M80 68H88V48A20 20 0 0 1 108 28H148A20 20 0 0 1 168 48V68H176A40 40 0 0 1 216 108V114H222A14 14 0 0 1 236 128V160A14 14 0 0 1 222 174H216V180A40 40 0 0 1 176 220H80A40 40 0 0 1 40 180V174H34A14 14 0 0 1 20 160V128A14 14 0 0 1 34 114H40V108A40 40 0 0 1 80 68ZM112 46A8 8 0 0 0 104 54V68H152V54A8 8 0 0 0 144 46ZM100 106H156A38 38 0 0 1 156 182H100A38 38 0 0 1 100 106Z" fill="url(#s264-spec)" fill-rule="evenodd"/>
+    <path d="M100 106H156A38 38 0 0 1 156 182H100A38 38 0 0 1 100 106Z" fill="url(#s264-visor-well)"/>
+    <path d="M84 148A18 18 0 0 1 120 148A7 7 0 0 1 106 148A4 4 0 0 0 98 148A7 7 0 0 1 84 148ZM136 148A18 18 0 0 1 172 148A7 7 0 0 1 158 148A4 4 0 0 0 150 148A7 7 0 0 1 136 148Z" fill="none" stroke="#38BDF8" stroke-opacity="0.24" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M84 148A18 18 0 0 1 120 148A7 7 0 0 1 106 148A4 4 0 0 0 98 148A7 7 0 0 1 84 148ZM136 148A18 18 0 0 1 172 148A7 7 0 0 1 158 148A4 4 0 0 0 150 148A7 7 0 0 1 136 148Z" fill="url(#s264-eyes-emerald)"/>
+  </g>
+</svg>
+</g><text x="1127.33" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1185.33" y="692" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s232-title">SIMS Concept C — Crate Companion (Apple dark shine app icon)</title>
+  <defs>
+    <linearGradient id="s232-tile" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#15203B"/>
+      <stop offset="0.55" stop-color="#0B1220"/>
+      <stop offset="1" stop-color="#050811"/>
+    </linearGradient>
+    <linearGradient id="s232-rim" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="0.4" stop-color="#38BDF8" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    </linearGradient>
+    <radialGradient id="s232-ambient" cx="128" cy="132" r="126" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3B82F6" stop-opacity="0.40"/>
+      <stop offset="0.55" stop-color="#2563EB" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#1D4ED8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="s232-crate-grad" x1="64" y1="220" x2="184" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1D4ED8"/>
+      <stop offset="0.45" stop-color="#2563EB"/>
+      <stop offset="0.8" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#BAE6FD"/>
+    </linearGradient>
+    <linearGradient id="s232-spec" x1="128" y1="28" x2="128" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.62"/>
+      <stop offset="0.3" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="0.48" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="s232-visor-well" x1="128" y1="106" x2="128" y2="182" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#060B16"/>
+      <stop offset="1" stop-color="#0F1C36"/>
+    </linearGradient>
+    <linearGradient id="s232-eyes-emerald" x1="128" y1="158" x2="128" y2="126" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#34D399"/>
+      <stop offset="0.55" stop-color="#67E8F9"/>
+      <stop offset="1" stop-color="#ECFEFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#s232-tile)"/>
+  <rect x="1" y="1" width="254" height="254" rx="55" fill="none" stroke="url(#s232-rim)" stroke-width="2"/>
+  <g transform="translate(23.04 21.8) scale(0.82)">
+    <circle cx="128" cy="132" r="126" fill="url(#s232-ambient)"/>
+    <path d="M80 68H88V48A20 20 0 0 1 108 28H148A20 20 0 0 1 168 48V68H176A40 40 0 0 1 216 108V114H222A14 14 0 0 1 236 128V160A14 14 0 0 1 222 174H216V180A40 40 0 0 1 176 220H80A40 40 0 0 1 40 180V174H34A14 14 0 0 1 20 160V128A14 14 0 0 1 34 114H40V108A40 40 0 0 1 80 68ZM112 46A8 8 0 0 0 104 54V68H152V54A8 8 0 0 0 144 46Z" fill="none" stroke="#3B82F6" stroke-opacity="0.04" stroke-width="32" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M80 68H88V48A20 20 0 0 1 108 28H148A20 20 0 0 1 168 48V68H176A40 40 0 0 1 216 108V114H222A14 14 0 0 1 236 128V160A14 14 0 0 1 222 174H216V180A40 40 0 0 1 176 220H80A40 40 0 0 1 40 180V174H34A14 14 0 0 1 20 160V128A14 14 0 0 1 34 114H40V108A40 40 0 0 1 80 68ZM112 46A8 8 0 0 0 104 54V68H152V54A8 8 0 0 0 144 46Z" fill="none" stroke="#3B82F6" stroke-opacity="0.07" stroke-width="18" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M80 68H88V48A20 20 0 0 1 108 28H148A20 20 0 0 1 168 48V68H176A40 40 0 0 1 216 108V114H222A14 14 0 0 1 236 128V160A14 14 0 0 1 222 174H216V180A40 40 0 0 1 176 220H80A40 40 0 0 1 40 180V174H34A14 14 0 0 1 20 160V128A14 14 0 0 1 34 114H40V108A40 40 0 0 1 80 68ZM112 46A8 8 0 0 0 104 54V68H152V54A8 8 0 0 0 144 46Z" fill="none" stroke="#38BDF8" stroke-opacity="0.14" stroke-width="6" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M80 68H88V48A20 20 0 0 1 108 28H148A20 20 0 0 1 168 48V68H176A40 40 0 0 1 216 108V114H222A14 14 0 0 1 236 128V160A14 14 0 0 1 222 174H216V180A40 40 0 0 1 176 220H80A40 40 0 0 1 40 180V174H34A14 14 0 0 1 20 160V128A14 14 0 0 1 34 114H40V108A40 40 0 0 1 80 68ZM112 46A8 8 0 0 0 104 54V68H152V54A8 8 0 0 0 144 46ZM100 106H156A38 38 0 0 1 156 182H100A38 38 0 0 1 100 106Z" fill="url(#s232-crate-grad)" fill-rule="evenodd"/>
+    <path d="M80 68H88V48A20 20 0 0 1 108 28H148A20 20 0 0 1 168 48V68H176A40 40 0 0 1 216 108V114H222A14 14 0 0 1 236 128V160A14 14 0 0 1 222 174H216V180A40 40 0 0 1 176 220H80A40 40 0 0 1 40 180V174H34A14 14 0 0 1 20 160V128A14 14 0 0 1 34 114H40V108A40 40 0 0 1 80 68ZM112 46A8 8 0 0 0 104 54V68H152V54A8 8 0 0 0 144 46ZM100 106H156A38 38 0 0 1 156 182H100A38 38 0 0 1 100 106Z" fill="url(#s232-spec)" fill-rule="evenodd"/>
+    <path d="M100 106H156A38 38 0 0 1 156 182H100A38 38 0 0 1 100 106Z" fill="url(#s232-visor-well)"/>
+    <path d="M84 148A18 18 0 0 1 120 148A7 7 0 0 1 106 148A4 4 0 0 0 98 148A7 7 0 0 1 84 148ZM136 148A18 18 0 0 1 172 148A7 7 0 0 1 158 148A4 4 0 0 0 150 148A7 7 0 0 1 136 148Z" fill="none" stroke="#38BDF8" stroke-opacity="0.24" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M84 148A18 18 0 0 1 120 148A7 7 0 0 1 106 148A4 4 0 0 0 98 148A7 7 0 0 1 84 148ZM136 148A18 18 0 0 1 172 148A7 7 0 0 1 158 148A4 4 0 0 0 150 148A7 7 0 0 1 136 148Z" fill="url(#s232-eyes-emerald)"/>
+  </g>
+</svg>
+</g><text x="1201.33" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1243.33" y="708" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s216-title">SIMS Concept C — Crate Companion (Apple dark shine app icon)</title>
+  <defs>
+    <linearGradient id="s216-tile" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#15203B"/>
+      <stop offset="0.55" stop-color="#0B1220"/>
+      <stop offset="1" stop-color="#050811"/>
+    </linearGradient>
+    <linearGradient id="s216-rim" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="0.4" stop-color="#38BDF8" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    </linearGradient>
+    <radialGradient id="s216-ambient" cx="128" cy="132" r="126" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3B82F6" stop-opacity="0.40"/>
+      <stop offset="0.55" stop-color="#2563EB" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#1D4ED8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="s216-crate-grad" x1="64" y1="220" x2="184" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1D4ED8"/>
+      <stop offset="0.45" stop-color="#2563EB"/>
+      <stop offset="0.8" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#BAE6FD"/>
+    </linearGradient>
+    <linearGradient id="s216-spec" x1="128" y1="28" x2="128" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.62"/>
+      <stop offset="0.3" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="0.48" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="s216-visor-well" x1="128" y1="106" x2="128" y2="182" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#060B16"/>
+      <stop offset="1" stop-color="#0F1C36"/>
+    </linearGradient>
+    <linearGradient id="s216-eyes-emerald" x1="128" y1="158" x2="128" y2="126" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#34D399"/>
+      <stop offset="0.55" stop-color="#67E8F9"/>
+      <stop offset="1" stop-color="#ECFEFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#s216-tile)"/>
+  <rect x="1" y="1" width="254" height="254" rx="55" fill="none" stroke="url(#s216-rim)" stroke-width="2"/>
+  <g transform="translate(23.04 21.8) scale(0.82)">
+    <circle cx="128" cy="132" r="126" fill="url(#s216-ambient)"/>
+    <path d="M80 68H88V48A20 20 0 0 1 108 28H148A20 20 0 0 1 168 48V68H176A40 40 0 0 1 216 108V114H222A14 14 0 0 1 236 128V160A14 14 0 0 1 222 174H216V180A40 40 0 0 1 176 220H80A40 40 0 0 1 40 180V174H34A14 14 0 0 1 20 160V128A14 14 0 0 1 34 114H40V108A40 40 0 0 1 80 68ZM112 46A8 8 0 0 0 104 54V68H152V54A8 8 0 0 0 144 46Z" fill="none" stroke="#3B82F6" stroke-opacity="0.04" stroke-width="32" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M80 68H88V48A20 20 0 0 1 108 28H148A20 20 0 0 1 168 48V68H176A40 40 0 0 1 216 108V114H222A14 14 0 0 1 236 128V160A14 14 0 0 1 222 174H216V180A40 40 0 0 1 176 220H80A40 40 0 0 1 40 180V174H34A14 14 0 0 1 20 160V128A14 14 0 0 1 34 114H40V108A40 40 0 0 1 80 68ZM112 46A8 8 0 0 0 104 54V68H152V54A8 8 0 0 0 144 46Z" fill="none" stroke="#3B82F6" stroke-opacity="0.07" stroke-width="18" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M80 68H88V48A20 20 0 0 1 108 28H148A20 20 0 0 1 168 48V68H176A40 40 0 0 1 216 108V114H222A14 14 0 0 1 236 128V160A14 14 0 0 1 222 174H216V180A40 40 0 0 1 176 220H80A40 40 0 0 1 40 180V174H34A14 14 0 0 1 20 160V128A14 14 0 0 1 34 114H40V108A40 40 0 0 1 80 68ZM112 46A8 8 0 0 0 104 54V68H152V54A8 8 0 0 0 144 46Z" fill="none" stroke="#38BDF8" stroke-opacity="0.14" stroke-width="6" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M80 68H88V48A20 20 0 0 1 108 28H148A20 20 0 0 1 168 48V68H176A40 40 0 0 1 216 108V114H222A14 14 0 0 1 236 128V160A14 14 0 0 1 222 174H216V180A40 40 0 0 1 176 220H80A40 40 0 0 1 40 180V174H34A14 14 0 0 1 20 160V128A14 14 0 0 1 34 114H40V108A40 40 0 0 1 80 68ZM112 46A8 8 0 0 0 104 54V68H152V54A8 8 0 0 0 144 46ZM100 106H156A38 38 0 0 1 156 182H100A38 38 0 0 1 100 106Z" fill="url(#s216-crate-grad)" fill-rule="evenodd"/>
+    <path d="M80 68H88V48A20 20 0 0 1 108 28H148A20 20 0 0 1 168 48V68H176A40 40 0 0 1 216 108V114H222A14 14 0 0 1 236 128V160A14 14 0 0 1 222 174H216V180A40 40 0 0 1 176 220H80A40 40 0 0 1 40 180V174H34A14 14 0 0 1 20 160V128A14 14 0 0 1 34 114H40V108A40 40 0 0 1 80 68ZM112 46A8 8 0 0 0 104 54V68H152V54A8 8 0 0 0 144 46ZM100 106H156A38 38 0 0 1 156 182H100A38 38 0 0 1 100 106Z" fill="url(#s216-spec)" fill-rule="evenodd"/>
+    <path d="M100 106H156A38 38 0 0 1 156 182H100A38 38 0 0 1 100 106Z" fill="url(#s216-visor-well)"/>
+    <path d="M84 148A18 18 0 0 1 120 148A7 7 0 0 1 106 148A4 4 0 0 0 98 148A7 7 0 0 1 84 148ZM136 148A18 18 0 0 1 172 148A7 7 0 0 1 158 148A4 4 0 0 0 150 148A7 7 0 0 1 136 148Z" fill="none" stroke="#38BDF8" stroke-opacity="0.24" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M84 148A18 18 0 0 1 120 148A7 7 0 0 1 106 148A4 4 0 0 0 98 148A7 7 0 0 1 84 148ZM136 148A18 18 0 0 1 172 148A7 7 0 0 1 158 148A4 4 0 0 0 150 148A7 7 0 0 1 136 148Z" fill="url(#s216-eyes-emerald)"/>
+  </g>
+</svg>
+</g><text x="1251.33" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="1095.3333333333335" y="780" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">C · Crate Companion</text><text x="1095.3333333333335" y="814" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">Peti peralatan pelindung dengan bumper</text><text x="1095.3333333333335" y="840" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">samping, pegangan atas &amp; mata visor</text><text x="1095.3333333333335" y="866" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">tersenyum.</text></svg>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Native launch screen (Android 11 and below): brand navy with the white
-     SIMS mark, handing over to the Flutter splash on the same colour. -->
+<!-- Native launch screen (Android 11 and below): SIMS Night with the glowing
+     Rack S mark, the same tile colour as the launcher icon. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@color/splash_background" />
     <item>

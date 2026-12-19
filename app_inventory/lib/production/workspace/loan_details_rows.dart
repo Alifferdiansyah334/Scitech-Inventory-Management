@@ -1,7 +1,8 @@
 part of 'loan_details.dart';
 
-/// One label/value row (AgroLens result `_NumberedRow`): a 30 px shaped
+/// One label/value row (AgroLens result `_NumberedRow`): a 36 px shaped
 /// badge (or [leading]), the label in muted text and the value below it.
+/// [LoanDetails] places each row in its own segment of a connected group.
 class _LedgerRow extends StatelessWidget {
   const _LedgerRow({
     required this.label,
@@ -21,41 +22,38 @@ class _LedgerRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     return MergeSemantics(
-      child: Padding(
-        padding: const EdgeInsets.only(bottom: 12),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            leading ??
-                ShapeIcon(
-                  icon: icon ?? Icons.info_outline_rounded,
-                  shape: shape,
-                  size: 30,
-                  fill: AppColors.secondary,
-                  foreground: AppColors.onSecondary,
-                  iconScale: .55,
-                ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(label, style: text.labelMedium?.copyWith(color: AppColors.muted)),
-                  const SizedBox(height: 2),
-                  Text(
-                    value,
-                    style: text.bodyLarge?.copyWith(color: AppColors.ink, height: 1.45, fontFeatures: tabular),
-                  ),
-                  if (detail != null)
-                    Text(
-                      detail!,
-                      style: text.bodySmall?.copyWith(color: AppColors.muted, fontFeatures: tabular),
-                    ),
-                ],
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          leading ??
+              ShapeIcon(
+                icon: icon ?? Icons.info_outline_rounded,
+                shape: shape,
+                size: 36,
+                fill: AppColors.secondary,
+                foreground: AppColors.onSecondary,
+                iconScale: .52,
               ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(label, style: text.labelMedium?.copyWith(color: AppColors.muted)),
+                const SizedBox(height: 2),
+                Text(
+                  value,
+                  style: text.bodyLarge?.copyWith(color: AppColors.ink, height: 1.45, fontFeatures: tabular),
+                ),
+                if (detail != null)
+                  Text(
+                    detail!,
+                    style: text.bodySmall?.copyWith(color: AppColors.muted, fontFeatures: tabular),
+                  ),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

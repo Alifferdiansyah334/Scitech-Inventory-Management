@@ -2,6 +2,16 @@
 -- No data is copied from Neon, seeded, deleted, or reassigned.
 ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS phone text NOT NULL DEFAULT '';
 ALTER TABLE public.items ADD COLUMN IF NOT EXISTS admin_id uuid REFERENCES public.profiles(user_id);
+-- Ordered extra item photos (images.id values in bucket item-images).
+ALTER TABLE public.items ADD COLUMN IF NOT EXISTS gallery_image_ids jsonb NOT NULL DEFAULT '[]'::jsonb;
+ALTER TABLE public.items DROP CONSTRAINT IF EXISTS items_gallery_image_ids_check;
+ALTER TABLE public.items ADD CONSTRAINT items_gallery_image_ids_check
+  CHECK (CASE WHEN jsonb_typeof(gallery_image_ids)='array' THEN jsonb_array_length(gallery_image_ids)<=8 ELSE false END);
+-- Optional admin-typed item code: uppercase, unique case-insensitively.
+ALTER TABLE public.items ADD COLUMN IF NOT EXISTS code text;
+ALTER TABLE public.items DROP CONSTRAINT IF EXISTS items_code_check;
+ALTER TABLE public.items ADD CONSTRAINT items_code_check CHECK (code ~ '^[A-Z0-9][A-Z0-9-]{0,15}$');
+CREATE UNIQUE INDEX IF NOT EXISTS items_code_upper_key ON public.items (upper(code)) WHERE code IS NOT NULL;
 ALTER TABLE public.loans ADD COLUMN IF NOT EXISTS admin_image_id text;
 ALTER TABLE public.loans ADD COLUMN IF NOT EXISTS approved_at timestamptz;
 ALTER TABLE public.loans ADD COLUMN IF NOT EXISTS handed_over_at timestamptz;
@@ -46,6 +56,15 @@ CREATE TABLE IF NOT EXISTS public.procurements (
   created_by uuid NOT NULL REFERENCES public.profiles(user_id),
   created_at timestamptz NOT NULL DEFAULT now()
 );
+-- Admin-defined item categories; icon is a key from the clients' fixed preset.
+CREATE TABLE IF NOT EXISTS public.item_categories (
+  name text PRIMARY KEY CHECK (char_length(name) BETWEEN 1 AND 60 AND name = btrim(name)),
+  icon text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+ALTER TABLE public.item_categories DROP CONSTRAINT IF EXISTS item_categories_icon_check;
+ALTER TABLE public.item_categories ADD CONSTRAINT item_categories_icon_check CHECK (icon IN
+  ('camera','drone','audio','projector','tools','tripod','laptop','robot','cable','lighting','phone','game','book','science','sport','box'));
 CREATE INDEX IF NOT EXISTS mobile_sessions_user_idx ON public.mobile_sessions(user_id);
 CREATE INDEX IF NOT EXISTS procurements_item_idx ON public.procurements(item_id);
 CREATE INDEX IF NOT EXISTS images_owner_idx ON public.images(owner_id);
@@ -63,10 +82,11 @@ ALTER TABLE public.loans ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.images ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.mobile_sessions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.procurements ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.item_categories ENABLE ROW LEVEL SECURITY;
 -- Server routes enforce ownership and roles. Direct browser writes could
 -- otherwise bypass business transitions or change one's own role.
-REVOKE ALL ON public.profiles, public.items, public.loans, public.images, public.mobile_sessions, public.procurements FROM anon, authenticated, PUBLIC;
-GRANT SELECT, INSERT, UPDATE, DELETE ON public.profiles, public.items, public.loans, public.images, public.mobile_sessions, public.procurements TO service_role;
+REVOKE ALL ON public.profiles, public.items, public.loans, public.images, public.mobile_sessions, public.procurements, public.item_categories FROM anon, authenticated, PUBLIC;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.profiles, public.items, public.loans, public.images, public.mobile_sessions, public.procurements, public.item_categories TO service_role;
 
 CREATE SCHEMA IF NOT EXISTS sims_private;
 REVOKE ALL ON SCHEMA sims_private FROM PUBLIC, anon, authenticated;
@@ -172,8 +192,6 @@ BEGIN
     WHEN '38246c2acd16136b41f724088e0eeb2366a20ed3329df64742467dd4eff17f25' THEN parts := '["UPDATE items SET is_available = "," WHERE id = ","::uuid RETURNING *"]'::jsonb; returns_rows := true;
     -- lib/actions/mobile-loans.ts
     WHEN '4ade6f514bf6d422483207bf509136cb2050fbb497d3cf14ad99dd09ce2286d3' THEN parts := '["\n      WITH target AS (\n        SELECT * FROM loans\n        WHERE id=","::uuid AND ((borrower_id="," AND status=''pending'')\n          OR (","=''admin'' AND status IN (''pending'',''approved'')))\n        FOR UPDATE\n      ), cancelled AS (\n        UPDATE loans l SET status=''cancelled'', admin_note=","\n        FROM target t WHERE l.id=t.id\n        RETURNING l.*, t.status=''approved'' AS restore_stock\n      ), stock AS (\n        UPDATE items i SET quantity_available=i.quantity_available+c.quantity FROM cancelled c\n        WHERE i.id=c.item_id AND c.restore_stock RETURNING i.id\n      ) SELECT c.* FROM cancelled c\n    "]'::jsonb; returns_rows := true;
-    -- lib/actions/items.ts
-    WHEN '4de720bf5dc4ce6a22a1e6419369ce513c987abff52ee2d5c2e34c4bea466807' THEN parts := '["\n      INSERT INTO items (name, description, category, quantity_total, quantity_available, is_available, image_id, admin_id)\n      SELECT ",", ",", ",", ",", ",", ",", ",", ","\n      WHERE ","::text IS NULL OR EXISTS (\n        SELECT 1 FROM images WHERE id::text = "," AND owner_id = "," AND bucket = ''item-images'')\n      RETURNING *\n    "]'::jsonb; returns_rows := true;
     -- lib/backend/queries.ts
     WHEN '5024e36729cce1bdb00ca14ca3b95465f0a8b991db72cf4057713bead4d84079' THEN parts := '["SELECT * FROM items ORDER BY created_at DESC"]'::jsonb; returns_rows := true;
     -- lib/actions/users.ts
@@ -184,6 +202,8 @@ BEGIN
     WHEN '605354b9aa06777eb510556515586e01f7826a63456fb8ef920f3b0813d42729' THEN parts := '["UPDATE loans SET status=''needs_review'', issue_note=",", admin_id=","\n      WHERE id=","::uuid AND status=''returning'' RETURNING *"]'::jsonb; returns_rows := true;
     -- lib/backend/queries.ts
     WHEN '7160f32aa1286c5e6ac4f1f803eed1ca320a4f79c2f90b5ba089367e54025b26' THEN parts := '["SELECT * FROM items WHERE id = ","::uuid"]'::jsonb; returns_rows := true;
+    -- lib/actions/items.ts
+    WHEN '77c515df225a4cf74f1c124c597f7fec8150eb32a664165faf3c498032eb7ef7' THEN parts := '["SELECT 1 AS taken FROM items WHERE upper(code) = upper(","::text) AND id IS DISTINCT FROM ","::uuid LIMIT 1"]'::jsonb; returns_rows := true;
     -- lib/actions/loans.ts
     WHEN '788db0f739249f38297aefd02f667491eef386c60bc66d5731f54a7381d5a9f4' THEN parts := '["\n      UPDATE loans SET status = ''returning'', return_requested_at = now(), return_image_id = ",", user_note = ","\n      WHERE id = ","::uuid AND borrower_id = "," AND status IN (''borrowed'',''overdue'',''needs_review'')\n        AND EXISTS (SELECT 1 FROM images WHERE id::text = "," AND owner_id = "," AND bucket = ''return-images'')\n      RETURNING *\n    "]'::jsonb; returns_rows := true;
     -- lib/backend/queries.ts
@@ -208,16 +228,22 @@ BEGIN
     WHEN 'c4ab1269e71064c8d5288980ffc60fbafa2f6da4a2964addc26cfe030b152231' THEN parts := '["\n        SELECT COALESCE(b.full_name, ''Unknown'') AS label, count(*)::int AS value\n        FROM loans l\n        JOIN profiles b ON b.user_id = l.borrower_id\n        WHERE l.status = ''overdue'' OR (l.actual_return_date IS NOT NULL AND l.actual_return_date > l.return_date)\n        GROUP BY b.full_name\n        ORDER BY value DESC\n        LIMIT 5\n      "]'::jsonb; returns_rows := true;
     -- lib/backend/uploads.ts
     WHEN 'c4b3e4c795706d5a916832f6fec57fbe711658902040c9e3824c7301a02fb928' THEN parts := '["\n    INSERT INTO images (owner_id, bucket, content_type, data)\n    VALUES (",", ",", ",", decode(",", ''base64'')) RETURNING id\n  "]'::jsonb; returns_rows := true;
-    -- lib/actions/items.ts
-    WHEN 'c7978ec21e115985373dfc2e2ee84670529bc799760985bfd79240db08dbd16c' THEN parts := '["\n      UPDATE items SET name = ",", description = ",", category = ",",\n        quantity_total = ",", quantity_available = ",",\n        is_available = ",", image_id = ","\n      WHERE id = ","::uuid\n        AND ","::integer - ","::integer = quantity_total - quantity_available\n        AND (","::text IS NULL OR EXISTS (\n          SELECT 1 FROM images WHERE id::text = "," AND bucket = ''item-images''))\n      RETURNING *\n    "]'::jsonb; returns_rows := true;
     -- lib/backend/queries.ts
     WHEN 'cb7a6296f5856a8f79df4d9985e37dfa5fbd696ff63b0332564fbf730d89b266' THEN parts := '["\n        SELECT\n          (SELECT count(*)::int FROM items) AS total_items,\n          (SELECT count(*)::int FROM profiles) AS total_profiles,\n          (SELECT count(*)::int FROM loans WHERE status IN (''approved'',''borrowed'',''overdue'',''returning'',''needs_review'')) AS active_loans,\n          (SELECT count(*)::int FROM loans WHERE status = ''pending'') AS pending_loans\n      "]'::jsonb; returns_rows := true;
     -- lib/actions/loans.ts
     WHEN 'd62ed35ea390881e157f639196f54acb18a5e1d3032f4dd941a0e8552f4b7d12' THEN parts := '["DELETE FROM loans WHERE status IN (''pending'',''rejected'',''returned'')"]'::jsonb; returns_rows := false;
     -- lib/backend/queries.ts
     WHEN 'd6b41e96766b2424b0e1f1eefaa52a3fa30ba749867d8821d62c93c4cdd747d7' THEN parts := '["\n        SELECT to_char(date_trunc(''month'', borrow_date), ''YYYY-MM'') AS month_key, count(*)::int AS count\n        FROM loans\n        WHERE borrow_date >= date_trunc(''month'', now() - interval ''5 months'')\n        GROUP BY date_trunc(''month'', borrow_date)\n      "]'::jsonb; returns_rows := true;
+    -- lib/actions/items.ts
+    WHEN 'd7f502cbda22b18b5692cef4e169993da4fedfde002b85779cf39e74bf416099' THEN parts := '["\n      INSERT INTO items (name, code, description, category, quantity_total, quantity_available, is_available, image_id, gallery_image_ids, admin_id)\n      SELECT ",", ","::text, ",", ",", ",", ",", ",", ",", ","::jsonb, ","\n      WHERE (","::text IS NULL OR EXISTS (\n        SELECT 1 FROM images WHERE id::text = "," AND owner_id = "," AND bucket = ''item-images''))\n        AND NOT EXISTS (SELECT 1 FROM jsonb_array_elements_text(","::jsonb) AS g(id) WHERE NOT EXISTS (\n          SELECT 1 FROM images WHERE id::text = g.id AND owner_id = "," AND bucket = ''item-images''))\n        AND (","::text IS NULL OR NOT EXISTS (SELECT 1 FROM items WHERE upper(code) = upper(","::text)))\n      RETURNING *\n    "]'::jsonb; returns_rows := true;
+    -- lib/actions/categories.ts
+    WHEN 'de98c97b4ce792d68057c1222aa786ac5cf77acb2ee54038972dd51178352813' THEN parts := '["SELECT name, icon FROM item_categories ORDER BY lower(name), name"]'::jsonb; returns_rows := true;
+    -- lib/actions/items.ts
+    WHEN 'dff6c19e76faff1700ec683243ad7ed34545ea7593c632c439515943fa109379' THEN parts := '["\n      UPDATE items SET name = ",", description = ",", category = ",",\n        quantity_total = ",", quantity_available = ",",\n        is_available = ",", image_id = ",",\n        gallery_image_ids = COALESCE(","::jsonb, gallery_image_ids),\n        code = CASE WHEN ","::boolean THEN code ELSE ","::text END\n      WHERE id = ","::uuid\n        AND ","::integer - ","::integer = quantity_total - quantity_available\n        AND (","::text IS NULL OR EXISTS (\n          SELECT 1 FROM images WHERE id::text = "," AND bucket = ''item-images''))\n        AND NOT EXISTS (SELECT 1 FROM jsonb_array_elements_text(","::jsonb) AS g(id) WHERE NOT EXISTS (\n          SELECT 1 FROM images WHERE id::text = g.id AND bucket = ''item-images''))\n        AND (","::text IS NULL OR NOT EXISTS (\n          SELECT 1 FROM items other WHERE upper(other.code) = upper(","::text) AND other.id <> ","::uuid))\n      RETURNING *\n    "]'::jsonb; returns_rows := true;
     -- lib/actions/loans.ts
     WHEN 'e4442cfa234b0914eb0258d8109977f5e03b3f2a536bae93699baa051ec4dcb4' THEN parts := '["DELETE FROM loans WHERE id = ","::uuid AND status IN (''rejected'',''returned'',''cancelled'') RETURNING id"]'::jsonb; returns_rows := true;
+    -- lib/actions/categories.ts
+    WHEN 'f341a914f44f55b1d7e16e92d57e407cd9a4895a4339176d3e4d0f5c73724adf' THEN parts := '["\n      INSERT INTO item_categories (name, icon) VALUES (",", ",")\n      ON CONFLICT (name) DO UPDATE SET icon = EXCLUDED.icon\n      RETURNING name, icon\n    "]'::jsonb; returns_rows := true;
     ELSE RAISE EXCEPTION 'Unknown application query';
   END CASE;
   IF jsonb_typeof(query_values) <> 'array' OR jsonb_array_length(query_values) <> jsonb_array_length(parts)-1 THEN

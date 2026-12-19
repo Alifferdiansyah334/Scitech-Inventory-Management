@@ -1,17 +1,24 @@
 import 'package:flutter/foundation.dart';
 import 'api.dart';
 import 'app_state.dart';
+import 'supabase_api.dart';
 import 'vault.dart';
 
 class AppConfig {
   AppConfig._();
   static final AppConfig instance = AppConfig._();
 
-  /// URL default backend Next.js API (bisa di-override lewat --dart-define=API_URL=...)
-  String baseUrl = resolveApiUrl();
-
-  late final ApiClient api = ApiClient(baseUrl: baseUrl);
-  late final TokenVault vault = const SecureTokenVault();
+  final bool _directSupabase = !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+  late final ApiClient api = _directSupabase
+      ? SupabaseApiClient(
+          baseUrl: const String.fromEnvironment('SUPABASE_URL'),
+          publishableKey: const String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY'),
+          vault: vault,
+        )
+      : ApiClient(baseUrl: resolveApiUrl());
+  late final TokenVault vault = _directSupabase
+      ? const SecureTokenVault(key: 'sims_supabase_session_v1')
+      : const SecureTokenVault();
   late final AppState appState = AppState(api: api, vault: vault);
 
   /// Status apakah backend sedang aktif dan terhubung

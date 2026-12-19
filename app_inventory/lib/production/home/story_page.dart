@@ -89,12 +89,14 @@ class _StoryPageState extends State<_StoryPage> with SingleTickerProviderStateMi
   Widget build(BuildContext context) {
     final pal = context.palette;
     const shape = ExpressiveShape.flower8;
+    final webWide = kIsWeb && chromeWide(context);
+    final radius = BorderRadius.circular(webWide ? 24 : 34);
     return TiltOnTouch(
       maxAngle: .03,
       child: DecoratedBox(
-        decoration: BoxDecoration(color: pal.hero, borderRadius: BorderRadius.circular(34)),
+        decoration: BoxDecoration(color: pal.hero, borderRadius: radius),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(34),
+          borderRadius: radius,
           child: Stack(
             children: [
               Positioned(
@@ -114,7 +116,9 @@ class _StoryPageState extends State<_StoryPage> with SingleTickerProviderStateMi
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(18, 16, 16, 16),
+                padding: webWide
+                    ? const EdgeInsets.fromLTRB(28, 26, 26, 24)
+                    : const EdgeInsets.fromLTRB(18, 16, 16, 16),
                 child: LayoutBuilder(
                   builder: (context, box) {
                     // story_page: copy beside the 158 art and the controls

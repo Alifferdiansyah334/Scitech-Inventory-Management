@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import '../../core/brand.dart';
 import '../../ui/motion.dart';
 import '../../ui/physics.dart';
 import '../../ui/shapes.dart';
@@ -20,6 +21,7 @@ class AuthHero extends StatefulWidget {
     required this.step,
     required this.direction,
     this.large = false,
+    this.webPanel = false,
     this.topBar,
     this.minHeight,
     super.key,
@@ -27,6 +29,9 @@ class AuthHero extends StatefulWidget {
   final AuthStep step;
   final double direction;
   final bool large;
+
+  /// Full-bleed desktop web showcase panel (left half of the split auth layout).
+  final bool webPanel;
 
   /// Optional header row above the hero, on the surrounding surface.
   final Widget? topBar;
@@ -223,8 +228,146 @@ class _AuthHeroState extends State<AuthHero> with SingleTickerProviderStateMixin
     );
   }
 
+  /// Full-height brand panel for desktop web split auth: brand lockup on top,
+  /// headline + interactive stage centred with generous whitespace, quiet
+  /// tagline anchored at the foot.
+  Widget _webPanel(BuildContext context) {
+    final pal = context.palette;
+    final on = pal.onHero;
+    final step = widget.step;
+    final dots = _dots();
+    return ClipRect(
+      child: ColoredBox(
+        color: pal.hero,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Positioned(right: -130, top: -120, child: _backdrop(420, pal.heroSoft)),
+            Positioned(left: -90, bottom: -100, child: _backdrop(280, on.withValues(alpha: .06), spin: -1)),
+            const Positioned.fill(child: _Confetti()),
+            LayoutBuilder(
+              builder: (context, box) {
+                final compact = box.maxHeight < 740;
+                final artSide = compact ? 156.0 : 204.0;
+                return SingleChildScrollView(
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(minHeight: box.maxHeight),
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: box.maxWidth < 520 ? 32 : 52, vertical: 32),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              AuthLogo(color: on, size: 30),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      appName,
+                                      maxLines: 1,
+                                      style: context.text.titleMedium?.copyWith(
+                                        color: on,
+                                        fontWeight: FontWeight.w800,
+                                        letterSpacing: .8,
+                                        height: 1.1,
+                                      ),
+                                    ),
+                                    Text(
+                                      appTagline,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: context.text.labelSmall?.copyWith(color: on.withValues(alpha: .72)),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 28),
+                            child: Center(
+                              child: ConstrainedBox(
+                                constraints: const BoxConstraints(maxWidth: 460),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    AuthSwitch(
+                                      direction: widget.direction,
+                                      child: Column(
+                                        key: ValueKey('web-copy-${step.id}'),
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          _chip(),
+                                          const SizedBox(height: 18),
+                                          Semantics(
+                                            header: true,
+                                            child: WordReveal(
+                                              step.title,
+                                              style: context.text.displaySmall!.copyWith(
+                                                fontSize: compact ? 34 : 40,
+                                                fontWeight: FontWeight.w800,
+                                                letterSpacing: -1.0,
+                                                height: 1.08,
+                                                color: on,
+                                              ),
+                                            ),
+                                          ),
+                                          const SizedBox(height: 12),
+                                          Text(
+                                            step.body,
+                                            style: context.text.bodyLarge?.copyWith(
+                                              fontSize: 15,
+                                              height: 1.55,
+                                              color: on.withValues(alpha: .84),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    SizedBox(height: compact ? 24 : 36),
+                                    Container(
+                                      width: double.infinity,
+                                      padding: EdgeInsets.symmetric(vertical: compact ? 20 : 28, horizontal: 24),
+                                      decoration: BoxDecoration(
+                                        color: on.withValues(alpha: .07),
+                                        borderRadius: BorderRadius.circular(28),
+                                        border: Border.all(color: on.withValues(alpha: .12)),
+                                      ),
+                                      child: Center(child: _art(artSide)),
+                                    ),
+                                    if (dots != null) ...[const SizedBox(height: 22), dots],
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                          Text(
+                            '$appName · $appTagline',
+                            style: context.text.labelSmall?.copyWith(color: on.withValues(alpha: .6)),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    if (widget.webPanel) return _webPanel(context);
     final pal = context.palette;
     final still = reducedMotion(context);
     final blob = widget.large ? 340.0 : 230.0;

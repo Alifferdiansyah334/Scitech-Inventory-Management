@@ -1,0 +1,344 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="984" viewBox="0 0 1600 984"><rect width="1600" height="984" fill="#f7f7f4"/><text x="60" y="78" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="40" font-weight="700" fill="#161616">SIMS: Crafted Geometric Identity (No AI Neon)</text><text x="60" y="116" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#6b6b6b">Clean multi-planar Apple iOS dark icons (&lt;=52 anchors, zero fake blur halos) &amp; 1-colour negative-space masters</text><rect x="60" y="150" width="474.667" height="774" rx="18" fill="#fff" stroke="#161616" stroke-width="2"/><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="90" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c0-title">SIMS Concept A — Flight Latch (Apple dark app icon)</title>
+  <defs>
+    <linearGradient id="c0-tile" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#141D33"/>
+      <stop offset="1" stop-color="#080D1A"/>
+    </linearGradient>
+    <linearGradient id="c0-lid" x1="128" y1="32" x2="128" y2="132" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#93C5FD"/>
+      <stop offset="0.25" stop-color="#60A5FA"/>
+      <stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="c0-base" x1="128" y1="132" x2="128" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#1E3A8A"/>
+    </linearGradient>
+    <linearGradient id="c0-latch" x1="128" y1="108" x2="128" y2="156" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#BAE6FD"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#c0-tile)"/>
+  <g transform="translate(23.04 23.04) scale(0.82)">
+    <path d="M40 132H216L228 140V180A40 40 0 0 1 188 220H68A40 40 0 0 1 28 180V140Z" fill="url(#c0-base)"/>
+    <path d="M68 68H82V52A20 20 0 0 1 102 32H154A20 20 0 0 1 174 52V68H188A40 40 0 0 1 228 108V124L216 132H40L28 124V108A40 40 0 0 1 68 68ZM108 50A8 8 0 0 0 100 58V68H156V58A8 8 0 0 0 148 50Z" fill="url(#c0-lid)" fill-rule="evenodd"/>
+    <path d="M94 108A12 12 0 0 1 106 120V144A12 12 0 0 1 82 144V120A12 12 0 0 1 94 108ZM162 108A12 12 0 0 1 174 120V144A12 12 0 0 1 150 144V120A12 12 0 0 1 162 108Z" fill="url(#c0-latch)"/>
+  </g>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 600 256" x="90" y="514" width="414.667" height="120" preserveAspectRatio="xMidYMid meet">
+  <title id="l0-title">SIMS Concept A — Flight Latch (horizontal lockup)</title>
+  <g id="l0-symbol" transform="translate(-8 14) scale(0.88)">
+    <path fill="#0F2C59" fill-rule="evenodd" d="M68 68H82V52A20 20 0 0 1 102 32H154A20 20 0 0 1 174 52V68H188A40 40 0 0 1 228 108V124L216 132L228 140V180A40 40 0 0 1 188 220H68A40 40 0 0 1 28 180V140L40 132L28 124V108A40 40 0 0 1 68 68ZM108 50A8 8 0 0 0 100 58V68H156V58A8 8 0 0 0 148 50ZM94 108A12 12 0 0 0 82 120V144A12 12 0 0 0 106 144V120A12 12 0 0 0 94 108ZM162 108A12 12 0 0 0 150 120V144A12 12 0 0 0 174 144V120A12 12 0 0 0 162 108Z"/>
+  </g>
+  <g id="l0-wordmark" transform="translate(-44 -4)">
+    <path fill="#0F2C59" d="M280 151.11H309.48Q309.9 156.33 312.58 158.73Q315.26 161.13 319.49 161.13Q323.3 161.13 325.77 159.22Q328.24 157.32 328.24 153.93Q328.24 149.56 324.15 147.16Q320.06 144.76 310.89 141.8Q301.16 138.56 295.16 135.53Q289.17 132.49 284.72 126.64Q280.28 120.79 280.28 111.34Q280.28 101.75 285.08 94.91Q289.87 88.06 298.34 84.54Q306.8 81.01 317.52 81.01Q334.87 81.01 345.23 89.12Q355.6 97.23 356.3 111.9H326.26Q326.12 107.39 323.51 105.13Q320.9 102.87 316.81 102.87Q313.71 102.87 311.73 104.71Q309.76 106.54 309.76 109.93Q309.76 112.75 311.95 114.79Q314.13 116.84 317.38 118.32Q320.62 119.8 326.97 122.06Q336.42 125.3 342.55 128.47Q348.69 131.65 353.13 137.36Q357.57 143.07 357.57 151.82Q357.57 160.7 353.13 167.75Q348.69 174.81 340.3 178.9Q331.9 182.99 320.48 182.99Q303.13 182.99 291.99 174.74Q280.85 166.49 280 151.11ZM400.87 82.56V182H373.23V82.56ZM535.57 82.56V182H507.93V127.13L489.17 182H466.04L447.14 126.71V182H419.49V82.56H452.92L477.88 147.16L502.28 82.56ZM551.23 151.11H580.71Q581.13 156.33 583.81 158.73Q586.49 161.13 590.72 161.13Q594.53 161.13 597 159.22Q599.46 157.32 599.46 153.93Q599.46 149.56 595.37 147.16Q591.28 144.76 582.12 141.8Q572.38 138.56 566.39 135.53Q560.39 132.49 555.95 126.64Q551.51 120.79 551.51 111.34Q551.51 101.75 556.3 94.91Q561.1 88.06 569.56 84.54Q578.03 81.01 588.74 81.01Q606.09 81.01 616.46 89.12Q626.83 97.23 627.53 111.9H597.49Q597.35 107.39 594.74 105.13Q592.13 102.87 588.04 102.87Q584.94 102.87 582.96 104.71Q580.99 106.54 580.99 109.93Q580.99 112.75 583.17 114.79Q585.36 116.84 588.6 118.32Q591.85 119.8 598.19 122.06Q607.64 125.3 613.78 128.47Q619.92 131.65 624.36 137.36Q628.8 143.07 628.8 151.82Q628.8 160.7 624.36 167.75Q619.92 174.81 611.52 178.9Q603.13 182.99 591.71 182.99Q574.36 182.99 563.22 174.74Q552.07 166.49 551.23 151.11Z"/>
+  </g>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="90" y="660" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s064-title">SIMS Concept A — Flight Latch (Apple dark app icon)</title>
+  <defs>
+    <linearGradient id="s064-tile" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#141D33"/>
+      <stop offset="1" stop-color="#080D1A"/>
+    </linearGradient>
+    <linearGradient id="s064-lid" x1="128" y1="32" x2="128" y2="132" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#93C5FD"/>
+      <stop offset="0.25" stop-color="#60A5FA"/>
+      <stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="s064-base" x1="128" y1="132" x2="128" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#1E3A8A"/>
+    </linearGradient>
+    <linearGradient id="s064-latch" x1="128" y1="108" x2="128" y2="156" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#BAE6FD"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#s064-tile)"/>
+  <g transform="translate(23.04 23.04) scale(0.82)">
+    <path d="M40 132H216L228 140V180A40 40 0 0 1 188 220H68A40 40 0 0 1 28 180V140Z" fill="url(#s064-base)"/>
+    <path d="M68 68H82V52A20 20 0 0 1 102 32H154A20 20 0 0 1 174 52V68H188A40 40 0 0 1 228 108V124L216 132H40L28 124V108A40 40 0 0 1 68 68ZM108 50A8 8 0 0 0 100 58V68H156V58A8 8 0 0 0 148 50Z" fill="url(#s064-lid)" fill-rule="evenodd"/>
+    <path d="M94 108A12 12 0 0 1 106 120V144A12 12 0 0 1 82 144V120A12 12 0 0 1 94 108ZM162 108A12 12 0 0 1 174 120V144A12 12 0 0 1 150 144V120A12 12 0 0 1 162 108Z" fill="url(#s064-latch)"/>
+  </g>
+</svg>
+</g><text x="122" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="180" y="692" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s032-title">SIMS Concept A — Flight Latch (Apple dark app icon)</title>
+  <defs>
+    <linearGradient id="s032-tile" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#141D33"/>
+      <stop offset="1" stop-color="#080D1A"/>
+    </linearGradient>
+    <linearGradient id="s032-lid" x1="128" y1="32" x2="128" y2="132" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#93C5FD"/>
+      <stop offset="0.25" stop-color="#60A5FA"/>
+      <stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="s032-base" x1="128" y1="132" x2="128" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#1E3A8A"/>
+    </linearGradient>
+    <linearGradient id="s032-latch" x1="128" y1="108" x2="128" y2="156" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#BAE6FD"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#s032-tile)"/>
+  <g transform="translate(23.04 23.04) scale(0.82)">
+    <path d="M40 132H216L228 140V180A40 40 0 0 1 188 220H68A40 40 0 0 1 28 180V140Z" fill="url(#s032-base)"/>
+    <path d="M68 68H82V52A20 20 0 0 1 102 32H154A20 20 0 0 1 174 52V68H188A40 40 0 0 1 228 108V124L216 132H40L28 124V108A40 40 0 0 1 68 68ZM108 50A8 8 0 0 0 100 58V68H156V58A8 8 0 0 0 148 50Z" fill="url(#s032-lid)" fill-rule="evenodd"/>
+    <path d="M94 108A12 12 0 0 1 106 120V144A12 12 0 0 1 82 144V120A12 12 0 0 1 94 108ZM162 108A12 12 0 0 1 174 120V144A12 12 0 0 1 150 144V120A12 12 0 0 1 162 108Z" fill="url(#s032-latch)"/>
+  </g>
+</svg>
+</g><text x="196" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="238" y="708" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s016-title">SIMS Concept A — Flight Latch (Apple dark app icon)</title>
+  <defs>
+    <linearGradient id="s016-tile" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#141D33"/>
+      <stop offset="1" stop-color="#080D1A"/>
+    </linearGradient>
+    <linearGradient id="s016-lid" x1="128" y1="32" x2="128" y2="132" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#93C5FD"/>
+      <stop offset="0.25" stop-color="#60A5FA"/>
+      <stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="s016-base" x1="128" y1="132" x2="128" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#1E3A8A"/>
+    </linearGradient>
+    <linearGradient id="s016-latch" x1="128" y1="108" x2="128" y2="156" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#BAE6FD"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#s016-tile)"/>
+  <g transform="translate(23.04 23.04) scale(0.82)">
+    <path d="M40 132H216L228 140V180A40 40 0 0 1 188 220H68A40 40 0 0 1 28 180V140Z" fill="url(#s016-base)"/>
+    <path d="M68 68H82V52A20 20 0 0 1 102 32H154A20 20 0 0 1 174 52V68H188A40 40 0 0 1 228 108V124L216 132H40L28 124V108A40 40 0 0 1 68 68ZM108 50A8 8 0 0 0 100 58V68H156V58A8 8 0 0 0 148 50Z" fill="url(#s016-lid)" fill-rule="evenodd"/>
+    <path d="M94 108A12 12 0 0 1 106 120V144A12 12 0 0 1 82 144V120A12 12 0 0 1 94 108ZM162 108A12 12 0 0 1 174 120V144A12 12 0 0 1 150 144V120A12 12 0 0 1 162 108Z" fill="url(#s016-latch)"/>
+  </g>
+</svg>
+</g><text x="246" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="90.0" y="780" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">A · Flight Latch</text><text x="90.0" y="808" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#161616" letter-spacing="1.5">RECOMMENDED</text><text x="90.0" y="842" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">Koper peralatan 2-bidang (tutup &amp; bodi) di</text><text x="90.0" y="868" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">mana dua klip pengunci vertikal sekaligus</text><text x="90.0" y="894" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">menjadi sepasang mata.</text><rect x="562.667" y="150" width="474.667" height="774" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="592.667" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c1-title">SIMS Concept B — Vault Pod (Apple dark app icon)</title>
+  <defs>
+    <linearGradient id="c1-tile" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#141D33"/>
+      <stop offset="1" stop-color="#080D1A"/>
+    </linearGradient>
+    <linearGradient id="c1-top-lid" x1="128" y1="30" x2="128" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#BAE6FD"/>
+      <stop offset="0.3" stop-color="#60A5FA"/>
+      <stop offset="1" stop-color="#3B82F6"/>
+    </linearGradient>
+    <linearGradient id="c1-front-body" x1="128" y1="98" x2="128" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="c1-eyes" x1="128" y1="134" x2="128" y2="182" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#BAE6FD"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#c1-tile)"/>
+  <g transform="translate(23.04 23.04) scale(0.82)">
+    <path d="M44 86A12 12 0 0 1 32.4 70.9L40.4 46.9A24 24 0 0 1 63.2 30H192.8A24 24 0 0 1 215.6 46.9L223.6 70.9A12 12 0 0 1 212 86ZM96 50A8 8 0 0 0 96 66H160A8 8 0 0 0 160 50Z" fill="url(#c1-top-lid)" fill-rule="evenodd"/>
+    <path d="M68 98H188A36 36 0 0 1 224 134V184A36 36 0 0 1 188 220H68A36 36 0 0 1 32 184V134A36 36 0 0 1 68 98Z" fill="url(#c1-front-body)"/>
+    <path d="M94 134A12 12 0 0 1 106 146V170A12 12 0 0 1 82 170V146A12 12 0 0 1 94 134ZM162 134A12 12 0 0 1 174 146V170A12 12 0 0 1 150 170V146A12 12 0 0 1 162 134Z" fill="url(#c1-eyes)"/>
+  </g>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 600 256" x="592.667" y="514" width="414.667" height="120" preserveAspectRatio="xMidYMid meet">
+  <title id="l1-title">SIMS Concept B — Vault Pod (horizontal lockup)</title>
+  <g id="l1-symbol" transform="translate(-8 14) scale(0.88)">
+    <path fill="#0F2C59" fill-rule="evenodd" d="M44 86A12 12 0 0 1 32.4 70.9L40.4 46.9A24 24 0 0 1 63.2 30H192.8A24 24 0 0 1 215.6 46.9L223.6 70.9A12 12 0 0 1 212 86ZM96 50A8 8 0 0 0 96 66H160A8 8 0 0 0 160 50ZM68 98H188A36 36 0 0 1 224 134V184A36 36 0 0 1 188 220H68A36 36 0 0 1 32 184V134A36 36 0 0 1 68 98ZM94 134A12 12 0 0 0 82 146V170A12 12 0 0 0 106 170V146A12 12 0 0 0 94 134ZM162 134A12 12 0 0 0 150 146V170A12 12 0 0 0 174 170V146A12 12 0 0 0 162 134Z"/>
+  </g>
+  <g id="l1-wordmark" transform="translate(-44 -4)">
+    <path fill="#0F2C59" d="M280 151.11H309.48Q309.9 156.33 312.58 158.73Q315.26 161.13 319.49 161.13Q323.3 161.13 325.77 159.22Q328.24 157.32 328.24 153.93Q328.24 149.56 324.15 147.16Q320.06 144.76 310.89 141.8Q301.16 138.56 295.16 135.53Q289.17 132.49 284.72 126.64Q280.28 120.79 280.28 111.34Q280.28 101.75 285.08 94.91Q289.87 88.06 298.34 84.54Q306.8 81.01 317.52 81.01Q334.87 81.01 345.23 89.12Q355.6 97.23 356.3 111.9H326.26Q326.12 107.39 323.51 105.13Q320.9 102.87 316.81 102.87Q313.71 102.87 311.73 104.71Q309.76 106.54 309.76 109.93Q309.76 112.75 311.95 114.79Q314.13 116.84 317.38 118.32Q320.62 119.8 326.97 122.06Q336.42 125.3 342.55 128.47Q348.69 131.65 353.13 137.36Q357.57 143.07 357.57 151.82Q357.57 160.7 353.13 167.75Q348.69 174.81 340.3 178.9Q331.9 182.99 320.48 182.99Q303.13 182.99 291.99 174.74Q280.85 166.49 280 151.11ZM400.87 82.56V182H373.23V82.56ZM535.57 82.56V182H507.93V127.13L489.17 182H466.04L447.14 126.71V182H419.49V82.56H452.92L477.88 147.16L502.28 82.56ZM551.23 151.11H580.71Q581.13 156.33 583.81 158.73Q586.49 161.13 590.72 161.13Q594.53 161.13 597 159.22Q599.46 157.32 599.46 153.93Q599.46 149.56 595.37 147.16Q591.28 144.76 582.12 141.8Q572.38 138.56 566.39 135.53Q560.39 132.49 555.95 126.64Q551.51 120.79 551.51 111.34Q551.51 101.75 556.3 94.91Q561.1 88.06 569.56 84.54Q578.03 81.01 588.74 81.01Q606.09 81.01 616.46 89.12Q626.83 97.23 627.53 111.9H597.49Q597.35 107.39 594.74 105.13Q592.13 102.87 588.04 102.87Q584.94 102.87 582.96 104.71Q580.99 106.54 580.99 109.93Q580.99 112.75 583.17 114.79Q585.36 116.84 588.6 118.32Q591.85 119.8 598.19 122.06Q607.64 125.3 613.78 128.47Q619.92 131.65 624.36 137.36Q628.8 143.07 628.8 151.82Q628.8 160.7 624.36 167.75Q619.92 174.81 611.52 178.9Q603.13 182.99 591.71 182.99Q574.36 182.99 563.22 174.74Q552.07 166.49 551.23 151.11Z"/>
+  </g>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="592.667" y="660" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s164-title">SIMS Concept B — Vault Pod (Apple dark app icon)</title>
+  <defs>
+    <linearGradient id="s164-tile" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#141D33"/>
+      <stop offset="1" stop-color="#080D1A"/>
+    </linearGradient>
+    <linearGradient id="s164-top-lid" x1="128" y1="30" x2="128" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#BAE6FD"/>
+      <stop offset="0.3" stop-color="#60A5FA"/>
+      <stop offset="1" stop-color="#3B82F6"/>
+    </linearGradient>
+    <linearGradient id="s164-front-body" x1="128" y1="98" x2="128" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="s164-eyes" x1="128" y1="134" x2="128" y2="182" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#BAE6FD"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#s164-tile)"/>
+  <g transform="translate(23.04 23.04) scale(0.82)">
+    <path d="M44 86A12 12 0 0 1 32.4 70.9L40.4 46.9A24 24 0 0 1 63.2 30H192.8A24 24 0 0 1 215.6 46.9L223.6 70.9A12 12 0 0 1 212 86ZM96 50A8 8 0 0 0 96 66H160A8 8 0 0 0 160 50Z" fill="url(#s164-top-lid)" fill-rule="evenodd"/>
+    <path d="M68 98H188A36 36 0 0 1 224 134V184A36 36 0 0 1 188 220H68A36 36 0 0 1 32 184V134A36 36 0 0 1 68 98Z" fill="url(#s164-front-body)"/>
+    <path d="M94 134A12 12 0 0 1 106 146V170A12 12 0 0 1 82 170V146A12 12 0 0 1 94 134ZM162 134A12 12 0 0 1 174 146V170A12 12 0 0 1 150 170V146A12 12 0 0 1 162 134Z" fill="url(#s164-eyes)"/>
+  </g>
+</svg>
+</g><text x="624.667" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="682.667" y="692" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s132-title">SIMS Concept B — Vault Pod (Apple dark app icon)</title>
+  <defs>
+    <linearGradient id="s132-tile" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#141D33"/>
+      <stop offset="1" stop-color="#080D1A"/>
+    </linearGradient>
+    <linearGradient id="s132-top-lid" x1="128" y1="30" x2="128" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#BAE6FD"/>
+      <stop offset="0.3" stop-color="#60A5FA"/>
+      <stop offset="1" stop-color="#3B82F6"/>
+    </linearGradient>
+    <linearGradient id="s132-front-body" x1="128" y1="98" x2="128" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="s132-eyes" x1="128" y1="134" x2="128" y2="182" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#BAE6FD"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#s132-tile)"/>
+  <g transform="translate(23.04 23.04) scale(0.82)">
+    <path d="M44 86A12 12 0 0 1 32.4 70.9L40.4 46.9A24 24 0 0 1 63.2 30H192.8A24 24 0 0 1 215.6 46.9L223.6 70.9A12 12 0 0 1 212 86ZM96 50A8 8 0 0 0 96 66H160A8 8 0 0 0 160 50Z" fill="url(#s132-top-lid)" fill-rule="evenodd"/>
+    <path d="M68 98H188A36 36 0 0 1 224 134V184A36 36 0 0 1 188 220H68A36 36 0 0 1 32 184V134A36 36 0 0 1 68 98Z" fill="url(#s132-front-body)"/>
+    <path d="M94 134A12 12 0 0 1 106 146V170A12 12 0 0 1 82 170V146A12 12 0 0 1 94 134ZM162 134A12 12 0 0 1 174 146V170A12 12 0 0 1 150 170V146A12 12 0 0 1 162 134Z" fill="url(#s132-eyes)"/>
+  </g>
+</svg>
+</g><text x="698.667" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="740.667" y="708" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s116-title">SIMS Concept B — Vault Pod (Apple dark app icon)</title>
+  <defs>
+    <linearGradient id="s116-tile" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#141D33"/>
+      <stop offset="1" stop-color="#080D1A"/>
+    </linearGradient>
+    <linearGradient id="s116-top-lid" x1="128" y1="30" x2="128" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#BAE6FD"/>
+      <stop offset="0.3" stop-color="#60A5FA"/>
+      <stop offset="1" stop-color="#3B82F6"/>
+    </linearGradient>
+    <linearGradient id="s116-front-body" x1="128" y1="98" x2="128" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="s116-eyes" x1="128" y1="134" x2="128" y2="182" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#BAE6FD"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#s116-tile)"/>
+  <g transform="translate(23.04 23.04) scale(0.82)">
+    <path d="M44 86A12 12 0 0 1 32.4 70.9L40.4 46.9A24 24 0 0 1 63.2 30H192.8A24 24 0 0 1 215.6 46.9L223.6 70.9A12 12 0 0 1 212 86ZM96 50A8 8 0 0 0 96 66H160A8 8 0 0 0 160 50Z" fill="url(#s116-top-lid)" fill-rule="evenodd"/>
+    <path d="M68 98H188A36 36 0 0 1 224 134V184A36 36 0 0 1 188 220H68A36 36 0 0 1 32 184V134A36 36 0 0 1 68 98Z" fill="url(#s116-front-body)"/>
+    <path d="M94 134A12 12 0 0 1 106 146V170A12 12 0 0 1 82 170V146A12 12 0 0 1 94 134ZM162 134A12 12 0 0 1 174 146V170A12 12 0 0 1 150 170V146A12 12 0 0 1 162 134Z" fill="url(#s116-eyes)"/>
+  </g>
+</svg>
+</g><text x="748.667" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="592.6666666666667" y="780" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">B · Vault Pod</text><text x="592.6666666666667" y="814" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">Pod inventaris 3D chamfered dengan tutup</text><text x="592.6666666666667" y="840" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">miring berpegangan &amp; dua mata kapsul bersih</text><text x="592.6666666666667" y="866" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">tanpa cincin visor.</text><rect x="1065.33" y="150" width="474.667" height="774" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1095.33" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c2-title">SIMS Concept C — Direct Prompt Case (Apple dark app icon)</title>
+  <defs>
+    <linearGradient id="c2-tile" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#141D33"/>
+      <stop offset="1" stop-color="#080D1A"/>
+    </linearGradient>
+    <linearGradient id="c2-body" x1="128" y1="32" x2="128" y2="224" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#93C5FD"/>
+      <stop offset="0.18" stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="c2-prompt" x1="128" y1="102" x2="128" y2="182" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#BAE6FD"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#c2-tile)"/>
+  <g transform="translate(23.04 23.04) scale(0.82)">
+    <path d="M68 72H80V52A20 20 0 0 1 100 32H156A20 20 0 0 1 176 52V72H188A40 40 0 0 1 228 112V176A36 36 0 0 1 196 211.8V216A8 8 0 0 1 188 224H164A8 8 0 0 1 156 216V212H100V216A8 8 0 0 1 92 224H68A8 8 0 0 1 60 216V211.8A36 36 0 0 1 28 176V112A40 40 0 0 1 68 72ZM108 50A8 8 0 0 0 100 58V72H156V58A8 8 0 0 0 148 50Z" fill="url(#c2-body)" fill-rule="evenodd"/>
+    <path d="M83.51 118.49A12 12 0 0 1 100.49 101.51L132.49 133.51A12 12 0 0 1 132.49 150.49L100.49 182.49A12 12 0 0 1 83.51 165.51L107.03 142ZM162 108A12 12 0 0 1 174 120V164A12 12 0 0 1 150 164V120A12 12 0 0 1 162 108Z" fill="url(#c2-prompt)"/>
+  </g>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 600 256" x="1095.33" y="514" width="414.667" height="120" preserveAspectRatio="xMidYMid meet">
+  <title id="l2-title">SIMS Concept C — Direct Prompt Case (horizontal lockup)</title>
+  <g id="l2-symbol" transform="translate(-8 14) scale(0.88)">
+    <path fill="#0F2C59" fill-rule="evenodd" d="M68 72H80V52A20 20 0 0 1 100 32H156A20 20 0 0 1 176 52V72H188A40 40 0 0 1 228 112V176A36 36 0 0 1 196 211.8V216A8 8 0 0 1 188 224H164A8 8 0 0 1 156 216V212H100V216A8 8 0 0 1 92 224H68A8 8 0 0 1 60 216V211.8A36 36 0 0 1 28 176V112A40 40 0 0 1 68 72ZM108 50A8 8 0 0 0 100 58V72H156V58A8 8 0 0 0 148 50ZM83.51 118.49A12 12 0 0 1 100.49 101.51L132.49 133.51A12 12 0 0 1 132.49 150.49L100.49 182.49A12 12 0 0 1 83.51 165.51L107.03 142ZM162 108A12 12 0 0 1 174 120V164A12 12 0 0 1 150 164V120A12 12 0 0 1 162 108Z"/>
+  </g>
+  <g id="l2-wordmark" transform="translate(-44 -4)">
+    <path fill="#0F2C59" d="M280 151.11H309.48Q309.9 156.33 312.58 158.73Q315.26 161.13 319.49 161.13Q323.3 161.13 325.77 159.22Q328.24 157.32 328.24 153.93Q328.24 149.56 324.15 147.16Q320.06 144.76 310.89 141.8Q301.16 138.56 295.16 135.53Q289.17 132.49 284.72 126.64Q280.28 120.79 280.28 111.34Q280.28 101.75 285.08 94.91Q289.87 88.06 298.34 84.54Q306.8 81.01 317.52 81.01Q334.87 81.01 345.23 89.12Q355.6 97.23 356.3 111.9H326.26Q326.12 107.39 323.51 105.13Q320.9 102.87 316.81 102.87Q313.71 102.87 311.73 104.71Q309.76 106.54 309.76 109.93Q309.76 112.75 311.95 114.79Q314.13 116.84 317.38 118.32Q320.62 119.8 326.97 122.06Q336.42 125.3 342.55 128.47Q348.69 131.65 353.13 137.36Q357.57 143.07 357.57 151.82Q357.57 160.7 353.13 167.75Q348.69 174.81 340.3 178.9Q331.9 182.99 320.48 182.99Q303.13 182.99 291.99 174.74Q280.85 166.49 280 151.11ZM400.87 82.56V182H373.23V82.56ZM535.57 82.56V182H507.93V127.13L489.17 182H466.04L447.14 126.71V182H419.49V82.56H452.92L477.88 147.16L502.28 82.56ZM551.23 151.11H580.71Q581.13 156.33 583.81 158.73Q586.49 161.13 590.72 161.13Q594.53 161.13 597 159.22Q599.46 157.32 599.46 153.93Q599.46 149.56 595.37 147.16Q591.28 144.76 582.12 141.8Q572.38 138.56 566.39 135.53Q560.39 132.49 555.95 126.64Q551.51 120.79 551.51 111.34Q551.51 101.75 556.3 94.91Q561.1 88.06 569.56 84.54Q578.03 81.01 588.74 81.01Q606.09 81.01 616.46 89.12Q626.83 97.23 627.53 111.9H597.49Q597.35 107.39 594.74 105.13Q592.13 102.87 588.04 102.87Q584.94 102.87 582.96 104.71Q580.99 106.54 580.99 109.93Q580.99 112.75 583.17 114.79Q585.36 116.84 588.6 118.32Q591.85 119.8 598.19 122.06Q607.64 125.3 613.78 128.47Q619.92 131.65 624.36 137.36Q628.8 143.07 628.8 151.82Q628.8 160.7 624.36 167.75Q619.92 174.81 611.52 178.9Q603.13 182.99 591.71 182.99Q574.36 182.99 563.22 174.74Q552.07 166.49 551.23 151.11Z"/>
+  </g>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1095.33" y="660" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s264-title">SIMS Concept C — Direct Prompt Case (Apple dark app icon)</title>
+  <defs>
+    <linearGradient id="s264-tile" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#141D33"/>
+      <stop offset="1" stop-color="#080D1A"/>
+    </linearGradient>
+    <linearGradient id="s264-body" x1="128" y1="32" x2="128" y2="224" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#93C5FD"/>
+      <stop offset="0.18" stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="s264-prompt" x1="128" y1="102" x2="128" y2="182" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#BAE6FD"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#s264-tile)"/>
+  <g transform="translate(23.04 23.04) scale(0.82)">
+    <path d="M68 72H80V52A20 20 0 0 1 100 32H156A20 20 0 0 1 176 52V72H188A40 40 0 0 1 228 112V176A36 36 0 0 1 196 211.8V216A8 8 0 0 1 188 224H164A8 8 0 0 1 156 216V212H100V216A8 8 0 0 1 92 224H68A8 8 0 0 1 60 216V211.8A36 36 0 0 1 28 176V112A40 40 0 0 1 68 72ZM108 50A8 8 0 0 0 100 58V72H156V58A8 8 0 0 0 148 50Z" fill="url(#s264-body)" fill-rule="evenodd"/>
+    <path d="M83.51 118.49A12 12 0 0 1 100.49 101.51L132.49 133.51A12 12 0 0 1 132.49 150.49L100.49 182.49A12 12 0 0 1 83.51 165.51L107.03 142ZM162 108A12 12 0 0 1 174 120V164A12 12 0 0 1 150 164V120A12 12 0 0 1 162 108Z" fill="url(#s264-prompt)"/>
+  </g>
+</svg>
+</g><text x="1127.33" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1185.33" y="692" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s232-title">SIMS Concept C — Direct Prompt Case (Apple dark app icon)</title>
+  <defs>
+    <linearGradient id="s232-tile" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#141D33"/>
+      <stop offset="1" stop-color="#080D1A"/>
+    </linearGradient>
+    <linearGradient id="s232-body" x1="128" y1="32" x2="128" y2="224" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#93C5FD"/>
+      <stop offset="0.18" stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="s232-prompt" x1="128" y1="102" x2="128" y2="182" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#BAE6FD"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#s232-tile)"/>
+  <g transform="translate(23.04 23.04) scale(0.82)">
+    <path d="M68 72H80V52A20 20 0 0 1 100 32H156A20 20 0 0 1 176 52V72H188A40 40 0 0 1 228 112V176A36 36 0 0 1 196 211.8V216A8 8 0 0 1 188 224H164A8 8 0 0 1 156 216V212H100V216A8 8 0 0 1 92 224H68A8 8 0 0 1 60 216V211.8A36 36 0 0 1 28 176V112A40 40 0 0 1 68 72ZM108 50A8 8 0 0 0 100 58V72H156V58A8 8 0 0 0 148 50Z" fill="url(#s232-body)" fill-rule="evenodd"/>
+    <path d="M83.51 118.49A12 12 0 0 1 100.49 101.51L132.49 133.51A12 12 0 0 1 132.49 150.49L100.49 182.49A12 12 0 0 1 83.51 165.51L107.03 142ZM162 108A12 12 0 0 1 174 120V164A12 12 0 0 1 150 164V120A12 12 0 0 1 162 108Z" fill="url(#s232-prompt)"/>
+  </g>
+</svg>
+</g><text x="1201.33" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1243.33" y="708" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s216-title">SIMS Concept C — Direct Prompt Case (Apple dark app icon)</title>
+  <defs>
+    <linearGradient id="s216-tile" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#141D33"/>
+      <stop offset="1" stop-color="#080D1A"/>
+    </linearGradient>
+    <linearGradient id="s216-body" x1="128" y1="32" x2="128" y2="224" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#93C5FD"/>
+      <stop offset="0.18" stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="s216-prompt" x1="128" y1="102" x2="128" y2="182" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#BAE6FD"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#s216-tile)"/>
+  <g transform="translate(23.04 23.04) scale(0.82)">
+    <path d="M68 72H80V52A20 20 0 0 1 100 32H156A20 20 0 0 1 176 52V72H188A40 40 0 0 1 228 112V176A36 36 0 0 1 196 211.8V216A8 8 0 0 1 188 224H164A8 8 0 0 1 156 216V212H100V216A8 8 0 0 1 92 224H68A8 8 0 0 1 60 216V211.8A36 36 0 0 1 28 176V112A40 40 0 0 1 68 72ZM108 50A8 8 0 0 0 100 58V72H156V58A8 8 0 0 0 148 50Z" fill="url(#s216-body)" fill-rule="evenodd"/>
+    <path d="M83.51 118.49A12 12 0 0 1 100.49 101.51L132.49 133.51A12 12 0 0 1 132.49 150.49L100.49 182.49A12 12 0 0 1 83.51 165.51L107.03 142ZM162 108A12 12 0 0 1 174 120V164A12 12 0 0 1 150 164V120A12 12 0 0 1 162 108Z" fill="url(#s216-prompt)"/>
+  </g>
+</svg>
+</g><text x="1251.33" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="1095.3333333333335" y="780" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">C · Prompt Crate</text><text x="1095.3333333333335" y="814" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">Peti alat monolitik berkaki kokoh dengan</text><text x="1095.3333333333335" y="840" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">simbol prompt (&gt; |) yang dipahat langsung</text><text x="1095.3333333333335" y="866" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">dari ruang negatif.</text></svg>

@@ -26,6 +26,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/brand/sims-symbol.png
+    - assets/brand/sims-symbol-glow.png
     - assets/brand/sims-symbol-white.png
     - assets/brand/sims-symbol-small.png
   fonts:

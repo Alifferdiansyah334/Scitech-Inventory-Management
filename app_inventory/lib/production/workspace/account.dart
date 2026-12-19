@@ -1,4 +1,5 @@
 import 'package:dynamic_color/dynamic_color.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import '../../core/appearance.dart';
 import '../../models.dart';
@@ -93,7 +94,7 @@ class AccountSection extends StatelessWidget {
           ExpressiveSegment(
             value: ThemeMode.system,
             label: 'Otomatis',
-            subtitle: 'Ikuti HP',
+            subtitle: kIsWeb ? 'Ikuti perangkat' : 'Ikuti HP',
             icon: Icons.brightness_auto_rounded,
             shape: ExpressiveShape.clover4,
             accent: Color(0xFF26A69A),
@@ -178,23 +179,7 @@ class AccountSection extends StatelessWidget {
         ),
       ],
     );
-    final footer = Row(
-      children: [
-        Bob(
-          distance: 0,
-          turn: .14,
-          alignment: Alignment.bottomCenter,
-          child: WhiteLogo(size: 28, color: AppColors.primary),
-        ),
-        const SizedBox(width: 10),
-        Expanded(
-          child: Text(
-            'Data pinjaman tersimpan di server Scitech. Foto profil dan tampilan hanya di perangkat ini.',
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.muted),
-          ),
-        ),
-      ],
-    );
+    const footer = _StorageNote();
 
     const gap = SizedBox(height: 12);
     return SectionLayout(

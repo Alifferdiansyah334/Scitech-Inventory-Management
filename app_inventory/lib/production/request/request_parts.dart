@@ -55,7 +55,7 @@ class RequestItemSummary extends StatelessWidget {
                 Text(item.name, style: context.text.titleMedium?.copyWith(height: 1.3)),
                 const SizedBox(height: 6),
                 Text(
-                  '${item.available} unit siap · ID ${shortId(item.id)}',
+                  '${item.available} unit siap · ID ${item.displayId}',
                   style: context.text.bodySmall?.copyWith(
                     color: context.colors.onSurfaceVariant,
                     fontFeatures: tabular,

@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import '../../models.dart';
 import '../../ui/components.dart';
@@ -135,6 +136,39 @@ class FeaturedCarousel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (kIsWeb && !bleed) {
+      return LayoutBuilder(
+        builder: (context, box) {
+          const gap = 14.0;
+          final cols = box.maxWidth >= 780 ? 3 : 2;
+          final shown = items.take(cols).toList();
+          final width = (box.maxWidth - gap * (shown.length - 1)) / shown.length;
+          final radius = BorderRadius.circular(22);
+          return Wrap(
+            spacing: gap,
+            runSpacing: gap,
+            children: [
+              for (final item in shown)
+                SizedBox(
+                  width: width,
+                  height: 214,
+                  child: TiltOnTouch(
+                    maxAngle: .03,
+                    child: Material(
+                      shape: RoundedRectangleBorder(borderRadius: radius),
+                      clipBehavior: Clip.antiAlias,
+                      child: InkWell(
+                        onTap: () => onOpen(item),
+                        child: _FeaturedItem(item: item, picture: picture),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          );
+        },
+      );
+    }
     final carousel = CarouselView.weighted(
       flexWeights: const [7, 2],
       itemSnapping: true,

@@ -42,24 +42,68 @@ class _StockBar extends StatelessWidget {
   );
 }
 
-/// Small icon and note at the end of the page (AgroLens result footer).
+/// Status note at the end of the page as an M3E tonal card: a shaped badge
+/// in the tone's colours, a bold title and the explanation. Tone is also in
+/// the words and icon, never only the colour.
 class _Note extends StatelessWidget {
-  const _Note({required this.icon, required this.color, required this.text});
-  final IconData icon;
-  final Color color;
-  final String text;
+  const _Note({required this.tone, required this.title, required this.text});
+  final Tone tone;
+  final String title, text;
 
   @override
-  Widget build(BuildContext context) => Row(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Icon(icon, size: 18, color: color),
-      const SizedBox(width: 8),
-      Expanded(
-        child: Text(text, style: context.text.bodySmall?.copyWith(color: color)),
+  Widget build(BuildContext context) {
+    final (fill, ink, icon, shape) = switch (tone) {
+      Tone.bad => (AppColors.errorContainer, AppColors.onErrorContainer, Icons.block_rounded, ExpressiveShape.burst),
+      Tone.waiting => (
+        AppColors.deadlineContainer,
+        AppColors.onDeadlineContainer,
+        Icons.hourglass_bottom_rounded,
+        ExpressiveShape.sunny8,
       ),
-    ],
-  );
+      _ => (AppColors.low, AppColors.ink, Icons.info_outline_rounded, ExpressiveShape.cookie9),
+    };
+    final neutral = tone != Tone.bad && tone != Tone.waiting;
+    return MergeSemantics(
+      child: DecoratedBox(
+        decoration: BoxDecoration(color: fill, borderRadius: BorderRadius.circular(24)),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 12, 16, 14),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ShapeIcon(
+                icon: icon,
+                shape: shape,
+                size: 40,
+                fill: neutral ? AppColors.secondary : ink,
+                foreground: neutral ? AppColors.onSecondary : fill,
+                iconScale: .5,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: context.text.titleSmall?.copyWith(color: ink, fontWeight: FontWeight.w700),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      text,
+                      style: context.text.bodyMedium?.copyWith(
+                        color: neutral ? context.colors.onSurfaceVariant : ink.withValues(alpha: .86),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 /// AgroLens result action bar: surface with a hairline on top, padding
@@ -71,8 +115,8 @@ class _ActionBar extends StatelessWidget {
   final VoidCallback? onBorrow;
 
   void _copy(BuildContext context) {
-    Clipboard.setData(ClipboardData(text: shortId(item.id)));
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('ID ${shortId(item.id)} disalin')));
+    Clipboard.setData(ClipboardData(text: item.displayId));
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('ID ${item.displayId} disalin')));
   }
 
   @override

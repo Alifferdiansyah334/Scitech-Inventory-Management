@@ -5,16 +5,16 @@ import '../core/brand.dart';
 import '../ui/brand_mark.dart';
 import '../ui/shapes.dart';
 import '../ui/springs.dart';
-import '../ui/palette.dart';
 import '../ui/theme.dart';
 
 /// Equipment categories that gather around the mark, as on the sign-in hero.
 const _orbit = ['Kamera', 'Drone', 'Audio', 'Proyektor', 'Perkakas'];
 
-/// Launch moment in Material 3 Expressive: on the brand colour a white plate
-/// springs in and morphs circle → cookie, the SIMS mark pops onto it, the
-/// equipment categories fly in from the edges and settle into an orbit, and
-/// the name lands letter by letter with the tagline under it.
+/// Launch moment in Material 3 Expressive, on SIMS Night (the app icon's
+/// tile, so the native splash hands over without a colour jump): a raised
+/// plate springs in and morphs circle → cookie, the glowing Folded Prism pops onto
+/// it, the equipment categories fly in from the edges and settle into an
+/// orbit, and the name lands letter by letter with the tagline under it.
 ///
 /// One linear controller drives the whole timeline; each element reads its
 /// own window through spring curves, so the splash costs one ticker however
@@ -34,6 +34,8 @@ class _BrandSplashState extends State<BrandSplash> with SingleTickerProviderStat
   late final _t = AnimationController(vsync: this, duration: const Duration(milliseconds: 1500));
   static final _bouncy = SpringCurve(AppSprings.bouncy);
   static final _spatial = SpringCurve(AppSprings.defaultSpatial);
+  static const _night = Color(simsNightArgb), _raised = Color(simsNightRaisedArgb);
+  static const _glowBlue = Color(0xFF2E7CF6);
 
   @override
   void didChangeDependencies() {
@@ -78,7 +80,6 @@ class _BrandSplashState extends State<BrandSplash> with SingleTickerProviderStat
   );
 
   Widget _stage(BuildContext context) {
-    final pal = context.palette;
     final plate = _phase(0, .5, _bouncy);
     final mark = _phase(.18, .62, _bouncy);
     const orbitRadius = 128.0, start = 320.0;
@@ -107,7 +108,7 @@ class _BrandSplashState extends State<BrandSplash> with SingleTickerProviderStat
               dimension: 176,
               child: DecoratedBox(
                 decoration: ShapeDecoration(
-                  color: pal.onHero,
+                  color: _raised,
                   shape: ExpressiveShapeBorder(
                     ExpressiveShape.circle,
                     morphTo: ExpressiveShape.cookie12,
@@ -118,7 +119,7 @@ class _BrandSplashState extends State<BrandSplash> with SingleTickerProviderStat
                 child: Center(
                   child: Opacity(
                     opacity: mark.clamp(0.0, 1.0),
-                    child: Transform.scale(scale: .6 + .4 * mark, child: const BrandMark(size: 96)),
+                    child: Transform.scale(scale: .6 + .4 * mark, child: const BrandMark(size: 112, glow: true)),
                   ),
                 ),
               ),
@@ -130,7 +131,7 @@ class _BrandSplashState extends State<BrandSplash> with SingleTickerProviderStat
   }
 
   Widget _name(BuildContext context) {
-    final on = context.palette.onHero;
+    const on = Colors.white;
     final style = context.text.displaySmall?.copyWith(
       color: on,
       fontWeight: FontWeight.w800,
@@ -180,12 +181,11 @@ class _BrandSplashState extends State<BrandSplash> with SingleTickerProviderStat
 
   @override
   Widget build(BuildContext context) {
-    final pal = context.palette;
     final size = MediaQuery.sizeOf(context);
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: AppColors.heroIsDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+      value: SystemUiOverlayStyle.light,
       child: Scaffold(
-        backgroundColor: pal.hero,
+        backgroundColor: _night,
         body: Semantics(
           label: '$appName, $appTagline',
           child: AnimatedBuilder(
@@ -196,12 +196,12 @@ class _BrandSplashState extends State<BrandSplash> with SingleTickerProviderStat
                 Positioned(
                   right: -size.width * .35,
                   top: -size.width * .3,
-                  child: _blob(size.width * .95, pal.heroSoft, 1),
+                  child: _blob(size.width * .95, _glowBlue.withValues(alpha: .14), 1),
                 ),
                 Positioned(
                   left: -size.width * .4,
                   bottom: -size.width * .35,
-                  child: _blob(size.width * .8, pal.onHero.withValues(alpha: .06), -1),
+                  child: _blob(size.width * .8, Colors.white.withValues(alpha: .05), -1),
                 ),
                 SafeArea(
                   child: Center(
@@ -223,7 +223,11 @@ class _BrandSplashState extends State<BrandSplash> with SingleTickerProviderStat
                     right: 0,
                     bottom: MediaQuery.paddingOf(context).bottom + 56,
                     child: Center(
-                      child: ExpressiveLoadingIndicator(size: 44, color: pal.onHero, semanticsLabel: 'Memulihkan sesi'),
+                      child: ExpressiveLoadingIndicator(
+                        size: 44,
+                        color: Colors.white,
+                        semanticsLabel: 'Memulihkan sesi',
+                      ),
                     ),
                   ),
               ],

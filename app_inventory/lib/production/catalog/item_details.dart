@@ -11,6 +11,7 @@ import '../../ui/springs.dart';
 import '../../ui/theme.dart';
 import '../../ui/tokens.dart';
 import '../../ui/widgets.dart';
+import 'item_gallery.dart';
 import 'team_loan_tile.dart';
 
 part 'item_details_parts.dart';
@@ -36,6 +37,7 @@ Future<void> showItemDetails(
     builder: (_) => _ItemDetailsPage(
       usage: app.activity.where((l) => l.itemId == item.id).toList(),
       item: item,
+      app: app,
       picture: picture,
       onBorrow: onBorrow,
     ),
@@ -47,9 +49,16 @@ Future<void> showItemDetails(
 /// TiltOnTouch .05), the body 20 from the sides in titled sections, and the
 /// action bar with the square outlined button and the primary action.
 class _ItemDetailsPage extends StatelessWidget {
-  const _ItemDetailsPage({required this.usage, required this.item, required this.picture, required this.onBorrow});
+  const _ItemDetailsPage({
+    required this.usage,
+    required this.item,
+    required this.app,
+    required this.picture,
+    required this.onBorrow,
+  });
   final List<TeamLoan> usage;
   final InventoryItem item;
+  final AppState app;
   final Widget Function(String) picture;
   final void Function(InventoryItem) onBorrow;
 
@@ -109,6 +118,10 @@ class _ItemDetailsPage extends StatelessWidget {
                       item.description.isEmpty ? 'Belum ada deskripsi barang.' : item.description,
                       style: context.text.bodyLarge,
                     ),
+                    if (item.galleryIds.isNotEmpty) ...[
+                      const SizedBox(height: 16),
+                      ItemGallery(ids: item.galleryIds, api: app.api, picture: picture),
+                    ],
                     if (usage.isNotEmpty) ...[
                       const SizedBox(height: 24),
                       const _Title('Dipakai rekan'),
@@ -119,16 +132,20 @@ class _ItemDetailsPage extends StatelessWidget {
                     ],
                     const SizedBox(height: 24),
                     _Note(
-                      icon: item.canBorrow ? Icons.info_outline_rounded : Icons.error_outline_rounded,
-                      color: item.canBorrow
-                          ? context.colors.onSurfaceVariant
+                      tone: item.canBorrow
+                          ? Tone.neutral
                           : item.enabled
-                          ? AppColors.deadline
-                          : context.colors.error,
-                      text: !item.enabled
-                          ? 'Barang ini dinonaktifkan untuk peminjaman.'
+                          ? Tone.waiting
+                          : Tone.bad,
+                      title: !item.enabled
+                          ? 'Tidak bisa dipinjam'
                           : item.available == 0
-                          ? 'Stok sedang habis. Pengajuan tersedia saat barang dikembalikan.'
+                          ? 'Stok sedang habis'
+                          : 'Cara meminjam',
+                      text: !item.enabled
+                          ? 'Barang ini dinonaktifkan admin untuk peminjaman.'
+                          : item.available == 0
+                          ? 'Pengajuan tersedia lagi saat barang dikembalikan.'
                           : 'Maksimal ${item.available} unit per pengajuan. '
                                 'Admin meninjau sebelum barang diambil.',
                     ),

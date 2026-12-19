@@ -16,7 +16,9 @@ vi.mock("@/lib/auth/session", () => ({
 import { approveLoan, createLoanRequest, markLoanReturned, requestReturn } from "@/lib/actions/loans";
 import { cancelLoan, handoverLoan } from "@/lib/actions/mobile-loans";
 import { createItem, updateItem } from "@/lib/actions/items";
+import { listCategories, upsertCategory } from "@/lib/actions/categories";
 import { getCatalogItems } from "@/lib/backend/queries";
+import { itemSchema } from "@/lib/validators/items";
 const db = new PGlite();
 
 beforeAll(async () => {
@@ -45,7 +47,7 @@ beforeAll(async () => {
 }, 60_000);
 beforeEach(async () => {
   state.admin = false;
-  await db.exec("RESET ROLE; TRUNCATE loans, images, mobile_sessions, procurements, items, profiles CASCADE; TRUNCATE sims_private.otp_challenges;");
+  await db.exec("RESET ROLE; TRUNCATE loans, images, mobile_sessions, procurements, items, profiles, item_categories CASCADE; TRUNCATE sims_private.otp_challenges;");
   await db.query('INSERT INTO auth.users(id) VALUES($1),($2) ON CONFLICT DO NOTHING',[adminId,clientId]);
   await db.query("INSERT INTO profiles(user_id,full_name,email,role) VALUES($1,'Admin','admin@example.com','admin'),($2,'Client','client@example.com','client')", [adminId, clientId]);
   await db.query("INSERT INTO items(id,name,category,quantity_total,quantity_available) VALUES($1,'Test item','Tools',5,5)", [itemId]);
@@ -92,6 +94,120 @@ describe("Supabase transition SQL on local PostgreSQL", () => {
     expect(result.success).toBe(true);
     const catalog = await getCatalogItems();
     expect(catalog.find(item => item.name === "Barang Uji Admin")?.quantity_available).toBe(4);
+  });
+  describe("item photo gallery", () => {
+    const photoA = "66666666-6666-4666-8666-666666666666";
+    const photoB = "77777777-7777-4777-8777-777777777777";
+    const returnPhoto = "88888888-8888-4888-8888-888888888888";
+    const base = { category: "Peralatan", quantity_total: 2, quantity_available: 2, is_available: true };
+    const gallery = async (id: string) =>
+      (await db.query<{ g: string[] }>("SELECT gallery_image_ids AS g FROM items WHERE id=$1", [id])).rows[0].g;
+    beforeEach(async () => {
+      await db.query(`INSERT INTO images(id,owner_id,bucket,content_type,data) VALUES
+        ($1,$4,'item-images','image/jpeg',decode('ffd8ff','hex')),($2,$4,'item-images','image/png',decode('89504e47','hex')),
+        ($3,$4,'return-images','image/jpeg',decode('ffd8ff','hex'))`, [photoA, photoB, returnPhoto, adminId]);
+    });
+    it("stores the gallery in order and returns it through the catalog", async () => {
+      const result = await createItem({ ...base, name: "Galeri", gallery_image_ids: [photoB, photoA] });
+      expect(result.success).toBe(true);
+      const item = (await getCatalogItems()).find(row => row.name === "Galeri");
+      expect(item?.gallery_image_ids).toEqual([photoB, photoA]);
+      expect((await getCatalogItems()).find(row => row.id === itemId)?.gallery_image_ids).toEqual([]);
+    });
+    it("keeps the gallery when an update omits it and clears it with an empty list", async () => {
+      const id = ((await createItem({ ...base, name: "Galeri", gallery_image_ids: [photoA, photoB] })).data as { id: string }).id;
+      expect((await updateItem(id, { ...base, name: "Galeri baru" })).success).toBe(true);
+      expect(await gallery(id)).toEqual([photoA, photoB]);
+      expect((await updateItem(id, { ...base, name: "Galeri baru", gallery_image_ids: [photoB] })).success).toBe(true);
+      expect(await gallery(id)).toEqual([photoB]);
+      expect((await updateItem(id, { ...base, name: "Galeri baru", gallery_image_ids: [] })).success).toBe(true);
+      expect(await gallery(id)).toEqual([]);
+    });
+    it("rejects unknown or other-bucket photos without writing", async () => {
+      const unknown = "99999999-9999-4999-8999-999999999999";
+      for (const ids of [[photoA, unknown], [returnPhoto]]) {
+        const result = await createItem({ ...base, name: "Galeri gagal", gallery_image_ids: ids });
+        expect(result).toEqual({ success: false, error: "Gambar barang tidak valid." });
+      }
+      expect((await db.query("SELECT 1 FROM items WHERE name='Galeri gagal'")).rows).toHaveLength(0);
+      await db.query("UPDATE items SET gallery_image_ids=$1::jsonb WHERE id=$2", [JSON.stringify([photoA]), itemId]);
+      for (const ids of [[photoB, unknown], [returnPhoto]]) {
+        expect((await updateItem(itemId, { ...base, quantity_total: 5, quantity_available: 5, name: "Diubah", gallery_image_ids: ids })).success).toBe(false);
+      }
+      expect(await gallery(itemId)).toEqual([photoA]);
+      expect((await db.query<{ name: string }>("SELECT name FROM items WHERE id=$1", [itemId])).rows[0].name).toBe("Test item");
+    });
+    it("rejects photos uploaded by another user on create", async () => {
+      await db.query("UPDATE images SET owner_id=$1 WHERE id=$2", [clientId, photoB]);
+      expect((await createItem({ ...base, name: "Galeri gagal", gallery_image_ids: [photoA, photoB] })).success).toBe(false);
+      expect((await db.query("SELECT 1 FROM items WHERE name='Galeri gagal'")).rows).toHaveLength(0);
+    });
+    it("rejects more than eight or duplicate photos before touching the database", async () => {
+      const nine = Array.from({ length: 9 }, (_, i) => `aaaaaaaa-aaaa-4aaa-8aaa-${String(i).padStart(12, "0")}`);
+      state.rpc.mockClear();
+      expect((await createItem({ ...base, name: "Galeri gagal", gallery_image_ids: nine })).success).toBe(false);
+      expect((await createItem({ ...base, name: "Galeri gagal", gallery_image_ids: [photoA, photoA] })).success).toBe(false);
+      expect((await updateItem(itemId, { ...base, quantity_total: 5, quantity_available: 5, name: "Diubah", gallery_image_ids: [photoA, photoA] })).success).toBe(false);
+      expect(state.rpc).not.toHaveBeenCalled();
+      await db.exec("RESET ROLE");
+      await expect(db.query("UPDATE items SET gallery_image_ids=$1::jsonb WHERE id=$2", [JSON.stringify(nine), itemId])).rejects.toThrow(/items_gallery_image_ids_check/);
+      await expect(db.query("UPDATE items SET gallery_image_ids='{}'::jsonb WHERE id=$1", [itemId])).rejects.toThrow(/items_gallery_image_ids_check/);
+    });
+  });
+  describe("item code", () => {
+    const base = { category: "Peralatan", quantity_total: 2, quantity_available: 2, is_available: true };
+    const codeOf = async (id: string) =>
+      (await db.query<{ code: string | null }>("SELECT code FROM items WHERE id=$1", [id])).rows[0].code;
+    it("stores codes uppercase and rejects a case-insensitive duplicate without writing", async () => {
+      const created = await createItem({ ...base, name: "Kamera", code: " kam-01 " });
+      expect(created.success).toBe(true);
+      expect(await codeOf((created.data as { id: string }).id)).toBe("KAM-01");
+      expect(await createItem({ ...base, name: "Kamera kedua", code: "KAM-01" })).toEqual({ success: false, error: "Kode barang sudah dipakai barang lain." });
+      expect((await db.query("SELECT 1 FROM items WHERE name='Kamera kedua'")).rows).toHaveLength(0);
+      expect(await updateItem(itemId, { ...base, quantity_total: 5, quantity_available: 5, name: "Diubah", code: "Kam-01" }))
+        .toEqual({ success: false, error: "Kode barang sudah dipakai barang lain." });
+      expect(await codeOf(itemId)).toBeNull();
+    });
+    it("keeps the code when an update omits it, clears it with an empty string", async () => {
+      const update = { ...base, quantity_total: 5, quantity_available: 5, name: "Test item" };
+      expect((await updateItem(itemId, { ...update, code: "tl-7" })).success).toBe(true);
+      expect((await updateItem(itemId, { ...update, code: "TL-7" })).success).toBe(true);
+      expect((await updateItem(itemId, update)).success).toBe(true);
+      expect(await codeOf(itemId)).toBe("TL-7");
+      expect((await updateItem(itemId, { ...update, code: "" })).success).toBe(true);
+      expect(await codeOf(itemId)).toBeNull();
+      expect((await createItem({ ...base, name: "Tanpa kode", code: "" })).success).toBe(true);
+      expect((await createItem({ ...base, name: "Tanpa kode 2" })).success).toBe(true);
+    });
+    it("rejects codes outside the pattern before touching the database", async () => {
+      for (const code of ["-AB", "KAM 01", "KAM_01", "A".repeat(17)]) {
+        const parsed = itemSchema.safeParse({ ...base, name: "X", code });
+        expect(parsed.success).toBe(false);
+        expect(parsed.error?.issues[0].message).toBe("Kode hanya huruf, angka, dan tanda hubung (maks. 16).");
+      }
+      state.rpc.mockClear();
+      expect((await createItem({ ...base, name: "X", code: "kam/01" })).success).toBe(false);
+      expect(state.rpc).not.toHaveBeenCalled();
+    });
+  });
+  describe("item categories", () => {
+    it("upserts a category icon and lists categories by name", async () => {
+      expect(await upsertCategory({ name: " drone ", icon: "drone" })).toEqual({ success: true, data: { name: "drone", icon: "drone" } });
+      expect((await upsertCategory({ name: "Kamera", icon: "box" })).success).toBe(true);
+      expect(await upsertCategory({ name: "Kamera", icon: "camera" })).toEqual({ success: true, data: { name: "Kamera", icon: "camera" } });
+      expect((await upsertCategory({ name: "Audio", icon: "audio" })).success).toBe(true);
+      expect(await listCategories()).toEqual([
+        { name: "Audio", icon: "audio" }, { name: "drone", icon: "drone" }, { name: "Kamera", icon: "camera" },
+      ]);
+    });
+    it("rejects unknown icons and invalid names without writing", async () => {
+      expect((await upsertCategory({ name: "Kamera", icon: "rocket" })).success).toBe(false);
+      expect((await upsertCategory({ name: "   ", icon: "box" })).success).toBe(false);
+      expect((await upsertCategory({ name: "K".repeat(61), icon: "box" })).success).toBe(false);
+      expect(await listCategories()).toEqual([]);
+      await db.exec("RESET ROLE");
+      await expect(db.query("INSERT INTO item_categories(name,icon) VALUES('Kamera','rocket')")).rejects.toThrow(/item_categories_icon_check/);
+    });
   });
   it("installs idempotently without resetting inventory", async () => {
     await db.exec("RESET ROLE");

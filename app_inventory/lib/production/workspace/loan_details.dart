@@ -36,6 +36,38 @@ class LoanDetails extends StatelessWidget {
       ('Catatan peminjam', loan.userNote, Icons.edit_note_rounded),
       ('Catatan pemeriksaan', loan.issueNote, Icons.report_outlined),
     ].where((n) => n.$2.isNotEmpty);
+    final rows = <Widget>[
+      if (admin)
+        _LedgerRow(
+          label: 'Peminjam',
+          value: who,
+          detail: loan.phone.isEmpty ? null : loan.phone,
+          leading: InitialsAvatar(who, size: 36),
+        ),
+      _LedgerRow(
+        icon: Icons.inventory_2_outlined,
+        shape: ExpressiveShape.cookie9,
+        label: 'Jumlah',
+        value: '${loan.quantity} unit · ${loanDays(loan)} hari',
+      ),
+      _LedgerRow(
+        icon: Icons.event_available_outlined,
+        shape: ExpressiveShape.clover4,
+        label: 'Mulai',
+        value: '${dayDate(loan.borrowDate)}, ${clockTime(loan.borrowDate)}',
+      ),
+      _LedgerRow(
+        icon: Icons.event_outlined,
+        shape: ExpressiveShape.sunny8,
+        label: 'Batas kembali',
+        value: '${dayDate(loan.dueDate)}, ${clockTime(loan.dueDate)}',
+      ),
+      if (loan.purpose.isNotEmpty)
+        _LedgerRow(icon: Icons.flag_outlined, shape: ExpressiveShape.gem, label: 'Keperluan', value: loan.purpose),
+      for (final (label, note, icon) in notes)
+        _LedgerRow(icon: icon, shape: ExpressiveShape.arch, label: label, value: note),
+    ];
+    final last = rows.length - 1;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -44,45 +76,21 @@ class LoanDetails extends StatelessWidget {
           child: Text('Rincian', style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.ink)),
         ),
         const SizedBox(height: 12),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (admin)
-              _LedgerRow(
-                label: 'Peminjam',
-                value: who,
-                detail: loan.phone.isEmpty ? null : loan.phone,
-                leading: InitialsAvatar(who, size: 30),
+        // Connected group: outer corners 24, inner 8, 3 px apart.
+        for (var i = 0; i <= last; i++)
+          Padding(
+            padding: EdgeInsets.only(bottom: i == last ? 0 : 3),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: rowColor ?? AppColors.card,
+                borderRadius: BorderRadius.vertical(
+                  top: Radius.circular(i == 0 ? 24 : 8),
+                  bottom: Radius.circular(i == last ? 24 : 8),
+                ),
               ),
-            _LedgerRow(
-              icon: Icons.inventory_2_outlined,
-              shape: ExpressiveShape.cookie9,
-              label: 'Jumlah',
-              value: '${loan.quantity} unit · ${loanDays(loan)} hari',
+              child: Padding(padding: const EdgeInsets.fromLTRB(14, 12, 16, 12), child: rows[i]),
             ),
-            _LedgerRow(
-              icon: Icons.event_available_outlined,
-              shape: ExpressiveShape.clover4,
-              label: 'Mulai',
-              value: '${dayDate(loan.borrowDate)}, ${clockTime(loan.borrowDate)}',
-            ),
-            _LedgerRow(
-              icon: Icons.event_outlined,
-              shape: ExpressiveShape.sunny8,
-              label: 'Batas kembali',
-              value: '${dayDate(loan.dueDate)}, ${clockTime(loan.dueDate)}',
-            ),
-            if (loan.purpose.isNotEmpty)
-              _LedgerRow(
-                icon: Icons.flag_outlined,
-                shape: ExpressiveShape.gem,
-                label: 'Keperluan',
-                value: loan.purpose,
-              ),
-            for (final (label, note, icon) in notes)
-              _LedgerRow(icon: icon, shape: ExpressiveShape.arch, label: label, value: note),
-          ],
-        ),
+          ),
         if (admin && item != null) ...[
           const SizedBox(height: AppSpace.md),
           _StockImpact(loan: loan, item: item, color: rowColor ?? AppColors.card),

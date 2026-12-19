@@ -11,8 +11,10 @@ import '../ui/shapes.dart';
 import '../ui/springs.dart';
 import '../ui/theme.dart';
 import '../ui/tokens.dart';
+import 'catalog/item_gallery.dart';
 
 part 'item_editor_fields.dart';
+part 'item_editor_gallery.dart';
 part 'item_editor_inputs.dart';
 part 'item_editor_toggle.dart';
 
@@ -25,9 +27,10 @@ Future<bool?> openItemEditor(BuildContext context, AppState state, [InventoryIte
     );
 
 /// Add or change an inventory item, after AgroLens' article editor: app bar
-/// title, a 16:9 cover photo, the name, category chips (or a new category),
-/// the description, the total in a stepper group and the 'Bisa dipinjam'
-/// toggle card; one wide 'Simpan barang' button at the bottom.
+/// title, a 16:9 cover photo, the name, the category field with quick
+/// chips, the description with up to eight description photos, the total
+/// in the expressive stepper and the 'Bisa dipinjam' toggle card; one wide
+/// 'Simpan barang' button at the bottom.
 class ItemEditor extends StatefulWidget {
   const ItemEditor({required this.state, this.item, super.key});
   final AppState state;
@@ -42,18 +45,43 @@ class _ItemEditorState extends State<ItemEditor> {
   late final name = TextEditingController(text: widget.item?.name),
       description = TextEditingController(text: widget.item?.description);
   late final category = TextEditingController(text: widget.item?.category),
-      total = TextEditingController(text: '${widget.item?.total ?? 1}');
+      total = TextEditingController(text: '${widget.item?.total ?? 1}'),
+      code = TextEditingController(text: widget.item?.code);
   late bool enabled = widget.item?.enabled ?? true;
+
+  /// Preset icon picked for the category; null keeps its current icon.
+  String? iconKey;
+
+  /// Icon stored for the category name now in the field.
+  String? get _storedIcon => categoryIcons[category.text.trim().toLowerCase()];
   bool saving = false;
   XFile? photo;
   Future<Uint8List>? photoBytes;
+  late final List<_GalleryEntry> gallery = [
+    for (final id in widget.item?.galleryIds ?? const <String>[]) _GalleryEntry.saved(id),
+  ];
   String? error;
 
   int get reserved => widget.item?.reserved ?? 0;
 
   @override
+  void initState() {
+    super.initState();
+    iconKey = _storedIcon;
+    category.addListener(_syncIcon);
+  }
+
+  /// Switching to an existing category shows its saved icon; a new name
+  /// keeps whatever was picked.
+  void _syncIcon() {
+    final stored = _storedIcon;
+    if (stored != null && stored != iconKey) setState(() => iconKey = stored);
+  }
+
+  @override
   void dispose() {
-    for (final c in [name, description, category, total]) {
+    category.removeListener(_syncIcon);
+    for (final c in [name, description, category, total, code]) {
       c.dispose();
     }
     super.dispose();
@@ -75,17 +103,28 @@ class _ItemEditorState extends State<ItemEditor> {
       if (photo != null) {
         imageId = await widget.state.api.upload(photo!, bucket: 'item-images');
       }
+      // In display order; new photos upload one at a time so a slow link
+      // does not hold several 2 MB bodies at once.
+      final galleryIds = <String>[
+        for (final entry in gallery) entry.id ?? await widget.state.api.upload(entry.file!, bucket: 'item-images'),
+      ];
+      final categoryName = category.text.trim();
+      if (iconKey != null && iconKey != _storedIcon) {
+        await widget.state.saveCategoryIcon(categoryName, iconKey!);
+      }
       await widget.state.mutate(
         widget.item == null ? 'api/items' : 'api/items/${widget.item!.id}',
         method: widget.item == null ? 'POST' : 'PATCH',
         data: {
           'name': name.text.trim(),
           'description': description.text.trim(),
-          'category': category.text.trim(),
+          'category': categoryName,
+          'code': code.text.trim().toUpperCase(),
           'quantity_total': count,
           'quantity_available': count - reserved,
           'is_available': enabled,
           'image_id': imageId ?? '',
+          'gallery_image_ids': galleryIds,
         },
       );
       if (mounted) {
@@ -122,6 +161,18 @@ class _ItemEditorState extends State<ItemEditor> {
     }
   }
 
+  Future<void> pickGallery() async {
+    final remaining = _galleryLimit - gallery.length;
+    if (remaining <= 0) return;
+    final picker = ImagePicker();
+    // The platform multi-picker needs a limit of at least 2.
+    final picked = remaining == 1
+        ? [?await picker.pickImage(source: ImageSource.gallery, maxWidth: 1600, imageQuality: 75)]
+        : await picker.pickMultiImage(maxWidth: 1600, imageQuality: 75, limit: remaining);
+    if (!mounted || picked.isEmpty) return;
+    setState(() => gallery.addAll(picked.take(remaining).map(_GalleryEntry.picked)));
+  }
+
   String? _required(String? value) => (value?.trim().isEmpty ?? true) ? 'Kolom ini wajib diisi.' : null;
 
   String? _total(String? value) {
@@ -130,6 +181,18 @@ class _ItemEditorState extends State<ItemEditor> {
     if (count == null || count < 0) return 'Masukkan stok 0 atau lebih.';
     if (count < reserved) return 'Minimal $reserved unit masih digunakan.';
     return null;
+  }
+
+  /// Optional; when given, starts with a letter or digit, up to 16 of
+  /// A–Z, 0–9 and '-', unique among the items already loaded.
+  String? _code(String? value) {
+    final text = value?.trim().toUpperCase() ?? '';
+    if (text.isEmpty) return null;
+    if (!RegExp(r'^[A-Z0-9][A-Z0-9-]{0,15}$').hasMatch(text)) {
+      return 'Kode hanya huruf, angka, dan tanda hubung (maks. 16).';
+    }
+    final taken = widget.state.items.any((i) => i.id != widget.item?.id && i.code?.toUpperCase() == text);
+    return taken ? 'Kode barang sudah dipakai barang lain.' : null;
   }
 
   @override
@@ -174,7 +237,31 @@ class _ItemEditorState extends State<ItemEditor> {
                   validator: _required,
                 ),
                 const SizedBox(height: 12),
-                _CategoryCard(controller: category, options: categories, enabled: !saving, validator: _required),
+                ExpressiveTextField(
+                  controller: code,
+                  label: 'Kode barang',
+                  icon: Icons.tag_rounded,
+                  shape: ExpressiveShape.gem,
+                  hint: 'mis. KAM-01 (opsional; kosong = ID otomatis)',
+                  enabled: !saving,
+                  maxLength: 16,
+                  capitalization: TextCapitalization.characters,
+                  textInputAction: TextInputAction.next,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.allow(RegExp('[A-Za-z0-9-]')),
+                    TextInputFormatter.withFunction((_, v) => v.copyWith(text: v.text.toUpperCase())),
+                  ],
+                  validator: _code,
+                ),
+                const SizedBox(height: 12),
+                _CategoryField(
+                  controller: category,
+                  options: categories,
+                  enabled: !saving,
+                  validator: _required,
+                  iconKey: iconKey,
+                  onIcon: (key) => setState(() => iconKey = key),
+                ),
                 const SizedBox(height: 12),
                 ExpressiveTextField(
                   controller: description,
@@ -190,11 +277,19 @@ class _ItemEditorState extends State<ItemEditor> {
                   textInputAction: TextInputAction.newline,
                 ),
                 const SizedBox(height: 12),
+                _GalleryField(
+                  entries: gallery,
+                  state: widget.state,
+                  enabled: !saving,
+                  onAdd: pickGallery,
+                  onRemove: (i) => setState(() => gallery.removeAt(i)),
+                ),
+                const SizedBox(height: 12),
                 GroupCard(
                   title: 'Jumlah total',
                   icon: Icons.numbers_rounded,
                   shape: ExpressiveShape.flower8,
-                  value: reserved > 0 ? '$reserved unit sedang dipinjam atau dipesan' : null,
+                  value: reserved > 0 ? '$reserved dipakai' : null,
                   child: _CountStepper(controller: total, min: reserved, enabled: !saving, validator: _total),
                 ),
                 const SizedBox(height: 12),

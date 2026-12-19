@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import '../core/app_state.dart';
 import '../models.dart';
@@ -5,7 +6,6 @@ import '../ui/components.dart';
 import '../ui/controls.dart';
 import '../ui/shapes.dart';
 import '../ui/theme.dart';
-import '../ui/tokens.dart';
 import '../ui/widgets.dart';
 import 'catalog/catalog_parts.dart';
 import 'catalog/dates.dart';
@@ -137,7 +137,6 @@ class _BorrowerCatalogState extends State<BorrowerCatalog> {
         ),
         if (rows.isEmpty) _empty(app) else _ItemList(items: rows, picture: widget.picture, onTap: details),
         if (failed && app.loading) ...[const SizedBox(height: 10), const CatalogReloadRow()],
-        const SizedBox(height: 28),
       ],
     );
   }
@@ -163,7 +162,7 @@ class _BorrowerCatalogState extends State<BorrowerCatalog> {
       message = 'Tidak ada barang yang cocok. Coba kata lain, atau cari di semua kategori.';
     } else if (elsewhere.length == 1) {
       final hit = elsewhere.first;
-      message = '${hit.name} (${shortId(hit.id)}) ada di ${hit.category}.';
+      message = '${hit.name} (${hit.displayId}) ada di ${hit.category}.';
     } else {
       message = '${elsewhere.length} barang yang cocok ada di kategori lain.';
     }
@@ -204,6 +203,28 @@ class _ItemList extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
+      if (kIsWeb) {
+        const gap = 12.0;
+        final cols = box.maxWidth >= 980
+            ? 3
+            : box.maxWidth >= 620
+            ? 2
+            : 1;
+        if (cols == 1) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (var i = 0; i < items.length; i++) ...[if (i > 0) const SizedBox(height: 10), _row(i)],
+            ],
+          );
+        }
+        final width = (box.maxWidth - gap * (cols - 1)) / cols;
+        return Wrap(
+          spacing: gap,
+          runSpacing: gap,
+          children: [for (var i = 0; i < items.length; i++) SizedBox(width: width, child: _row(i))],
+        );
+      }
       if (box.maxWidth < 720) {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../ui/components.dart';
@@ -5,7 +7,9 @@ import '../../ui/controls.dart';
 import '../../ui/shapes.dart';
 import '../../ui/springs.dart';
 import '../../ui/tokens.dart';
+import 'chrome.dart';
 import 'rail.dart';
+import 'sync_pill.dart';
 
 /// One workspace destination with the shape that marks it everywhere (dock,
 /// rail, "Lainnya" sheet).
@@ -22,7 +26,7 @@ const _dockLabels = {'Ringkasan', 'Pinjaman', 'Barang'};
 
 /// Responsive frame around a section: expressive dock on phones (admins get
 /// a "Lainnya" sheet for the remaining destinations), an expanded rail from
-/// 900 px; thin progress line, pull-to-refresh and the last-updated footnote.
+/// 900 px; thin progress line, pull-to-refresh and the last-updated pill.
 class WorkspaceShell extends StatelessWidget {
   const WorkspaceShell({
     required this.wide,
@@ -38,7 +42,7 @@ class WorkspaceShell extends StatelessWidget {
     required this.onRefresh,
     required this.onSignOut,
     required this.child,
-    this.footnote,
+    this.updatedAt,
     super.key,
   });
   final bool wide, isAdmin, progress;
@@ -49,7 +53,7 @@ class WorkspaceShell extends StatelessWidget {
   final Future<void> Function() onRefresh;
   final VoidCallback? onSignOut;
   final Widget child;
-  final String? footnote;
+  final DateTime? updatedAt;
 
   /// Indices of [destinations] shown in the phone dock, in order.
   List<int> get _dock => isAdmin
@@ -165,31 +169,40 @@ class WorkspaceShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final webWide = kIsWeb && wide;
     final page = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _TabEntrance(key: ValueKey(selected), child: child),
-        if (footnote != null)
+        if (updatedAt != null && !webWide)
           Padding(
-            padding: EdgeInsets.fromLTRB(wide ? 12 : AppSpace.xl, AppSpace.xl, AppSpace.lg, 0),
-            child: Text(footnote!, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.muted)),
+            padding: EdgeInsets.fromLTRB(wide ? 12 : AppSpace.xl, AppSpace.lg, AppSpace.lg, 0),
+            child: SyncPill(updatedAt: updatedAt!, refreshing: progress, onRefresh: onRefresh),
           ),
       ],
     );
+    Widget scrollList() => ListView(
+      // Each destination starts at the top, like AgroLens' tabs.
+      key: PageStorageKey<int>(selected),
+      physics: const AlwaysScrollableScrollPhysics(),
+      padding: webWide
+          ? const EdgeInsets.fromLTRB(4, 14, 14, 14)
+          : wide
+          ? const EdgeInsets.fromLTRB(0, AppSpace.lg, AppSpace.lg, AppSpace.xl)
+          : const EdgeInsets.only(bottom: AppSpace.xl),
+      children: [page],
+    );
     final content = Stack(
       children: [
-        RefreshIndicator(
-          onRefresh: onRefresh,
-          child: ListView(
-            // Each destination starts at the top, like AgroLens' tabs.
-            key: PageStorageKey<int>(selected),
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: wide
-                ? const EdgeInsets.fromLTRB(0, AppSpace.lg, AppSpace.lg, AppSpace.xl)
-                : const EdgeInsets.only(bottom: AppSpace.xl),
-            children: [page],
-          ),
-        ),
+        if (webWide)
+          LayoutBuilder(
+            builder: (context, viewport) => WebPaneMetrics(
+              minHeight: math.max(0.0, viewport.maxHeight - 28),
+              child: RefreshIndicator(onRefresh: onRefresh, child: scrollList()),
+            ),
+          )
+        else
+          RefreshIndicator(onRefresh: onRefresh, child: scrollList()),
         if (progress)
           Positioned(
             top: wide ? 0 : MediaQuery.paddingOf(context).top,
@@ -199,6 +212,7 @@ class WorkspaceShell extends StatelessWidget {
           ),
       ],
     );
+    final railWidth = webWide ? (MediaQuery.sizeOf(context).width >= 1200 ? 272.0 : 252.0) : 248.0;
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: AppColors.dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
       child: Scaffold(
@@ -209,7 +223,7 @@ class WorkspaceShell extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   SizedBox(
-                    width: 248,
+                    width: railWidth,
                     child: SafeArea(
                       right: false,
                       child: RailContent(
@@ -222,6 +236,9 @@ class WorkspaceShell extends StatelessWidget {
                         userId: userId,
                         pending: pending,
                         onSignOut: onSignOut,
+                        updatedAt: updatedAt,
+                        refreshing: progress,
+                        onRefresh: onRefresh,
                       ),
                     ),
                   ),

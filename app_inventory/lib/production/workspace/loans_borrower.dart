@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import '../../models.dart';
 import '../../ui/components.dart';
@@ -83,7 +84,7 @@ class BorrowerLoans extends StatelessWidget {
         if (focal != null) ...[
           DueCard(
             loan: focal,
-            category: app.items.where((i) => i.id == focal.itemId).firstOrNull?.category ?? '',
+            item: app.items.where((i) => i.id == focal.itemId).firstOrNull,
             onReturn: actions.locked ? null : () => actions.photoAction(focal, true),
             onContact: app.adminContacts.isEmpty ? null : () => actions.contactAdmin(focal),
           ),

@@ -2,9 +2,9 @@
 
 Aplikasi inventaris dan peminjaman internal Scitech: staf mencari perlengkapan, mengajukan pinjaman, dan mengirim bukti pengembalian; admin mengelola stok, persetujuan, serah terima, pengguna, dan pengadaan.
 
-**Versi aplikasi:** `1.0.0+3` · **UI terkini:** V11.2, Material 3 Expressive · **Dokumentasi:** 15 November 2026.
+**Versi aplikasi:** `1.0.0+3` · **UI terkini:** V12, Material 3 Expressive · **Dokumentasi:** 15 November 2026.
 
-Client produksi menggunakan **Flutter**, dengan backend **Next.js API + Supabase/PostgreSQL**. Android dan browser memakai sumber UI yang sama; antarmuka web standalone lama tidak disertakan.
+Client **Flutter** memakai Supabase/PostgreSQL yang sama: Android terhubung langsung melalui Supabase Auth dan fungsi database, sedangkan browser memakai API Next.js.
 
 ## Screenshot UI terbaru
 
@@ -28,17 +28,17 @@ Tangkapan **Flutter Web** dari build sumber terkini, 15 November 2026, dalam **m
 |---|---|
 | Autentikasi | Masuk email + sandi, ingat perangkat, daftar akun dengan verifikasi OTP, pemulihan sandi melalui OTP |
 | Beranda peminjam | Sapaan pengguna, stok tersedia, ringkasan pinjaman, peti kategori interaktif |
-| Katalog | Pencarian, filter kategori, foto, ID pendek, jumlah tersedia, detail barang, aktivitas rekan dengan data terbatas |
+| Katalog | Pencarian, filter kategori, foto sampul, carousel foto deskripsi (maks. 8) dengan penampil layar penuh, ID pendek, jumlah tersedia, aktivitas rekan dengan data terbatas |
 | Pengajuan | Pilih barang, jumlah, jadwal pinjam/kembali, keperluan, lalu lihat ringkasan pengajuan |
 | Pinjaman | Status permintaan, serah terima, pengembalian dengan foto kondisi/catatan, tindak lanjut WhatsApp |
 | Ringkasan admin | Antrean permintaan, persetujuan/penolakan, pemantauan pinjaman dan pengembalian |
-| Pengelolaan | Barang dan foto, ketersediaan stok, pengadaan, pengguna, riwayat, serta statistik |
+| Pengelolaan | Barang, foto sampul dan galeri foto deskripsi, ketersediaan stok, pengadaan, pengguna, riwayat, serta statistik |
 | Akun | Edit profil, avatar/foto lokal per akun, ganti sandi, tema, ukuran teks, kurangi gerak, pengaturan aplikasi |
 | Pembaruan | Pemberitahuan versi, pemeriksaan APK Android, dan pembaruan browser; memerlukan artefak rilis yang benar-benar dipublikasikan |
 
 ### Desain dan interaksi
 
-- **Merek:** SIMS Kit Case, Navy Scitech `#0F2C59`, latar slate sejuk, Poppins 400–800, Roboto Mono untuk ID.
+- **Merek:** logo SIMS Rack S · Squish (S tiga rak yang gemuk dengan ujung membulat) — glow di ubin SIMS Night `#0B1220` untuk ikon aplikasi/splash, flat di UI; Navy Scitech `#0F2C59`, latar slate sejuk, Poppins 400–800, Roboto Mono untuk ID.
 - **Material 3 Expressive:** hero berwarna, bentuk kategori, grup baris tersambung, input tonal, indikator progres bergelombang, morph tombol, dan animasi pegas.
 - **Tema:** tujuh palet, mode sistem/terang/gelap, kontras, warna dinamis Android 12+ bila didukung.
 - **Adaptif:** dock pada ponsel, rail mulai lebar 900 px, daftar–detail admin pada layar lebar.
@@ -68,14 +68,16 @@ Versi berikut berasal dari manifest repository, bukan klaim versi terbaru upstre
 
 ```mermaid
 flowchart LR
-    Client["Flutter Android / Web"] -->|"HTTPS API + sesi"| API["Next.js API"]
+    Android["Flutter Android"] -->|"HTTPS · publishable key + sesi pengguna"| DB
+    Web["Flutter Web"] -->|"HTTPS API + sesi"| API["Next.js API"]
     API -->|"Akses data server-side"| DB["Supabase / PostgreSQL"]
     API -->|"Kode verifikasi"| Mail["Brevo Email"]
-    Client -->|"Pengguna memilih penerima"| WA["WhatsApp"]
-    Client --> Local["Token vault + preferensi lokal"]
+    DB -->|"OTP Android via SMTP"| Mail
+    Android --> Local["Token vault + preferensi lokal"]
+    Web --> Local
 ```
 
-Credential privat Supabase dan Brevo hanya berada di server. Flutter tidak memuat service key. Server memeriksa akses akun, pinjaman, dan gambar; aktivitas rekan tidak menyertakan kontak privat, catatan, atau foto kondisi.
+Android hanya memuat publishable key, bukan secret key. Tabel bisnis tetap tertutup untuk akses langsung; fungsi database Android memeriksa akun aktif, peran, kepemilikan, dan transisi stok. Aktivitas rekan tidak menyertakan kontak privat, catatan, atau foto kondisi.
 
 ## App flow
 
@@ -132,7 +134,11 @@ npm ci
 npm run dev
 ```
 
-Untuk proyek Supabase baru, terapkan `supabase/bootstrap_sams.sql`, lalu `supabase/transition_setup.sql`. Jika query statis berubah, jalankan `npm run db:prepare`, tinjau allowlist yang dihasilkan, lalu terapkan sebelum merilis API.
+Ikuti [setup database](#menghubungkan-proyek-supabase) sebelum menjalankan API. Jika query statis berubah, jalankan `npm run db:prepare`, tinjau allowlist yang dihasilkan, lalu terapkan sebelum merilis API.
+
+**Migrasi V12 (galeri foto deskripsi):** proyek yang sudah berjalan wajib menjalankan ulang seluruh `supabase/transition_setup.sql` (aman diulang). File itu menambah kolom `items.gallery_image_ids` (`jsonb`, default `[]`, maks. 8) dan allowlist query barang yang baru. Sebelum file itu dijalankan, API baru gagal saat membuat atau mengubah barang.
+
+**Migrasi kode barang & kategori:** jalankan ulang seluruh `supabase/transition_setup.sql` (aman diulang). File itu menambah kolom opsional `items.code` (huruf besar, `^[A-Z0-9][A-Z0-9-]{0,15}$`, unik tanpa membedakan huruf besar/kecil), tabel `item_categories (name, icon)` dengan ikon dari daftar preset, serta allowlist query baru untuk `GET`/`PUT /api/categories`. Sebelum file itu dijalankan, API baru gagal saat membuat atau mengubah barang.
 
 Dari `app_inventory`:
 
@@ -141,7 +147,56 @@ flutter pub get
 flutter run -d chrome --web-port=5173 --no-web-resources-cdn
 ```
 
-API lokal memakai port 3000. Build native rilis harus diberi `--dart-define=API_URL=https://YOUR-API-DOMAIN`; URL tersebut harus dapat dijangkau perangkat. Web rilis memakai origin yang sama kecuali `API_URL` ditetapkan.
+API lokal web memakai port 3000; web rilis memakai origin yang sama kecuali `API_URL` ditetapkan. Untuk Android, lihat [setup langsung ke Supabase](app_inventory/README.md#android-langsung-ke-supabase).
+
+### Menghubungkan proyek Supabase
+
+1. Gunakan proyek Supabase khusus SIMS. Untuk proyek baru, jalankan `supabase/bootstrap_sams.sql` lalu `supabase/transition_setup.sql` di SQL Editor. Untuk proyek SIMS yang sudah berisi data, cadangkan database dan terapkan hanya `supabase/transition_setup.sql`.
+2. Untuk API **web**, isi `.env.local` di server Next.js: masukkan URL proyek dan kunci publishable/anon ke `NEXT_PUBLIC_SUPABASE_URL` dan `NEXT_PUBLIC_SUPABASE_ANON_KEY`. Masukkan secret key server (`sb_secret_...` atau legacy `service_role`) ke `SUPABASE_SERVICE_ROLE_KEY`. Buat `APP_SESSION_SECRET` dengan `openssl rand -hex 32` dan pertahankan nilainya antar-restart. Jangan kirim secret key ke Flutter.
+3. Atur kunci dan pengirim Brevo yang sudah terverifikasi untuk OTP pendaftaran dan pemulihan. Tanpa Brevo, akun yang sudah dikonfirmasi tetap bisa masuk dengan sandi, tetapi email OTP tidak dikirim.
+4. Jalankan `npm run check:services` untuk memeriksa skema dan konfigurasi Brevo tanpa menulis data atau mengirim email. Uji login dan satu perubahan inventaris di lingkungan yang dituju sebelum mendistribusikan APK.
+
+**Admin pertama:** buat akun dengan email dan sandi di **Authentication → Users**, lalu konfirmasi email pemilik akun. Untuk akun baru yang belum punya profil SIMS, buat profil admin berdasarkan UUID akun tersebut:
+
+```sql
+INSERT INTO public.profiles (user_id, full_name, email, role)
+SELECT id, 'Nama Admin', email, 'admin'
+FROM auth.users
+WHERE id = 'UUID_AKUN_ADMIN'::uuid AND email_confirmed_at IS NOT NULL
+RETURNING user_id, role;
+```
+
+Perintah harus mengembalikan satu baris berperan `admin`. Gunakan hanya di proyek SIMS yang dituju.
+
+### Supabase lokal dengan PostgreSQL
+
+Untuk menguji database tanpa proyek cloud, siapkan [Supabase CLI dan Docker](https://supabase.com/docs/guides/local-development/cli/getting-started). Jalankan dari root repositori:
+
+```sh
+workdir="$HOME/.local/share/sims-scitech-local"
+mkdir -p "$workdir"
+npx --yes supabase@2.118.0 init --workdir "$workdir" --agent no
+docker network create --driver bridge \
+  --opt com.docker.network.bridge.host_binding_ipv4=127.0.0.1 sims-scitech-local-loopback
+npx --yes supabase@2.118.0 start --workdir "$workdir" \
+  --network-id sims-scitech-local-loopback \
+  -x realtime,imgproxy,studio,postgres-meta,edge-runtime,logflare,vector,supavisor
+```
+
+`init` dan `docker network create` cukup sekali. Untuk database lokal baru, pasang skema:
+
+```sh
+docker exec -i supabase_db_sims-scitech-local \
+  psql -U postgres -d postgres -v ON_ERROR_STOP=1 --single-transaction \
+  < supabase/bootstrap_sams.sql
+docker exec -i supabase_db_sims-scitech-local \
+  psql -U postgres -d postgres -v ON_ERROR_STOP=1 --single-transaction \
+  < supabase/transition_setup.sql
+```
+
+Ambil API URL (`http://127.0.0.1:54321`), kunci `anon`, dan kunci `service_role` lokal lewat `npx --yes supabase@2.118.0 status --workdir "$workdir" -o env`. Masukkan ke `.env.local` seperti di atas dan jalankan `npm run dev -- --hostname 127.0.0.1`. Jangan gunakan kunci development di produksi; perangkat di luar komputer ini tidak bisa mengakses layanan loopback.
+
+Untuk membuka Studio dan membuat akun lokal lewat UI, hentikan stack dengan `npx --yes supabase@2.118.0 stop --workdir "$workdir"`, lalu jalankan perintah `start` di atas tanpa `studio` dan `postgres-meta` dalam daftar `-x`. Jangan tambahkan `--no-backup`: opsi itu menghapus data lokal. Setelah membuat akun lokal yang sudah dikonfirmasi, buat profilnya dengan SQL di atas.
 
 ### Build web satu origin
 
@@ -170,21 +225,21 @@ Setiap pembaruan memerlukan build number lebih tinggi. Contoh untuk rilis beriku
 
     node scripts/set-app-version.mjs 1.0.1+4
 
-Build APK bertanda tangan dari `app_inventory`, memakai origin API HTTPS yang sudah di-deploy:
+Build APK bertanda tangan dari `app_inventory`, setelah [migrasi dan Auth Supabase Android](app_inventory/README.md#android-langsung-ke-supabase) siap:
 
-    flutter build apk --release --dart-define=API_URL=https://YOUR-API-DOMAIN
+    flutter build apk --release --dart-define=SUPABASE_URL=https://YOUR-PROJECT.supabase.co --dart-define=SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY
 
 Dari root repository, siapkan distribusi memakai `aapt` dan `lib/apksigner.jar` dari Android build-tools:
 
     node scripts/prepare-android-release.mjs app_inventory/build/app/outputs/flutter-apk/app-release.apk /path/to/aapt /path/to/lib/apksigner.jar
 
-Publikasikan direktori `public/releases` yang dihasilkan bersama API pada origin HTTPS yang sama. APK hasil build tidak masuk Git. Feed pembaruan tetap tidak tersedia sampai APK bertanda tangan dan metadata yang cocok benar-benar tersedia.
+Unggah APK dan `android.json` dari `public/releases` ke root bucket Supabase Storage publik `sims-releases`. Jika APK lama masih memakai Next.js untuk pembaruan, publikasikan artefak yang sama ke API lama agar pengguna bisa menerima APK baru. Artefak rilis tidak masuk Git.
 
 Aplikasi menampilkan pemberitahuan versi dan menu **Akun > Pembaruan aplikasi**. APK diunduh ke cache privat; origin HTTPS, ukuran, SHA-256, package ID, version code lebih tinggi, dan sertifikat signing diperiksa sebelum membuka installer sistem Android. Pengguna tetap memberi izin instalasi dan mengonfirmasi pemasangan. Aplikasi tidak melewati keamanan Android atau menghapus aplikasi lama. Pembaruan browser memuat ulang aplikasi tanpa menghapus penyimpanan akun.
 
 ## Verifikasi dan batas rilis
 
-Verifikasi pada 15 November 2026: **`flutter test` — 42 tes lulus**. Hasil ini bukan pengujian end-to-end terhadap Supabase/Brevo produksi.
+Verifikasi pada 15 November 2026: **`flutter test` — 44 tes lulus**; **`npm test` — 70 tes lulus** (PGlite, termasuk galeri), `npm run typecheck` dan `npm run lint` bersih. Hasil ini bukan pengujian end-to-end terhadap Supabase/Brevo produksi.
 
 Perintah pemeriksaan tambahan berikut tersedia; bukan klaim bahwa semuanya dijalankan ulang pada pembaruan dokumentasi ini:
 
@@ -200,4 +255,4 @@ flutter test
 
 Catatan UI mencatat pengujian APK debug di Redroid Android 8.1, termasuk keyboard native. Perangkat fisik, kamera, warna dinamis, dan instalasi APK rilis tetap memerlukan pemeriksaan sesuai lingkungan distribusi.
 
-Push repository **tidak** men-deploy backend atau menerbitkan APK. Distribusi memerlukan backend HTTPS, signing key privat yang konsisten, serta APK bertanda tangan dan metadata yang di-host. ENV, keystore, artefak APK, dan build lokal tidak boleh masuk Git.
+Push repository **tidak** men-deploy web, memasang migrasi Supabase, atau menerbitkan APK. Distribusi memerlukan signing key yang konsisten serta APK dan metadata yang diunggah ke bucket rilis. ENV, keystore, artefak APK, dan build lokal tidak boleh masuk Git.

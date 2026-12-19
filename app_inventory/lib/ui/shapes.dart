@@ -134,9 +134,72 @@ class ExpressiveShapeBorder extends ShapeBorder {
   int get hashCode => Object.hash(kind, morphTo, morph, rotation);
 }
 
-/// Category of an inventory item by keyword: its shape, tint and icon.
+/// Icon presets an admin can pick for a category (keys match the server's
+/// allowed list): shape, tint, icon and the label shown in the picker.
+const categoryIconPresets = <String, ({ExpressiveShape shape, CategoryTone tone, IconData icon, String label})>{
+  'camera': (
+    shape: ExpressiveShape.cookie9,
+    tone: CategoryTone.camera,
+    icon: Icons.photo_camera_outlined,
+    label: 'Kamera',
+  ),
+  'drone': (shape: ExpressiveShape.clover4, tone: CategoryTone.drone, icon: Icons.flight_outlined, label: 'Drone'),
+  'audio': (shape: ExpressiveShape.sunny8, tone: CategoryTone.audio, icon: Icons.mic_none_rounded, label: 'Audio'),
+  'projector': (
+    shape: ExpressiveShape.arch,
+    tone: CategoryTone.projector,
+    icon: Icons.slideshow_outlined,
+    label: 'Proyektor',
+  ),
+  'tools': (
+    shape: ExpressiveShape.pentagon,
+    tone: CategoryTone.tools,
+    icon: Icons.handyman_outlined,
+    label: 'Perkakas',
+  ),
+  'tripod': (
+    shape: ExpressiveShape.cookie9,
+    tone: CategoryTone.camera,
+    icon: Icons.camera_outdoor_outlined,
+    label: 'Tripod',
+  ),
+  'laptop': (shape: ExpressiveShape.gem, tone: CategoryTone.projector, icon: Icons.laptop_outlined, label: 'Laptop'),
+  'robot': (shape: ExpressiveShape.cookie12, tone: CategoryTone.drone, icon: Icons.smart_toy_outlined, label: 'Robot'),
+  'cable': (shape: ExpressiveShape.pentagon, tone: CategoryTone.tools, icon: Icons.cable_rounded, label: 'Kabel'),
+  'lighting': (shape: ExpressiveShape.sunny8, tone: CategoryTone.projector, icon: Icons.light_outlined, label: 'Lampu'),
+  'phone': (shape: ExpressiveShape.gem, tone: CategoryTone.audio, icon: Icons.smartphone_outlined, label: 'Gawai'),
+  'game': (
+    shape: ExpressiveShape.flower8,
+    tone: CategoryTone.drone,
+    icon: Icons.sports_esports_outlined,
+    label: 'Game',
+  ),
+  'book': (shape: ExpressiveShape.arch, tone: CategoryTone.camera, icon: Icons.menu_book_outlined, label: 'Buku'),
+  'science': (shape: ExpressiveShape.burst, tone: CategoryTone.audio, icon: Icons.science_outlined, label: 'Sains'),
+  'sport': (
+    shape: ExpressiveShape.cookie12,
+    tone: CategoryTone.tools,
+    icon: Icons.sports_soccer_outlined,
+    label: 'Olahraga',
+  ),
+  'box': (
+    shape: ExpressiveShape.softBurst,
+    tone: CategoryTone.tools,
+    icon: Icons.inventory_2_outlined,
+    label: 'Lainnya',
+  ),
+};
+
+/// Preset key an admin picked per category (lowercased name), loaded with
+/// the workspace data. Wins over the keyword guess in [categoryStyle].
+final categoryIcons = <String, String>{};
+
+/// Category of an inventory item: the admin's chosen preset, else a guess by
+/// keyword. Its shape, tint and icon.
 ({ExpressiveShape shape, CategoryTone tone, IconData icon}) categoryStyle(String category) {
-  final name = category.toLowerCase();
+  final name = category.trim().toLowerCase();
+  final preset = categoryIconPresets[categoryIcons[name]];
+  if (preset != null) return (shape: preset.shape, tone: preset.tone, icon: preset.icon);
   bool has(List<String> words) => words.any(name.contains);
   if (has(['drone'])) {
     return (shape: ExpressiveShape.clover4, tone: CategoryTone.drone, icon: Icons.flight_outlined);

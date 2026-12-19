@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import '../models.dart';
+import '../ui/shapes.dart' show categoryIcons;
 import 'api.dart';
 import 'vault.dart';
 
@@ -21,16 +22,14 @@ class AppState extends ChangeNotifier {
   bool get isAdmin => profile?.isAdmin ?? false;
   Future<void> restore() async {
     try {
-      api.token = await vault.read();
-      if (api.token != null) {
+      if (await api.restoreCredentials(vault)) {
         profile = Profile.fromJson((await api.request('api/mobile/auth/session'))['profile'] as Json);
         await refresh();
       }
     } on ApiException catch (e) {
       error = e.message;
       if (e.status == 401 || e.status == 403) {
-        await vault.clear();
-        api.token = null;
+        await api.clearCredentials(vault);
       }
     } catch (_) {
       error = 'Sesi belum dapat dipulihkan. Periksa koneksi lalu coba lagi.';
@@ -56,13 +55,7 @@ class AppState extends ChangeNotifier {
       if (result['verification_required'] == true) {
         throw const ApiException('Periksa email dan masukkan kode verifikasi untuk melanjutkan.');
       }
-      final token = result['token'] as String;
-      if (remember) {
-        await vault.write(token);
-      } else {
-        await vault.clear();
-      }
-      api.token = token;
+      await api.acceptCredentials(result['token'] as String, remember, vault);
       profile = Profile.fromJson(result['profile'] as Json);
       await refresh();
     } finally {
@@ -102,13 +95,7 @@ class AppState extends ChangeNotifier {
                 authenticated: false,
               )
               as Json;
-      final token = result['token'] as String;
-      if (remember) {
-        await vault.write(token);
-      } else {
-        await vault.clear();
-      }
-      api.token = token;
+      await api.acceptCredentials(result['token'] as String, remember, vault);
       profile = Profile.fromJson(result['profile'] as Json);
       await refresh();
     } finally {
@@ -149,6 +136,8 @@ class AppState extends ChangeNotifier {
             .map((j) => AdminContact.fromJson(j as Json))
             .toList();
       }
+      await _loadCategoryIcons();
+      if (version != _generation) return;
       updatedAt = DateTime.now();
     } on ApiException catch (e) {
       if (version != _generation) return;
@@ -164,6 +153,30 @@ class AppState extends ChangeNotifier {
         notifyListeners();
       }
     }
+  }
+
+  /// Icons admins picked for categories. An older API without the endpoint
+  /// keeps the keyword icons rather than failing the whole refresh.
+  Future<void> _loadCategoryIcons() async {
+    try {
+      final rows = await api.request('api/categories');
+      if (rows is! List) return;
+      categoryIcons
+        ..clear()
+        ..addAll({
+          for (final row in rows.whereType<Json>())
+            if (row['name'] is String && row['icon'] is String)
+              (row['name'] as String).trim().toLowerCase(): row['icon'] as String,
+        });
+    } on ApiException catch (e) {
+      if (e.status == 401 || e.status == 403) rethrow;
+    }
+  }
+
+  /// Saves [icon] (a preset key) for [category]; admin only.
+  Future<void> saveCategoryIcon(String category, String icon) async {
+    await api.request('api/categories', method: 'PUT', data: {'name': category.trim(), 'icon': icon});
+    categoryIcons[category.trim().toLowerCase()] = icon;
   }
 
   Future<dynamic> mutate(String path, {String method = 'POST', Json? data}) async {
@@ -192,14 +205,12 @@ class AppState extends ChangeNotifier {
   Future<void> signOut({bool remote = true}) async {
     _generation++;
     loading = false;
-    final token = api.token;
-    await vault.clear();
     try {
-      if (remote && token != null) {
+      if (remote && api.hasCredentials) {
         await api.request('api/mobile/auth/logout', method: 'POST', data: {});
       }
     } finally {
-      api.token = null;
+      final clearing = api.clearCredentials(vault);
       profile = null;
       items = [];
       loans = [];
@@ -209,6 +220,7 @@ class AppState extends ChangeNotifier {
       adminContacts = [];
       updatedAt = null;
       notifyListeners();
+      await clearing;
     }
   }
 }

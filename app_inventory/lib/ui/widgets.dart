@@ -4,7 +4,9 @@ import 'springs.dart';
 
 /// Fades and springs a child up into place the first time it is on screen:
 /// [index] steps after the screen opens, or when it is scrolled into view.
-/// Reduced motion shows it immediately.
+/// Content inside an entering route (bottom sheet, page) is checked on every
+/// tick of the route animation, so a sheet that slides in without scrolling
+/// still reveals it. Reduced motion shows it immediately.
 class Reveal extends StatefulWidget {
   const Reveal({required this.child, this.index = 0, this.offset = 24, super.key});
   final Widget child;
@@ -18,6 +20,7 @@ class Reveal extends StatefulWidget {
 class _RevealState extends State<Reveal> with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController.unbounded(vsync: this);
   ScrollPosition? _position;
+  Animation<double>? _route;
   bool _started = false;
 
   @override
@@ -34,7 +37,19 @@ class _RevealState extends State<Reveal> with SingleTickerProviderStateMixin {
       _position?.removeListener(_check);
       _position = position?..addListener(_check);
     }
+    final route = ModalRoute.of(context)?.animation;
+    if (route != _route) {
+      _route?.removeListener(_check);
+      _route = route?..addListener(_check);
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) => _check());
+  }
+
+  void _stopListening() {
+    _position?.removeListener(_check);
+    _route?.removeListener(_check);
+    _position = null;
+    _route = null;
   }
 
   void _check() {
@@ -44,7 +59,7 @@ class _RevealState extends State<Reveal> with SingleTickerProviderStateMixin {
     final viewHeight = View.of(context).physicalSize.height / View.of(context).devicePixelRatio;
     if (box.localToGlobal(Offset.zero).dy > viewHeight - 24) return;
     _started = true;
-    _position?.removeListener(_check);
+    _stopListening();
     Future.delayed(Duration(milliseconds: 40 + widget.index * 55), () {
       if (mounted) springTo(_c, 1, AppSprings.defaultSpatial, velocity: 0);
     });
@@ -52,7 +67,7 @@ class _RevealState extends State<Reveal> with SingleTickerProviderStateMixin {
 
   @override
   void dispose() {
-    _position?.removeListener(_check);
+    _stopListening();
     _c.dispose();
     super.dispose();
   }

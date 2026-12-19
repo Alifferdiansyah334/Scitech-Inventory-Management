@@ -134,8 +134,10 @@ void main() {
     await tester.tap(find.text('Barang baru'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextFormField).at(0), 'Barang Integrasi');
-    await tester.enterText(find.byType(TextFormField).at(1), 'Peralatan');
-    await tester.enterText(find.byType(TextFormField).at(3), '4');
+    // 1 is the optional item code; 2 the category.
+    await tester.enterText(find.byType(TextFormField).at(2), 'Peralatan');
+    await tester.scrollUntilVisible(find.text('Jumlah total'), 200, scrollable: find.byType(Scrollable).first);
+    await tester.enterText(find.widgetWithText(TextFormField, '1'), '4');
     await tester.tap(find.widgetWithText(FilledButton, 'Simpan barang'));
     await tester.pumpAndSettle();
     expect(items, hasLength(1));

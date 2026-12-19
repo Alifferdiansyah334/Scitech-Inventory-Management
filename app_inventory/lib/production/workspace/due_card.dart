@@ -15,12 +15,14 @@ bool loanDueSoon(Loan loan) => loan.late || daysUntil(loan.dueDate) <= 2;
 /// actions. Deadline orange from two days before the return date, error
 /// colours once late; hero colours when shown earlier than that.
 class DueCard extends StatelessWidget {
-  const DueCard({required this.loan, required this.onReturn, required this.onContact, this.category = '', super.key});
+  const DueCard({required this.loan, required this.onReturn, required this.onContact, this.item, super.key});
   final Loan loan;
   final VoidCallback? onReturn, onContact;
 
-  /// Category of the loaned item, for its shape.
-  final String category;
+  /// The loaned item, for its category shape and displayed ID.
+  final InventoryItem? item;
+
+  String get category => item?.category ?? '';
 
   @override
   Widget build(BuildContext context) {
@@ -227,7 +229,7 @@ class DueCard extends StatelessWidget {
               ),
               const SizedBox(height: 2),
               Text(
-                '${loan.quantity} unit · ID ${shortId(loan.itemId)}',
+                '${loan.quantity} unit · ID ${item?.displayId ?? shortId(loan.itemId)}',
                 style: text.bodyMedium?.copyWith(color: AppColors.muted, fontFeatures: tabular),
               ),
             ],

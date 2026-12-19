@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import '../../ui/button_feedback.dart';
 import '../../ui/components.dart';
@@ -223,12 +224,18 @@ class AdminGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
-      const gap = AppSpace.sm;
-      final columns = box.maxWidth >= 1100
-          ? 3
-          : box.maxWidth >= 720
-          ? 2
-          : 1;
+      final gap = kIsWeb ? AppSpace.md : AppSpace.sm;
+      final columns = kIsWeb
+          ? (box.maxWidth >= 1040
+                ? 3
+                : box.maxWidth >= 660
+                ? 2
+                : 1)
+          : (box.maxWidth >= 1100
+                ? 3
+                : box.maxWidth >= 720
+                ? 2
+                : 1);
       final width = (box.maxWidth - gap * (columns - 1)) / columns;
       return Wrap(
         spacing: gap,

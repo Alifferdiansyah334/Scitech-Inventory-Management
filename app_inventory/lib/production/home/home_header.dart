@@ -1,8 +1,10 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import '../../ui/motion.dart';
 import '../../core/brand.dart';
 import '../../ui/physics.dart';
 import '../../ui/theme.dart';
+import '../../ui/tokens.dart';
 import '../workspace/chrome.dart';
 
 /// Greeting for the time of day, as on AgroLens' home.
@@ -30,6 +32,36 @@ class HomeHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final buttons = actions ?? WorkspaceChrome.maybeOf(context)?.actions ?? const <Widget>[];
+    if (kIsWeb && chromeWide(context)) {
+      return Padding(
+        padding: const EdgeInsets.fromLTRB(4, 0, 0, 20),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Semantics(
+                    header: true,
+                    child: WordReveal(
+                      subtitle ?? greeting(),
+                      style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: AppColors.ink),
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    'Pantau ketersediaan inventaris dan aktivitas peminjaman Anda.',
+                    style: context.text.bodyMedium?.copyWith(color: AppColors.muted),
+                  ),
+                ],
+              ),
+            ),
+            for (final (i, button) in buttons.indexed) ...[if (i > 0) const SizedBox(width: 6), button],
+          ],
+        ),
+      );
+    }
     return Padding(
       padding: EdgeInsets.fromLTRB(20, MediaQuery.paddingOf(context).top + 12, 12, 4),
       child: Row(

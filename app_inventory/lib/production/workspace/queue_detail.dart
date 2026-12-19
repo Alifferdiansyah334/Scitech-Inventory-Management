@@ -125,7 +125,7 @@ class QueueDetail extends StatelessWidget {
             child: _Verdict(actions: actions, loan: loan),
           ),
         ),
-        const SectionTitle('Rincian pinjaman'),
+        const SizedBox(height: AppSpace.xl),
         LoanDetails(actions: actions, loan: loan),
         if (buttons != null) ...[const SizedBox(height: AppSpace.xl), buttons],
       ],

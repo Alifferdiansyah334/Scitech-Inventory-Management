@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../ui/tokens.dart';
 import 'package:flutter/services.dart';
 import '../../models.dart';
 import '../../ui/components.dart';
@@ -154,7 +153,7 @@ class _AdminInventoryState extends State<AdminInventory> {
       leading: ShapedThumb(category: item.category, imageUrl: item.imageUrl, picture: a.picture, enabled: item.enabled),
       title: item.name,
       meta: [
-        shortId(item.id),
+        item.displayId,
         item.category.isEmpty ? 'Tanpa kategori' : item.category,
         '${item.available}/${item.total} unit siap',
       ].join(' · '),

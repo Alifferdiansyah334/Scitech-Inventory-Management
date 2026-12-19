@@ -1,9 +1,11 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../core/app_state.dart';
 import '../../models.dart';
 import '../../ui/components.dart';
 import '../../ui/button_feedback.dart';
@@ -174,6 +176,19 @@ class BorrowerHome extends StatelessWidget {
         children: [...head, story, ...loan, ...empty, ...shelf, ...readyNow, const SizedBox(height: 4)],
       );
     }
+    if (kIsWeb) {
+      return _webLayout(
+        context,
+        app: app,
+        head: head,
+        story: story,
+        latest: latest,
+        items: items,
+        categories: categories,
+        available: available,
+        onDetails: details,
+      );
+    }
     return WorkspacePane(
       padding: const EdgeInsets.fromLTRB(0, 12, 0, 24),
       child: Align(
@@ -206,4 +221,168 @@ class BorrowerHome extends StatelessWidget {
       ),
     );
   }
+
+  /// Desktop web Beranda: full-width hero (or balanced 7:5 with the latest
+  /// loan when present), a clean framed empty state with a direct refresh
+  /// button, responsive category grid, and multi-column ready items.
+  Widget _webLayout(
+    BuildContext context, {
+    required AppState app,
+    required List<Widget> head,
+    required Widget story,
+    required Loan? latest,
+    required List<InventoryItem> items,
+    required List<_Category> categories,
+    required List<InventoryItem> available,
+    required void Function(InventoryItem) onDetails,
+  }) => WorkspacePane(
+    padding: const EdgeInsets.fromLTRB(32, 28, 32, 32),
+    child: Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 1120),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ...head,
+            if (latest != null)
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(flex: 7, child: story),
+                  const SizedBox(width: 20),
+                  Expanded(
+                    flex: 5,
+                    child: Container(
+                      padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
+                      decoration: BoxDecoration(
+                        color: AppColors.low,
+                        borderRadius: BorderRadius.circular(24),
+                        border: Border.all(color: AppColors.line.withValues(alpha: .45)),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text('Pinjaman terakhir', style: context.text.titleMedium),
+                              ),
+                              TextButton(onPressed: onLoans, child: const Text('Lihat semua')),
+                            ],
+                          ),
+                          const SizedBox(height: 8),
+                          _LastLoan(
+                            loan: latest,
+                            item: items.where((i) => i.id == latest.itemId).firstOrNull,
+                            picture: actions.picture,
+                            onTap: onLoans,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              )
+            else
+              story,
+            if (items.isEmpty) ...[
+              const SizedBox(height: 24),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 36),
+                decoration: BoxDecoration(
+                  color: AppColors.low,
+                  borderRadius: BorderRadius.circular(24),
+                  border: Border.all(color: AppColors.line.withValues(alpha: .45)),
+                ),
+                child: Column(
+                  children: [
+                    StateMessage(
+                      title: 'Belum ada barang',
+                      message: app.loading
+                          ? 'Inventaris sedang dimuat.'
+                          : 'Inventaris masih kosong. Klik muat ulang untuk memeriksa pembaruan dari server.',
+                      icon: Icons.inventory_2_outlined,
+                    ),
+                    if (!app.loading) ...[
+                      const SizedBox(height: 4),
+                      FilledButton.tonalIcon(
+                        onPressed: () => actions.app.refresh(),
+                        icon: const Icon(Icons.refresh_rounded, size: 18),
+                        label: const Text('Muat ulang'),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ],
+            if (categories.isNotEmpty) ...[
+              _SectionHeader('Kategori', action: 'Katalog', top: 28, horizontal: 4, onAction: onCatalog),
+              LayoutBuilder(
+                builder: (context, box) {
+                  const gap = 14.0;
+                  final cols = box.maxWidth >= 900
+                      ? 4
+                      : box.maxWidth >= 600
+                      ? 3
+                      : 2;
+                  final cardWidth = (box.maxWidth - gap * (cols - 1)) / cols;
+                  return Wrap(
+                    spacing: gap,
+                    runSpacing: gap,
+                    children: [
+                      for (final (i, category) in categories.indexed)
+                        Reveal(
+                          index: math.min(2 + i, 6),
+                          child: _CategoryCard(
+                            category: category,
+                            picture: actions.picture,
+                            width: cardWidth,
+                            compactHeight: true,
+                            onTap: () => onCatalog(category.name),
+                          ),
+                        ),
+                    ],
+                  );
+                },
+              ),
+            ],
+            if (available.isNotEmpty) ...[
+              _SectionHeader('Tersedia sekarang', action: 'Lihat semua', top: 28, horizontal: 4, onAction: onCatalog),
+              LayoutBuilder(
+                builder: (context, box) {
+                  const gap = 12.0;
+                  final cols = box.maxWidth >= 960
+                      ? 3
+                      : box.maxWidth >= 600
+                      ? 2
+                      : 1;
+                  final cardWidth = (box.maxWidth - gap * (cols - 1)) / cols;
+                  return Wrap(
+                    spacing: gap,
+                    runSpacing: gap,
+                    children: [
+                      for (final (i, item) in available.take(6).indexed)
+                        SizedBox(
+                          width: cardWidth,
+                          child: Reveal(
+                            index: math.min(3 + i, 6),
+                            child: ItemRow(
+                              key: ValueKey(item.id),
+                              item: item,
+                              picture: actions.picture,
+                              onTap: () => onDetails(item),
+                            ),
+                          ),
+                        ),
+                    ],
+                  );
+                },
+              ),
+            ],
+          ],
+        ),
+      ),
+    ),
+  );
 }

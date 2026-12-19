@@ -14,15 +14,15 @@ class _Category {
 /// AgroLens SectionHeader: padding 20/top/8/10, the title (titleLarge)
 /// and the text action in one row; a long title wraps beside the action.
 class _SectionHeader extends StatelessWidget {
-  const _SectionHeader(this.title, {this.action, this.onAction, this.top = 24});
+  const _SectionHeader(this.title, {this.action, this.onAction, this.top = 24, this.horizontal = 20});
   final String title;
   final String? action;
   final VoidCallback? onAction;
-  final double top;
+  final double top, horizontal;
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.fromLTRB(20, top, 8, 10),
+    padding: EdgeInsets.fromLTRB(horizontal, top, horizontal == 20 ? 8 : 0, 10),
     child: LayoutBuilder(
       builder: (context, box) => Row(
         children: [
@@ -132,10 +132,18 @@ class _LastLoan extends StatelessWidget {
 /// with its shape; a white 'Kategori' pill on top and the name (titleMedium)
 /// with item and ready counts at the bottom.
 class _CategoryCard extends StatelessWidget {
-  const _CategoryCard({required this.category, required this.picture, required this.onTap});
+  const _CategoryCard({
+    required this.category,
+    required this.picture,
+    required this.onTap,
+    this.width,
+    this.compactHeight = false,
+  });
   final _Category category;
   final Widget Function(String) picture;
   final VoidCallback onTap;
+  final double? width;
+  final bool compactHeight;
 
   @override
   Widget build(BuildContext context) {
@@ -144,11 +152,11 @@ class _CategoryCard extends StatelessWidget {
     final cover = category.cover;
     final ink = cover == null ? onTint : Colors.white;
     return SizedBox(
-      width: MediaQuery.textScalerOf(context).scale(16) > 20 ? 280 : 236,
+      width: width ?? (MediaQuery.textScalerOf(context).scale(16) > 20 ? 280 : 236),
       child: TiltOnTouch(
         child: _Tappable(
           onTap: onTap,
-          radius: 28,
+          radius: compactHeight ? 22 : 28,
           color: cover == null ? tint : AppColors.high,
           child: Stack(
             children: [
@@ -191,7 +199,7 @@ class _CategoryCard extends StatelessWidget {
                         child: Text('Kategori', style: context.text.labelMedium?.copyWith(color: context.palette.ink)),
                       ),
                     ),
-                    const SizedBox(height: 106),
+                    SizedBox(height: compactHeight ? 72 : 106),
                     Text(category.name, style: context.text.titleMedium?.copyWith(color: ink, height: 1.25)),
                     const SizedBox(height: 2),
                     Text(
